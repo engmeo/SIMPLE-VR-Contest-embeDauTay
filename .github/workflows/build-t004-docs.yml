@@ -7,7 +7,7 @@ on:
       - ".github/workflows/build-t004-docs.yml"
 concurrency:
   group: build-t004-docs
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -29,10 +29,13 @@ jobs:
       - name: Generate PDF
         run: |
           pandoc "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.md" \
-            --from=gfm --to=pdf --standalone --toc --number-sections \
+            --from=gfm+tex_math_dollars+tex_math_single_backslash --to=pdf --standalone --toc --number-sections \
+            --lua-filter="02_TAI_LIEU_NHIEM_VU/T004/deliverables/t004-table-widths.lua" \
+            --include-in-header="02_TAI_LIEU_NHIEM_VU/T004/deliverables/t004-pdf-header.tex" \
             --pdf-engine=xelatex \
             -V mainfont="Noto Sans" -V monofont="Noto Sans Mono" \
-            -V geometry:margin=22mm -V colorlinks=true \
+            -V fontsize=10pt -V linestretch=1.08 \
+            -V geometry:margin=18mm -V colorlinks=true \
             -o "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.pdf"
       - name: Commit generated documents
         run: |
