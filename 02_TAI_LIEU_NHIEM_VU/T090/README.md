@@ -1,34 +1,36 @@
 # T090 — VR_Experiment
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T090 |
-| Nhóm công việc | GAMA/SIMPLE – Tích hợp VR |
-| Công việc | VR_Experiment |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GAMA/SIMPLE – Tích hợp VR |
+| Owner | Nguyễn Anh Tuấn |
+| Trạng thái | Đã hoàn thành |
+| Đầu ra | Minimal VR GAML Experiment |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Tạo experiment sử dụng kiểu VR_Experiment/unity theo đúng phiên bản plugin. Khởi tạo linker và kiểm tra kết nối với Unity.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Experiment chạy và linker được khởi tạo; Unity có thể kết nối theo quy trình của SIMPLE.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T090 tạo experiment tối thiểu trong GAMA để SIMPLE có thể khởi tạo linker (thành phần liên kết dữ liệu/lệnh giữa GAMA và Unity). Experiment là cấu hình chạy model; linker là cầu nối giao tiếp. Phải xác minh theo đúng API của phiên bản plugin đang dùng.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Quy trình
+1. Xác nhận phiên bản GAMA/Unity/plugin từ T089.
+2. Tạo model GAML tối thiểu, bỏ các logic môi trường chưa cần.
+3. Khai báo experiment theo đúng loại VR_Experiment/unity mà plugin version hỗ trợ.
+4. Cấu hình linker theo tài liệu phiên bản; không copy API từ bản plugin khác.
+5. Chạy experiment trong GAMA và kiểm tra log khởi tạo.
+6. Mở Unity project tương ứng, gọi quy trình kết nối.
+7. Kiểm tra trạng thái connect/disconnect và thông báo lỗi.
+8. Ghi lại sequence thao tác, log hai phía và kết quả.
+9. Tách lỗi cài đặt, lỗi experiment và lỗi transport.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Tiêu chí nghiệm thu
+- [ ] Có file model GAML tối thiểu.
+- [ ] Experiment chạy được.
+- [ ] Linker khởi tạo không lỗi.
+- [ ] Unity kết nối theo đúng quy trình plugin.
+- [ ] Có log ở cả GAMA và Unity.
+- [ ] Có hướng dẫn tái lập và version matrix.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
-
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 5. Bằng chứng
+Bảng nguồn ghi Đã hoàn thành. Cần liên kết model tối thiểu, log khởi tạo linker và bằng chứng Unity kết nối. Không suy ra player interaction đã hoạt động từ việc linker kết nối.
