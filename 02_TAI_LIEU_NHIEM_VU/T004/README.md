@@ -170,3 +170,18 @@ Các đầu vào chưa hoàn tất phải được ghi thành giả định/deci
 - Quyết định kiến trúc còn mở:
 
 **Lưu ý trạng thái:** Bảng nguồn ghi T004 là “Đang làm”. Trang này mô tả yêu cầu và cách hoàn thành; không tự chuyển thành “Đã hoàn thành”. Chỉ cập nhật trạng thái khi sơ đồ thực tế và bằng chứng kiểm tra đã được bổ sung.
+
+
+## 12. Bộ hồ sơ bàn giao đã xuất bản
+
+Bộ hồ sơ kiến trúc tiếng Việt được lưu tại thư mục `deliverables/`:
+
+- [Trang hướng dẫn tiếp nhận bộ hồ sơ](deliverables/README.md)
+- [T004 Architecture v3 — Markdown (nguồn nội dung chuẩn)](deliverables/T004_Architecture_v3.md)
+- [T004 Architecture v3 — sơ đồ Draw.io 5 trang](deliverables/T004_Architecture_v3.drawio)
+- [T004 Architecture v3 — Word](deliverables/T004_Architecture_v3.docx)
+- [T004 Architecture v3 — PDF](deliverables/T004_Architecture_v3.pdf)
+
+**Cách cập nhật:** sửa Markdown trước; cập nhật Draw.io khi thay đổi cấu trúc/luồng; DOCX và PDF được GitHub Actions sinh lại từ Markdown. Không chỉnh riêng bản Word/PDF khiến nội dung lệch nguồn chuẩn.
+
+**Phạm vi trạng thái:** bộ hồ sơ mô tả kiến trúc tham chiếu và hướng dẫn triển khai. Những phần chưa được xác minh trong môi trường dự án vẫn mang nhãn TBD/PROPOSED. Việc xuất bản tài liệu không đồng nghĩa nhiệm vụ T004 đã được nghiệm thu; giữ trạng thái công việc theo bảng phân công cho đến khi có đủ bằng chứng kiểm thử.
