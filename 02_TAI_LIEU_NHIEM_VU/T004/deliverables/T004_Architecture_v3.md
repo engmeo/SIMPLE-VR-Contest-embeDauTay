@@ -450,3 +450,8 @@ Công cụ/mô hình khoa học ứng viên cần thẩm định riêng:
 **Bài kiểm tra tiếp nhận tối thiểu:** nhân viên phải giải thích được vì sao Unity/headset kết nối WebPlatform chứ không mặc định kết nối thẳng GAMA; chỉ ra menu `UnityVR` ở GAMA và `GAMA Panel` ở Unity là hai workflow editor; vẽ được một luồng dữ liệu từ dataset tới GAMA tới Unity; và mô tả được cách kiểm tra một lỗi mất kết nối.
 
 **Quy tắc cập nhật:** mọi thay đổi kiến trúc phải cập nhật Markdown trước, sau đó sinh lại DOCX/PDF; nếu thay đổi thành phần hoặc luồng thì cập nhật Draw.io cùng commit. Không chỉnh riêng PDF/Word làm lệch nguồn chuẩn.
+
+
+---
+
+**Quản lý phiên bản:** Markdown là nguồn chuẩn; Word/PDF được tự động tái tạo bởi workflow `Build T004 Word and PDF` trên nhánh `main` sau mỗi thay đổi của tài liệu này.
