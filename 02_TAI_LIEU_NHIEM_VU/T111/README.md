@@ -1,34 +1,41 @@
 # T111 — Data Ingestion Adapter
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T111 |
-| Nhóm công việc | Data/Backend – Dữ liệu & kết nối |
-| Công việc | Data Ingestion Adapter |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Data/Backend – Dữ liệu & kết nối |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Data Ingestion Adapter |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Viết adapter đọc CSV/GeoJSON/NetCDF hoặc output mô hình và chuyển sang định dạng GAMA cần. Kiểm tra dữ liệu thiếu, sai đơn vị và sai định dạng.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có test dữ liệu thiếu, sai đơn vị và sai định dạng. Dữ liệu sau chuyển đổi được đối chiếu với nguồn.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Data ingestion adapter (bộ tiếp nhận/chuyển đổi dữ liệu) đọc dữ liệu nguồn, kiểm tra và chuyển thành cấu trúc mà GAMA/model tiêu thụ. Adapter không được âm thầm sửa dữ liệu hoặc bỏ lỗi; mọi biến đổi phải có thể truy lại.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Pipeline
+Read → parse → schema validation → CRS/unit validation → missing-data handling → transform/map → output → audit log. CSV thường là bảng; GeoJSON là vector không gian; NetCDF là dữ liệu khoa học đa chiều. Mỗi định dạng cần parser và metadata phù hợp.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn input formats và dataset cụ thể.
+2. Định nghĩa expected schema và mapping sang GAMA.
+3. Đọc file; kiểm tra encoding, delimiter, field/type và geometry.
+4. Validate required fields, units, CRS, timestamp và ranges.
+5. Xử lý missing theo policy; không tự thay bằng 0 nếu 0 mang ý nghĩa vật lý.
+6. Chuyển đổi unit/CRS/time format; ghi công thức/tham số.
+7. Xuất dữ liệu GAMA-ready và metadata.
+8. Tạo test cho file đúng, thiếu field, sai unit, malformed geometry, nodata và out-of-range.
+9. Đối chiếu sample values và counts với nguồn.
+10. Ghi log, error report và version.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Đọc được định dạng đã cam kết.
+- [ ] Có schema/mapping rõ.
+- [ ] Có validate thiếu dữ liệu, sai đơn vị và sai định dạng.
+- [ ] Có xử lý lỗi minh bạch, không âm thầm bỏ dữ liệu.
+- [ ] Có test positive/negative.
+- [ ] Output đối chiếu được với nguồn.
+- [ ] Có README và cách chạy.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T007 provenance, T009 dictionary, T094–T100 GIS packaging và T110 schema.
