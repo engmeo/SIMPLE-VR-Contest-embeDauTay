@@ -1,34 +1,50 @@
 # T128 — Cross-world Integration, Science & Learning Acceptance
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T128 |
-| Nhóm công việc | Liên kết 8 thế giới & đánh giá đánh đổi |
-| Công việc | Cross-world Integration, Science & Learning Acceptance |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Liên kết 8 thế giới & đánh giá đánh đổi |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Cross-world Acceptance Report |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Kiểm thử toàn bộ chuỗi liên thế giới. Kiểm tra mapping biến, đơn vị, timestep, không gian, cân bằng vật chất/năng lượng khi phù hợp, vòng lặp ngoài ý muốn và tính đúng đắn của diễn giải. Sau đó kiểm tra người chơi có hiểu được trade-off hay không.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Các chuỗi tích hợp có test case và kết quả. Không có lỗi nghiêm trọng về đơn vị, thời gian, vị trí hoặc truyền dữ liệu. Phân biệt được kiểm định khoa học với kiểm tra logic. Người chơi thử nghiệm giải thích được thế giới nào hưởng lợi và thế giới nào chịu chi phí/rủi ro.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T128 là cổng nghiệm thu cuối cho tích hợp liên thế giới, không phải kiểm tra một sơ đồ. Nó xác minh chuỗi dữ liệu có chạy đúng; ý nghĩa vật lý/đơn vị/thời gian/không gian có được giữ; kết quả có được diễn giải đúng; và người chơi có hiểu đánh đổi. Phải tách ba lớp: kỹ thuật, khoa học và học tập.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Ba lớp nghiệm thu
+**A. Integration/technical verification:** message/schema, mapping biến, unit conversion, CRS/spatial mapping, timestep, order of updates, reconnect/error handling, duplicate/stale data.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+**B. Scientific verification/validation:** causal mechanism, mass/energy balance khi phù hợp, plausibility, reference data/literature/expert review, uncertainty, domain of validity. Chỉ gọi validation khi có đối chiếu phù hợp; test logic không thay thế validation.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+**C. Learning acceptance:** người chơi giải thích được quyết định, chuỗi nguyên nhân, world nhận tác động, lợi ích, chi phí/rủi ro, độ trễ và nhóm chịu ảnh hưởng.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 4. Quy trình kiểm thử end-to-end
+1. Chọn các chuỗi liên kết đã triển khai ở T120; không test link chỉ tồn tại trên sơ đồ.
+2. Đóng băng code, schema, dataset, model version và configuration.
+3. Tạo test case cho payload hợp lệ/không hợp lệ, unit conversion, spatial mapping và timestep.
+4. Chạy từ producer đến consumer; ghi giá trị tại từng chặng.
+5. Kiểm tra conservation/mass balance/energy balance nếu cơ chế yêu cầu.
+6. Test missing data, stale data, duplicate message, timeout và reconnect.
+7. Kiểm tra vòng lặp phản hồi và thứ tự cập nhật.
+8. Đối chiếu output với nguồn/quan trắc/chuyên gia nếu có; ghi rõ mức kiểm chứng.
+9. Chạy mission với người dùng và thu learning evidence T116.
+10. Ghi lỗi, severity, quyết định chấp nhận/không chấp nhận và người ký.
+
+## 5. Báo cáo acceptance
+Test ID; chain/link ID; precondition; input; expected; actual; unit; spatial/time mapping; evidence; technical status; scientific status; learning result; severity; issue owner; retest status.
+
+## 6. Tiêu chí nghiệm thu
+- [ ] Mỗi chuỗi tích hợp có test case và kết quả.
+- [ ] Không có lỗi nghiêm trọng về schema, unit, time, space hoặc message delivery.
+- [ ] Mapping producer-consumer được đối chiếu.
+- [ ] Cân bằng vật chất/năng lượng được kiểm tra khi phù hợp.
+- [ ] Vòng lặp ngoài ý muốn và thứ tự cập nhật được kiểm tra.
+- [ ] Phân biệt verification với scientific validation.
+- [ ] Uncertainty/provenance được giữ.
+- [ ] Người chơi giải thích được world hưởng lợi, world chịu chi phí/rủi ro.
+- [ ] Lỗi còn mở có severity, owner và kế hoạch xử lý.
+
+## 7. Phụ thuộc
+T119–T127; T114 scientific QA; T115 functional QA; T116 learning QA; T117 technical handover. Đây là điều kiện để tuyên bố chuỗi liên thế giới đã được nghiệm thu, không phải mặc định toàn bộ tám thế giới đều hoàn chỉnh.
