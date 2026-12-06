@@ -1,34 +1,49 @@
 # T117 — Technical Documentation
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T117 |
-| Nhóm công việc | QA, Learning Design & Documentation |
-| Công việc | Technical Documentation |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | QA, Learning Design & Documentation |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Technical Handover Pack |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Viết README cài đặt, kiến trúc, cấu hình, data dictionary, model assumptions và known limitations. Ghi quy trình chạy prototype và cách tái lập kết quả.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Người khác có thể clone và chạy theo hướng dẫn. Các phiên bản, dependencies, nguồn dữ liệu và giới hạn đều được ghi.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Technical handover pack (bộ tài liệu bàn giao kỹ thuật) giúp một thành viên mới có thể lấy source, cài môi trường, nạp dữ liệu, chạy prototype, kiểm tra kết quả và biết nơi tìm lỗi mà không phụ thuộc vào người viết ban đầu.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Cấu trúc tài liệu
+- Project overview, scope và system architecture.
+- Prerequisites: OS, Unity, GAMA, SIMPLE plugin, XR runtime, SDK.
+- Clone/setup instructions và package/dependency versions.
+- Configuration/secrets policy; không ghi credential vào repo.
+- Run workflow: startup, experiment, scene, connection, mission.
+- Data dictionary, schema, source/provenance và assumptions.
+- Model descriptions, parameter settings và limitations.
+- Test instructions, known issues, bug reports và recovery.
+- Build/release process, output location và version mapping.
+- Contacts/owners và next steps.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình viết và kiểm tra
+1. Thu thập tài liệu từ T004/T005/T009/T010 và module docs.
+2. Ghi chính xác version/dependency; không dùng “latest”.
+3. Viết lệnh và bước thao tác có thể copy/chạy.
+4. Ghi đường dẫn file/scene/model đúng repository.
+5. Ghi expected output và cách nhận biết thành công.
+6. Ghi lỗi thường gặp và cách khắc phục đã xác minh.
+7. Đánh dấu phần chưa triển khai/chưa kiểm chứng.
+8. Nhờ người khác clone sạch và làm theo hướng dẫn.
+9. Cập nhật khi version/config thay đổi.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Người khác clone repository và setup được.
+- [ ] Có versions/dependencies đầy đủ.
+- [ ] Có hướng dẫn chạy prototype từ đầu đến cuối.
+- [ ] Có data dictionary, assumptions và provenance.
+- [ ] Có known limitations và troubleshooting.
+- [ ] Có quy trình tái lập kết quả.
+- [ ] Đã thử nghiệm bằng một người không phải tác giả.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T004/T005/T009/T010; T089–T113; T114/T115. Bàn giao cả README, configuration examples, test evidence và danh sách nội dung chưa xác minh.
