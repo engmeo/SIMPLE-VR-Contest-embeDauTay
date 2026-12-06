@@ -1,34 +1,40 @@
 # T091 — Player Lifecycle
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T091 |
-| Nhóm công việc | GAMA/SIMPLE – Tích hợp VR |
-| Công việc | Player Lifecycle |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GAMA/SIMPLE – Tích hợp VR |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Player Lifecycle Implementation |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Cài đặt create_player/remove_player và lưu state theo từng player ID. Kiểm tra join/leave và khởi tạo lại phiên chơi.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Join/leave không tạo agent trùng hoặc để lại state rác. Mỗi player có trạng thái riêng và được giải phóng đúng cách.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Player lifecycle (vòng đời người chơi) quản lý từ lúc một người chơi tham gia, được cấp ID, khởi tạo trạng thái, hoạt động, rời phiên đến khi tài nguyên được giải phóng. Player ID là định danh ổn định trong một session; không dùng vị trí người chơi làm định danh.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. State cần quản lý
+Player ID; session ID; connection status; spawn/location; pose/input state; selected object; interaction state; join time; last update; cleanup status. Chỉ lưu dữ liệu cần thiết và không để state cũ của session trước bị tái sử dụng ngoài ý muốn.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Xác định callback/API create_player/remove_player theo đúng plugin version.
+2. Định nghĩa player registry và cấu trúc state.
+3. Khi join, kiểm tra ID/session, tạo đúng một agent/player record.
+4. Xử lý join lặp: trả lại record hiện có hoặc từ chối có thông báo, không tạo duplicate.
+5. Khi nhận movement/input, cập nhật đúng player ID.
+6. Khi leave/disconnect, đánh dấu trạng thái và giải phóng agent/tài nguyên theo chính sách.
+7. Xử lý timeout/disconnect bất thường và reconnect.
+8. Test hai player đồng thời, join/leave lặp và restart session.
+9. Ghi log player/session ID nhưng không lưu thông tin cá nhân không cần thiết.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Join tạo đúng một player state.
+- [ ] Mỗi player có state riêng.
+- [ ] Leave giải phóng agent/state đúng cách.
+- [ ] Join lặp không tạo duplicate.
+- [ ] Disconnect/reconnect có hành vi xác định.
+- [ ] Test nhiều player và restart session.
+- [ ] Có log và test report.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T090 cung cấp experiment/linker; T093 dùng player ID cho interaction; T115 kiểm thử luồng join/leave.
