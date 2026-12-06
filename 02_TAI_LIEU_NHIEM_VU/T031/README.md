@@ -1,34 +1,41 @@
 # T031 — GAIA Stakeholder ABM
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T031 |
-| Nhóm công việc | GAIA – Rừng & đa dạng sinh học |
-| Công việc | GAIA Stakeholder ABM |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GAIA – Rừng & đa dạng sinh học |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | GAIA Stakeholder ABM |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Thiết kế agent đại diện cho hộ khai thác, kiểm lâm, cộng đồng, doanh nghiệp và cơ quan quản lý. Mô tả mục tiêu, tài nguyên, lợi ích và xung đột giữa các nhóm.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Mỗi agent có mục tiêu, tài nguyên, quy tắc quyết định và tương tác. Có lý do rõ ràng vì sao hành vi agent ảnh hưởng đến kết quả sinh thái.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Stakeholder ABM (mô hình tác tử các bên liên quan) mô tả quyết định của nhóm người có lợi ích và nguồn lực khác nhau. Nó chỉ có giá trị khi quyết định của họ làm thay đổi áp lực lên rừng, chẳng hạn khai thác, tuần tra, chuyển đổi đất hoặc đầu tư phục hồi.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Nhóm agent có thể xét
+Hộ khai thác/sinh kế; cộng đồng địa phương; kiểm lâm; doanh nghiệp; cơ quan quản lý. Không bắt buộc tạo đủ mọi agent. Chọn nhóm có vai trò trong causal graph T029 và có thể giải thích bằng dữ liệu hoặc giả định minh bạch.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Đặc tả agent
+Mỗi agent cần: attributes/state; objective; resources; constraints; information; decision rule; action; interaction; spatial location; update interval; output variable; evidence/assumption. Ví dụ, kiểm lâm có ngân sách tuần tra và vùng phụ trách; hộ có lựa chọn sinh kế và chi phí cơ hội. Không gán hành vi “tối ưu” nếu chưa mô tả thông tin và ràng buộc họ có.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Quy trình
+1. Chọn câu hỏi chính sách/hành vi.
+2. Chọn agent theo causal graph và dữ liệu.
+3. Định nghĩa mục tiêu, tài nguyên, ràng buộc và thông tin.
+4. Viết quy tắc quyết định có thể kiểm thử.
+5. Mô tả tương tác/xung đột: cạnh tranh đất, tuân thủ, giám sát, hợp tác.
+6. Ánh xạ hành động thành pressure/state change như khai thác hoặc phục hồi.
+7. Ghi tham số có dữ liệu và tham số giả định.
+8. Test hành vi ở các điều kiện khác nhau; không để agent có hành động phi thực tế.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Tiêu chí nghiệm thu
+- [ ] Mỗi agent có mục tiêu, tài nguyên và ràng buộc.
+- [ ] Có decision rule và action rõ.
+- [ ] Có tương tác/xung đột giữa agent.
+- [ ] Hành vi ảnh hưởng được đến biến sinh thái.
+- [ ] Có nguồn hoặc nhãn giả định.
+- [ ] Có test và giới hạn mô hình.
+
+## 7. Phụ thuộc
+T029 cung cấp causal drivers; T030 cung cấp intervention; T032 cung cấp quá trình sinh thái; T033 so sánh kịch bản.
