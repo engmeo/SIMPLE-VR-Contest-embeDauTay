@@ -1,34 +1,39 @@
 # T092 — Geometry Output
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T092 |
-| Nhóm công việc | GAMA/SIMPLE – Tích hợp VR |
-| Công việc | Geometry Output |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GAMA/SIMPLE – Tích hợp VR |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Geometry-to-Unity Test Model |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Định nghĩa unity_property/unity_aspect và gửi geometry, terrain, water payload cần thiết từ GAMA sang Unity.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Unity nhận đúng object, tọa độ và thuộc tính. Không bị lệch hệ tọa độ hoặc sai scale.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T092 kiểm tra đường truyền geometry và thuộc tính không gian từ GAMA sang Unity. Unity và GIS/GAMA có thể dùng quy ước trục, đơn vị và gốc tọa độ khác nhau; nếu không quy định mapping, object sẽ lệch vị trí, xoay sai hoặc có kích thước bất thường.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Thuộc tính cần thống nhất
+Object ID/type; geometry type; coordinates; coordinate reference; origin/anchor; axis convention; scale/unit; rotation; material/visual properties; terrain/water parameters; version. unity_property/unity_aspect phải được mô tả theo API của plugin đang cài, không tự đoán chữ ký hàm.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn một geometry đơn giản có tọa độ biết trước.
+2. Ghi CRS, unit, origin và axis convention ở GAMA/GIS và Unity.
+3. Định nghĩa mapping tọa độ và scale; nếu chuyển CRS phải dùng phép chuyển có căn cứ.
+4. Khai báo unity_property/unity_aspect đúng plugin version.
+5. Gửi object với ID và thuộc tính tối thiểu.
+6. Kiểm tra vị trí, kích thước, hướng và thuộc tính trong Unity.
+7. Thử terrain/water payload nếu nằm trong phạm vi.
+8. Kiểm tra geometry null/invalid, tọa độ ngoài vùng và payload lớn.
+9. Ghi test input, expected transform và actual result.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Unity nhận đúng object và ID.
+- [ ] Tọa độ, trục, origin và scale nhất quán.
+- [ ] Thuộc tính được truyền không mất/sai kiểu.
+- [ ] Có test geometry đơn giản và test biên.
+- [ ] Có mapping CRS/unit được ghi.
+- [ ] Không có sai lệch transform chưa giải thích.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T089/T090 cung cấp plugin và linker; T094–T100 cung cấp GIS; T093 xử lý interaction với object.
