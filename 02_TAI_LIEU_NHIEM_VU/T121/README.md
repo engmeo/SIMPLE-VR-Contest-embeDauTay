@@ -1,34 +1,39 @@
 # T121 — Externality Accounting
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T121 |
-| Nhóm công việc | Liên kết 8 thế giới & đánh giá đánh đổi |
-| Công việc | Externality Accounting |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Liên kết 8 thế giới & đánh giá đánh đổi |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Externality & Impact Distribution Matrix |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xây dựng cơ chế ghi nhận lợi ích và chi phí ngoại tác. Xác định ai nhận lợi ích, ai chịu chi phí, thế giới nào được cải thiện và thế giới nào bị suy giảm. Không chỉ tính tổng lợi ích toàn hệ thống.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Mỗi kịch bản có bảng phân bổ lợi ích/chi phí theo thế giới và nhóm chịu tác động. Không bỏ qua các hậu quả bị chuyển sang thế giới khác.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Khái niệm
+Externality (ngoại tác) là lợi ích hoặc chi phí phát sinh từ một quyết định nhưng không được phản ánh đầy đủ trong quyết định/giá của bên tạo ra nó. Trong dự án, một intervention ở một world có thể cải thiện trạng thái tại đó nhưng chuyển chi phí hoặc rủi ro sang world khác hoặc nhóm người khác.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Ma trận tác động
+Scenario; decision maker; direct benefit; direct cost; receiving world; affected group; positive/negative effect; indicator/unit; time lag; spatial distribution; who pays; who benefits; evidence/assumption; uncertainty; mitigation/compensation.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn scenario và baseline T124.
+2. Lần theo edge T119/T120 để xác định tác động lan truyền.
+3. Với từng tác động, ghi world và nhóm nhận lợi ích/chi phí.
+4. Dùng indicator T118; không gộp các đại lượng khác đơn vị.
+5. Phân biệt chi phí tài chính, chi phí tài nguyên và thiệt hại môi trường/xã hội.
+6. Ghi thời gian/địa điểm và độ trễ.
+7. Xác định ai quyết định, ai trả chi phí, ai được lợi.
+8. Ghi tác động chưa lượng hóa và uncertainty.
+9. Kiểm tra có tác động bị bỏ sót hoặc double counting.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Mỗi scenario có bảng lợi ích/chi phí.
+- [ ] Có phân bổ theo world và nhóm chịu tác động.
+- [ ] Có indicator/unit/source hoặc ghi rõ chưa lượng hóa.
+- [ ] Có tác động trực tiếp/gián tiếp và độ trễ.
+- [ ] Không chỉ báo cáo tổng lợi ích toàn hệ.
+- [ ] Có uncertainty và vấn đề chưa giải quyết.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T118 indicator framework; T119/T120 causal propagation; T122 trade-off evaluation; T125 mission.
