@@ -27,7 +27,7 @@ jobs:
         run: |
           pandoc "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.md" \
             --from=gfm --to=pdf --standalone --toc --number-sections \
-            --metadata lang=vi-VN --pdf-engine=xelatex \
+            --pdf-engine=xelatex \
             -V mainfont="Noto Sans" -V monofont="Noto Sans Mono" \
             -V geometry:margin=22mm -V colorlinks=true \
             -o "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.pdf"
