@@ -1,34 +1,39 @@
 # T039 — SWAT+ Feasibility & Setup
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T039 |
-| Nhóm công việc | TERRA – Đất & lưu vực |
-| Công việc | SWAT+ Feasibility & Setup |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | TERRA – Đất & lưu vực |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | SWAT+ Feasibility Note & Model Setup |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Đánh giá có nên sử dụng SWAT+ cho mô phỏng thủy văn/lưu vực hay không. Nếu phù hợp, cấu hình land use, soil, slope, climate và watershed. Nếu không đủ dữ liệu hoặc thời gian, ghi nhận phương án đơn giản hơn.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có kết luận phù hợp/không phù hợp kèm lý do. Nếu triển khai, mô hình chạy được và cấu hình được lưu. Không tuyên bố độ chính xác khi chưa calibration/validation.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. SWAT+ là gì?
+SWAT+ (Soil and Water Assessment Tool Plus) là mô hình mô phỏng quá trình thủy văn, xói mòn và vận chuyển chất trong lưu vực theo cấu trúc không gian/thời gian của mô hình. Nó cần dữ liệu địa hình, đất, sử dụng đất, khí tượng và cấu hình phù hợp. Cài được phần mềm không đồng nghĩa có mô hình đáng tin cậy.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Đánh giá khả thi
+Kiểm tra: mục tiêu có đúng phạm vi SWAT+ không; có DEM/watershed, soil, land use, weather đủ không; có thời gian chuẩn bị và chạy không; có dữ liệu quan trắc để calibration/validation không; kết quả có thể truyền sang AQUA không. Nếu thiếu dữ liệu cốt lõi, ghi rõ và đề xuất phương án đơn giản hơn.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Nếu triển khai
+1. Chuẩn hóa watershed/sub-basin từ T036/T037.
+2. Chuẩn bị land use, soil từ T034 và slope.
+3. Chuẩn bị climate forcing từ T038.
+4. Cấu hình project và phiên bản SWAT+; ghi toolchain.
+5. Kiểm tra mapping land use/soil/slope và đơn vị.
+6. Chạy thử, đọc log và xử lý lỗi input.
+7. Lưu cấu hình, project database, parameter files và output.
+8. Nếu có quan trắc, xây kế hoạch calibration/validation; ghi metric và giai đoạn.
+9. Nếu không có dữ liệu đối chiếu, chỉ báo cáo run/logic, không tuyên bố accuracy.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có feasibility decision và lý do.
+- [ ] Có inventory dữ liệu/thiếu hụt.
+- [ ] Nếu chạy: project/config được lưu và model chạy thành công.
+- [ ] Có log và phiên bản phần mềm.
+- [ ] Phân biệt chạy được với calibrated/validated.
+- [ ] Có phương án thay thế khi không khả thi.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T034/T036/T037/T038 là các đầu vào chính; T040 dùng output sediment/runoff. T003 quyết định mức triển khai trong prototype.
