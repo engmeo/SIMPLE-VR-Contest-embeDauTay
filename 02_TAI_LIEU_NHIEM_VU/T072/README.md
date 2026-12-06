@@ -1,34 +1,39 @@
 # T072 — Life Cycle Assessment Scope
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T072 |
-| Nhóm công việc | OMEGA – Chất thải & tuần hoàn |
-| Công việc | Life Cycle Assessment Scope |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | OMEGA – Chất thải & tuần hoàn |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | LCA Goal & Scope Document |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xác định mục tiêu, phạm vi và functional unit cho đánh giá vòng đời (LCA). Chọn ranh giới như cradle-to-gate hoặc cradle-to-grave; xác định các nhóm tác động cần so sánh.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có functional unit, system boundary, assumptions và impact categories. Các kịch bản được so sánh trên cùng cơ sở.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. LCA là gì?
+Life Cycle Assessment (LCA — đánh giá vòng đời) đánh giá các dòng vật liệu/năng lượng và tác động môi trường qua các giai đoạn của một sản phẩm/hệ thống. Functional unit (đơn vị chức năng) là cơ sở định lượng chung để so sánh, ví dụ xử lý một tấn rác hỗn hợp theo yêu cầu dịch vụ xác định. Cradle-to-gate và cradle-to-grave là hai kiểu ranh giới vòng đời khác nhau.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Nội dung phải chốt
+Goal; intended audience/use; functional unit; reference flow; system boundary; included/excluded processes; allocation rules; data quality; time/geography/technology representativeness; impact categories; assumptions; limitations.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Nêu mục tiêu và quyết định cần hỗ trợ.
+2. Chọn functional unit phù hợp dịch vụ được so sánh.
+3. Vẽ process boundary theo T067/T071.
+4. Xác định đầu vào/đầu ra được tính và phần bị loại.
+5. Chọn impact categories và phương pháp đánh giá có nguồn.
+6. Quy định allocation/co-product handling nếu có.
+7. Đặt yêu cầu chất lượng dữ liệu và nguồn.
+8. Giữ cùng functional unit và boundary cho mọi scenario.
+9. Ghi rõ LCA screening hay full study; không tuyên bố tuân thủ chuẩn nếu chưa đáp ứng phương pháp.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có goal/scope và functional unit.
+- [ ] Có system boundary và process included/excluded.
+- [ ] Có impact categories và phương pháp.
+- [ ] Có assumptions, data quality và limitations.
+- [ ] Các kịch bản so sánh cùng cơ sở.
+- [ ] Có phân biệt screening với đánh giá vòng đời đầy đủ.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T067/T071 xác định hệ thống và dòng vật liệu; T070 cung cấp công nghệ; T074 thực hiện so sánh LCA.
