@@ -663,6 +663,25 @@ Công cụ/mô hình khoa học ứng viên cần thẩm định riêng:
 
 ---
 
+### Nguồn tham khảo bổ sung cho hệ sinh thái công cụ
+
+- Brightway LCA framework: https://docs.brightway.dev/en/latest/
+- GDAL documentation: https://gdal.org/
+- QGIS features/documentation: https://qgis.org/features/
+- Google Earth Engine guides/data catalog: https://developers.google.com/earth-engine/
+- SWAT+ installation and toolchain: https://swat.tamu.edu/software/
+- InVEST models: https://naturalcapitalalliance.stanford.edu/invest/models
+- OpenDrift documentation: https://opendrift.github.io/
+- ENVI-met model architecture: https://model.envi-met.com/hg2e/doku.php?id=intro:modelconept
+- HEC-RAS 2D capabilities: https://www.hec.usace.army.mil/confluence/rasdocs/r2dum/latest/introduction/hec-ras-2d-modeling-advantages-capabilities
+- EPA SWMM: https://www.epa.gov/water-research/storm-water-management-model-swmm
+- EPA AERMOD preferred/recommended models: https://www.epa.gov/scram/air-quality-dispersion-modeling-preferred-and-recommended-models
+- EPA CMAQ: https://www.epa.gov/cmaq
+- ERA5: https://www.ecmwf.int/en/forecasts/datasets/complete-era5-global-atmospheric-reanalysis
+- CMIP / ESGF: https://wcrp-cmip.org/cmip-overview/
+- PyPSA: https://docs.pypsa.org/latest/home/features/
+- Open power system tools catalogue: https://opentools.globalpst.org/
+
 ## 15. Hướng dẫn tiếp nhận T004 cho nhân viên
 
 **Đọc theo thứ tự sau, không nhảy thẳng vào code:**
