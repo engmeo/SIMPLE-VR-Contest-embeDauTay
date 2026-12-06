@@ -1,34 +1,35 @@
 # T095 — Raster Processing
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T095 |
-| Nhóm công việc | GIS & Remote Sensing – Dữ liệu không gian |
-| Công việc | Raster Processing |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GIS & Remote Sensing – Dữ liệu không gian |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Raster Processing Pipeline |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Thu thập, clip, mosaic, resample và kiểm tra raster/DEM/land cover. Ghi lại quy trình xử lý để tái lập.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có quy trình tái lập, metadata và kiểm tra cell size. Không trộn raster khác độ phân giải mà không ghi nhận.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Khái niệm
+Raster là dữ liệu dạng lưới ô; mỗi cell lưu giá trị. Clip cắt theo vùng; mosaic ghép nhiều tile; resample tính lại lưới ở cell size khác. Resampling có thể làm thay đổi giá trị, vì vậy phương pháp phải phù hợp dữ liệu liên tục hay phân loại.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Quy trình
+1. Kiểm tra CRS, cell size, extent, band, datatype, nodata và date.
+2. Clip theo boundary đúng CRS.
+3. Mosaic chỉ khi tile tương thích hoặc có quy tắc xử lý seam.
+4. Chọn resampling: nearest neighbor cho lớp phân loại; bilinear/cubic thường dùng cho dữ liệu liên tục tùy mục tiêu.
+5. Không tự ý resample chỉ để tất cả file cùng kích thước.
+6. Ghi source raster, parameters, tool/version và output.
+7. Kiểm tra histogram, nodata, seam, cell alignment và pixel size.
+8. Đối chiếu một số vị trí với raster nguồn.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Tiêu chí nghiệm thu
+- [ ] Có pipeline/script tái lập.
+- [ ] Metadata CRS/cell size/extent/nodata đầy đủ.
+- [ ] Resampling method phù hợp loại dữ liệu.
+- [ ] Không trộn độ phân giải mà không ghi nhận.
+- [ ] Có QA seam, nodata và pixel alignment.
+- [ ] Có output và log phiên bản.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
-
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 5. Phụ thuộc
+T094 cung cấp CRS; T097 tạo lớp viễn thám; T098 dùng raster cho phân tích; T100 đóng gói.
