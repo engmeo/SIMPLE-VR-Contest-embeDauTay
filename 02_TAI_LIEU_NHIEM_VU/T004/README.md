@@ -158,8 +158,8 @@ Các đầu vào chưa hoàn tất phải được ghi thành giả định/deci
 
 ## 11. Hồ sơ bàn giao và bằng chứng
 - File sơ đồ có thể chỉnh sửa: [T004_Architecture_v3.drawio](deliverables/T004_Architecture_v3.drawio)
-- Bản đọc: [T004_Architecture_v3.pdf](deliverables/T004_Architecture_v3.pdf) (được sinh tự động; cần kiểm tra trạng thái workflow)
-- Bản Word: [T004_Architecture_v3.docx](deliverables/T004_Architecture_v3.docx) (được sinh tự động; cần kiểm tra trạng thái workflow)
+- Bản đọc PDF: đang chờ workflow tạo thành công; chưa có file phát hành.
+- Bản Word DOCX: đang chờ workflow tạo thành công; chưa có file phát hành.
 - Nguồn nội dung: [T004_Architecture_v3.md](deliverables/T004_Architecture_v3.md)
 - Commit sơ đồ: `7be462385d5a4f8baea67f8ece699768f0bc7696`
 - Phiên bản GAMA thực tế trong môi trường dự án: TBD / cần xác minh
