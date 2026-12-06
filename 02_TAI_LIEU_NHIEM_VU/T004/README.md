@@ -157,17 +157,19 @@ T009 định nghĩa biến chuẩn; T010 định nghĩa liên kết liên thế 
 Các đầu vào chưa hoàn tất phải được ghi thành giả định/decision pending, không tự xem là đã chốt.
 
 ## 11. Hồ sơ bàn giao và bằng chứng
-- File sơ đồ có thể chỉnh sửa:
-- Bản export PNG/PDF:
-- Commit chứa sơ đồ:
-- Phiên bản GAMA:
-- Phiên bản Unity:
-- Phiên bản SIMPLE Plugin:
-- XR runtime/thiết bị mục tiêu:
-- Kịch bản end-to-end đã chạy:
-- Log/test evidence:
-- Module còn ở trạng thái planned hoặc chưa xác minh:
-- Quyết định kiến trúc còn mở:
+- File sơ đồ có thể chỉnh sửa: [T004_Architecture_v3.drawio](deliverables/T004_Architecture_v3.drawio)
+- Bản đọc: [T004_Architecture_v3.pdf](deliverables/T004_Architecture_v3.pdf) (được sinh tự động; cần kiểm tra trạng thái workflow)
+- Bản Word: [T004_Architecture_v3.docx](deliverables/T004_Architecture_v3.docx) (được sinh tự động; cần kiểm tra trạng thái workflow)
+- Nguồn nội dung: [T004_Architecture_v3.md](deliverables/T004_Architecture_v3.md)
+- Commit sơ đồ: `7be462385d5a4f8baea67f8ece699768f0bc7696`
+- Phiên bản GAMA thực tế trong môi trường dự án: TBD / cần xác minh
+- Phiên bản Unity thực tế trong môi trường dự án: TBD / cần xác minh
+- Phiên bản SIMPLE Plugin thực tế trong môi trường dự án: TBD / cần xác minh
+- XR runtime/thiết bị mục tiêu: TBD / cần xác minh
+- Kịch bản end-to-end đã chạy: chưa có bằng chứng trong hồ sơ T004 này
+- Log/test evidence: cần bổ sung sau khi chạy kiểm thử
+- Module còn ở trạng thái PROPOSED/TBD: xem mục 13 trong tài liệu kiến trúc
+- Quyết định kiến trúc còn mở: xem mục 13 trong tài liệu kiến trúc
 
 **Lưu ý trạng thái:** Bảng nguồn ghi T004 là “Đang làm”. Trang này mô tả yêu cầu và cách hoàn thành; không tự chuyển thành “Đã hoàn thành”. Chỉ cập nhật trạng thái khi sơ đồ thực tế và bằng chứng kiểm tra đã được bổ sung.
 
