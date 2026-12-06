@@ -1,0 +1,17 @@
+% T004 PDF layout overrides — presentation only; source Markdown is unchanged.
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{etoolbox}
+
+% Give tables a little breathing room while keeping them inside the text block.
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\AtBeginEnvironment{longtable}{\small}
+\AtBeginEnvironment{tabular}{\small}
+\sloppy
