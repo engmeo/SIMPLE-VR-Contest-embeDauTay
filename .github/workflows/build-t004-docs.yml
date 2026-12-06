@@ -5,6 +5,9 @@ on:
     paths:
       - "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.md"
       - ".github/workflows/build-t004-docs.yml"
+concurrency:
+  group: build-t004-docs
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
