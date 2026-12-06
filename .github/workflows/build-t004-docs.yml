@@ -38,5 +38,7 @@ jobs:
           git add "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.docx" "02_TAI_LIEU_NHIEM_VU/T004/deliverables/T004_Architecture_v3.pdf"
           if ! git diff --cached --quiet; then
             git commit -m "docs(T004): generate Word and PDF handover"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
