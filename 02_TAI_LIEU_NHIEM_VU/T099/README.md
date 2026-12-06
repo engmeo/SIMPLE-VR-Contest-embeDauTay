@@ -1,34 +1,37 @@
 # T099 — Spatial Data Quality
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T099 |
-| Nhóm công việc | GIS & Remote Sensing – Dữ liệu không gian |
-| Công việc | Spatial Data Quality |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GIS & Remote Sensing – Dữ liệu không gian |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Spatial Data QA Report |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Kiểm tra resolution, temporal mismatch, missing data, positional accuracy và scale. Lập danh sách lỗi và hướng xử lý.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có bảng lỗi, mức độ ảnh hưởng, cách xử lý và giới hạn sử dụng.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Spatial data quality assurance (QA — đảm bảo chất lượng dữ liệu không gian) kiểm tra dữ liệu có phù hợp mục đích phân tích hay không. Dữ liệu có thể mở được nhưng vẫn sai CRS, quá thô, lệch thời gian hoặc vị trí không chính xác.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Nhóm kiểm tra
+CRS/datum; spatial resolution; temporal coverage/mismatch; completeness/missing; positional accuracy; thematic accuracy; geometry validity/topology; scale/fitness-for-purpose; license/provenance.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Lập inventory toàn bộ dataset và intended use.
+2. Chạy kiểm tra metadata, CRS, extent, resolution và timestamp.
+3. Kiểm tra missing/nodata, duplicate, invalid geometry và attribute consistency.
+4. Đánh giá positional accuracy/thematic accuracy theo reference nếu có.
+5. Đánh giá mismatch thời gian giữa các lớp; không ghép dữ liệu khác năm như cùng một trạng thái.
+6. Xếp lỗi theo severity: critical, major, minor, informational.
+7. Với mỗi lỗi ghi ảnh hưởng, cách xử lý, người phụ trách và trạng thái.
+8. Chạy lại QA sau xử lý và lưu report/version.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có QA checklist và kết quả cho từng dataset.
+- [ ] Có resolution, temporal mismatch, missing, positional accuracy và scale.
+- [ ] Lỗi có severity, ảnh hưởng và hướng xử lý.
+- [ ] Có bằng chứng kiểm tra và trạng thái sau sửa.
+- [ ] Giới hạn sử dụng được ghi rõ.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T099 rà soát dữ liệu T094–T098 trước khi đóng gói T100 và import vào mô hình.
