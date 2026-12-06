@@ -1,34 +1,38 @@
 # T057 — ATMOS Emissions-policy ABM
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T057 |
-| Nhóm công việc | ATMOS – Khí quyển & ô nhiễm |
-| Công việc | ATMOS Emissions-policy ABM |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | ATMOS – Khí quyển & ô nhiễm |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | ATMOS Emissions-policy ABM |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Thiết kế agent doanh nghiệp, phương tiện, cơ quan quản lý hoặc hộ dân nếu cần mô phỏng phản ứng trước chính sách giảm phát thải.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Agent có hành động làm thay đổi đầu vào phát thải theo quy tắc rõ ràng. Có thể kiểm tra tác động của hành động lên emission input.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+ABM chính sách phát thải mô tả phản ứng của tác nhân trước thuế, tiêu chuẩn, kiểm tra, khuyến khích hoặc thay đổi công nghệ. Mô hình chỉ cần khi hành vi thay đổi emission inventory; không dùng ABM để thay mô hình phát tán khí quyển.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Agent và quyết định
+Doanh nghiệp: sản lượng, công nghệ, chi phí kiểm soát, tuân thủ. Phương tiện/người đi lại: lựa chọn mode/route/fuel nếu có dữ liệu. Cơ quan quản lý: chính sách, ngân sách kiểm tra, mức thực thi. Hộ dân: lựa chọn hành vi nếu ảnh hưởng phát thải. Mỗi agent cần state, objective, constraints, information, rule, action và output.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn chính sách và nguồn phát thải T054 cần tác động.
+2. Chọn nhóm agent có quyền thay đổi hoạt động.
+3. Định nghĩa lựa chọn, chi phí, lợi ích và ràng buộc.
+4. Viết decision rule; ghi thông tin agent có và mức tuân thủ.
+5. Chuyển action thành activity data hoặc emission factor input.
+6. Giữ riêng hành vi agent và tính toán phát tán ở T055.
+7. Ghi nguồn/assumption cho elasticity, compliance và response.
+8. Test trường hợp không có chính sách, chính sách mạnh/yếu và dữ liệu thiếu.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có lý do dùng ABM.
+- [ ] Agent có state, rule, action và interaction.
+- [ ] Action làm thay đổi emission input có thể đo.
+- [ ] Có nguồn hoặc giả định công khai.
+- [ ] Không nhầm ABM hành vi với mô hình phát tán.
+- [ ] Có test và giới hạn.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T053/T054 cung cấp pollutant và inventory; T055 tính phát tán; T058 so sánh kịch bản chính sách.
