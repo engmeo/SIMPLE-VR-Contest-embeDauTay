@@ -1,9 +1,9 @@
 # T004 — Kiến trúc hệ thống THE INFINITE EARTH: THE NEXUS
 
-**Phiên bản:** 3.0  
+**Phiên bản:** 3.1  
 **Ngày:** 06-12-2026  
 **Ngôn ngữ:** Tiếng Việt  
-**Trạng thái:** Bản kiến trúc tham chiếu để triển khai và review — chưa phải xác nhận toàn bộ hệ thống đã được tích hợp, chạy hoặc nghiệm thu.
+**Trạng thái:** Bản kiến trúc tham chiếu mở rộng hệ sinh thái công cụ chuyên ngành — chưa xác nhận các công cụ đã được cài, tích hợp, chạy hoặc nghiệm thu.
 
 > **Quy tắc đọc:** `ĐÃ CÓ THEO TÀI LIỆU` nghĩa là chức năng được mô tả trong tài liệu chính thức của nền tảng; không tự động chứng minh nó đã được cài trên máy dự án. `ĐỀ XUẤT` là thiết kế cho dự án. `TBD / CẦN XÁC MINH` là quyết định hoặc bằng chứng còn thiếu. Không đổi trạng thái thành `VERIFIED` nếu chưa có log, commit, cấu hình hoặc kết quả kiểm thử truy xuất được.
 
@@ -198,6 +198,219 @@ Các mô tả dưới đây là **phạm vi nội dung dự án**. Công cụ ch
 | **INFERNO** | Biến đổi khí hậu, nhiệt, hạn hán, băng tan và thích ứng | Temperature anomaly, drought index, extreme events, climate scenario | CMIP6 làm forcing/scenario; chỉ số khí hậu và mô hình tác động phù hợp | Kịch bản khí hậu không đồng nghĩa dự báo chính xác cho một điểm nhỏ |
 | **OMEGA** | Chất thải, tái chế, vật liệu, tuần hoàn và vòng đời | Waste flow, collection rate, material recovery, emissions, lifecycle impact | openLCA cho đánh giá vòng đời; GAMA cho hành vi/tác nhân và dòng vật liệu | openLCA là LCA, không phải mô hình agent logistics mặc định |
 | **ENERGIA** | Năng lượng tái tạo, nhu cầu, cung ứng, lưu trữ và ổn định lưới | Demand, generation, capacity, storage, grid mix, emission factor | PyPSA cho hệ thống năng lượng và tối ưu lưới | Cần xác định độ chi tiết lưới và giả định vận hành |
+
+
+### 6.3 Hệ sinh thái công cụ chuyên ngành cho từng world
+
+Mỗi world được phân rã theo chuỗi **nguồn dữ liệu → tiền xử lý → mô hình/solver → phân tích/hiệu chỉnh → adapter → GAMA/Unity**. Đây là bản đồ lựa chọn công cụ, không phải yêu cầu cài tất cả cùng lúc. Nhãn **Ưu tiên** nghĩa là shortlist ứng viên; **Bổ trợ** là công cụ cho bài toán hẹp; **TBD** là phải chốt theo địa điểm, dữ liệu, độ phân giải, license và năng lực nhóm. Tất cả công cụ domain dưới đây là PROPOSED/CANDIDATE cho tới khi có bằng chứng cấu hình, adapter và kiểm thử trong repository.
+
+#### AQUA — Nước, thủy văn, chất lượng nước, rác và vi nhựa
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Dữ liệu nền | Copernicus Marine, EMODnet, GEBCO, HydroSHEDS, trạm đo địa phương | Dòng chảy, sóng, độ sâu, bờ biển, lưu vực và quan trắc. NetCDF/CF, GeoTIFF, vector, CSV. Dataset nền không tự mô phỏng rác/vi nhựa. |
+| Lưu vực | **SWAT+**, QSWAT+ (QGIS) | Cân bằng nước, dòng chảy, xói mòn, bùn cát, dinh dưỡng, quản lý lưu vực. Không phải solver thủy động lực cửa sông/ven biển. |
+| Thủy động lực | **Delft3D FM / Delft3D 4**; HEC-RAS cho sông phù hợp | Dòng chảy, sóng, mực nước, bùn cát. Cần bathymetry, lưới, điều kiện biên và hiệu chỉnh. |
+| Chất lượng nước | **D-Water Quality (Delft3D)**; WASP hoặc CE-QUAL-W2 tùy thủy vực | Oxy, dinh dưỡng, tảo, chất hữu cơ và chất ô nhiễm. Chọn theo thủy vực, số chiều và quá trình cần mô phỏng. |
+| Hạt trôi/rác nổi | **OpenDrift**, OpenOil, Delft3D-PART | Quỹ đạo hạt theo dòng/gió/sóng, beaching/stranding. OpenDrift là framework quỹ đạo; phải định nghĩa đặc tính hạt, nổi/chìm và phân rã; không mặc định là mô hình vi nhựa hoàn chỉnh. |
+| Phân tích/adapter | Python (xarray, pandas, SciPy), QGIS/GDAL, Jupyter; adapter Python CLI/API đề xuất | QA/QC, hiệu chỉnh, uncertainty; chuyển thành WaterState, pollutant field, particle layer. Raster lớn lưu artifact COG/NetCDF, WebSocket chỉ gửi metadata/state nhỏ. |
+
+**Prototype AQUA:** SWAT+ nếu có lưu vực; QGIS/GDAL; chọn một solver thủy động lực theo miền nghiên cứu; OpenDrift cho hạt trôi. Chất lượng nước chuyên sâu và vi nhựa là bài toán riêng cần đặc tả.
+
+#### GAIA — Rừng, đa dạng sinh học, sinh cảnh và phục hồi
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Viễn thám | Sentinel-1/2, Landsat, MODIS; **Google Earth Engine (GEE)**; QGIS/SNAP | Phân loại land cover, biến động rừng, cháy, chỉ số thực vật. Phải kiểm định mẫu; cloud mask, mùa vụ và độ phân giải ảnh ảnh hưởng kết quả. |
+| Dịch vụ hệ sinh thái | **InVEST**: Habitat Quality, Carbon Storage, Crop Pollination, Water Yield, Sediment/Nutrient Delivery, Coastal Blue Carbon... | Định lượng/lập bản đồ dịch vụ hệ sinh thái. Dựa trên giả định/hàm sản xuất; không thay mô hình quần thể chi tiết. |
+| Kết nối sinh cảnh | **Circuitscape**, Omniscape, Linkage Mapper | Hành lang sinh thái theo resistance surface. Phụ thuộc resistance surface và định nghĩa loài. |
+| Ưu tiên bảo tồn | **Marxan / Marxan with Zones** | Chọn khu vực theo mục tiêu, chi phí và ràng buộc; là công cụ hỗ trợ quyết định không gian, không tự dự báo động lực sinh thái. |
+| Dữ liệu loài/đánh giá | GBIF, IUCN Red List, eBird/nguồn địa phương; R/Python, spatial cross-validation, field survey | Occurrence, taxonomy, tình trạng bảo tồn; kiểm tra thiên lệch lấy mẫu, license, độ chính xác theo lớp/không gian. |
+| Adapter | GIS/Python adapter | Đưa habitat, biomass/carbon, corridor, disturbance thành raster/vector artifact và GAMA/Unity state; phân biệt quan sát, kết quả mô hình và trạng thái agent. |
+
+**Prototype GAIA:** Sentinel/Landsat + GEE hoặc QGIS; InVEST cho habitat/ecosystem services; Circuitscape nếu cần hành lang sinh thái. Marxan chỉ thêm khi có bài toán quy hoạch bảo tồn.
+
+#### TERRA — Đất, nông nghiệp, xói mòn và suy thoái
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Dữ liệu nền | SoilGrids/ISRIC, FAO, DEM, Sentinel/Landsat, khảo sát địa phương | Soil texture, organic carbon, slope, land cover, moisture proxy. Dữ liệu toàn cầu không thay khảo sát địa phương. |
+| Tiền xử lý | QGIS, GDAL, GRASS GIS, SAGA GIS | Terrain derivatives, watershed, raster algebra, soil maps. Ghi CRS, resampling, resolution, NoData. |
+| Xói mòn | **RUSLE2**, **WEPP**, RHEM cho rangeland | Soil loss/runoff/erosion. RUSLE2 không mô tả đầy đủ mọi quá trình vận chuyển bùn cát; WEPP cần nhiều tham số. |
+| Thủy văn/dinh dưỡng | **SWAT+** | Nước, nutrient, sediment, land management. Chọn quy mô lưu vực và hiệu chỉnh. |
+| Cây trồng | **APSIM**, **DSSAT** khi cần | Sinh trưởng, năng suất, lịch mùa vụ, stress. Không cần nếu gameplay chỉ dùng soil-health indicator. |
+| Độ ẩm/khô hạn/hiệu chỉnh | ERA5-Land, SMAP, Sentinel-1, trạm đo; SWAT-CUP/R-SWAT; Python/R | Soil-moisture forcing/indicator; sensitivity, calibration, uncertainty, validation. Không biến chỉ số nguy cơ thành lượng vật chất nếu chưa định nghĩa. |
+| Adapter | Python GIS/model adapter | SoilState, erosion risk, nutrient/crop state qua raster/time series + metadata. |
+
+**Prototype TERRA:** QGIS/GDAL + SWAT+ cho watershed/soil-water-nutrient; RUSLE2 hoặc WEPP cho câu hỏi xói mòn rõ ràng. APSIM/DSSAT chỉ thêm khi cần năng suất/cây trồng.
+
+#### NOVA — Đô thị, ngập, thoát nước, đảo nhiệt và không gian xanh
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Dữ liệu đô thị | Building footprints, road network, DEM/LiDAR, land cover, dữ liệu quy hoạch | Hình học, cao độ, bề mặt không thấm, mạng đường. Thống nhất vertical datum, CRS, building height, LOD. |
+| Mưa–thoát nước | **EPA SWMM** | Runoff, drainage network, storage, LID/green infrastructure, water quality. Là mô hình mạng thoát nước, không thay solver thủy lực 2D toàn mặt đất. |
+| Ngập mặt đất/sông | **HEC-RAS 2D**, LISFLOOD-FP hoặc solver phù hợp | 1D/2D flood routing, depth, velocity, inundation. Cần terrain, mesh, roughness, boundary conditions và calibration. |
+| Vi khí hậu | **ENVI-met**; PALM-4U/WRF tùy scale | Tương tác bề mặt–cây–không khí, nhiệt, gió, bức xạ, tiện nghi nhiệt. ENVI-met hợp micro-scale, tính toán tốn thời gian; không thay mô hình khí hậu vùng. |
+| Tòa nhà | **EnergyPlus**, OpenStudio | Năng lượng công trình, tải nhiệt/lạnh, envelope/shading. Không thay mô hình lưới điện thành phố. |
+| Không gian xanh | InVEST Urban Cooling/Urban Flood Risk Mitigation; GEE/QGIS | Dịch vụ hệ sinh thái đô thị, giữ nước, làm mát; không thay solver vi khí hậu/thoát nước vật lý. |
+| Adapter | GIS raster/vector + time-series adapter | Flood depth, heat field, exposure, accessibility → COG/NetCDF/CSV → Unity overlay/terrain; đồng bộ timestep giữa solver. |
+
+**Prototype NOVA:** SWMM cho drainage; HEC-RAS 2D nếu cần ngập mặt đất; ENVI-met cho một khu vực vi khí hậu nhỏ. EnergyPlus chỉ thêm khi có nội dung công trình/năng lượng tòa nhà.
+
+#### ATMOS — Khí quyển, phát thải, khí tượng và chất lượng không khí
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Khí tượng nền | **ERA5 / ERA5-Land**, trạm khí tượng | Gió, nhiệt, độ ẩm, mưa, bức xạ, điều kiện biên. ERA5 có lưới toàn cầu cỡ hàng chục km; không đại diện trực tiếp street canyon. |
+| Thành phần khí quyển | **CAMS** forecasts/reanalysis; trạm quan trắc | Aerosol, ozone, NO₂ và thành phần khí quyển theo sản phẩm; không thay mô hình phát tán nguồn thải cục bộ. |
+| Kiểm kê phát thải | EDGAR/EMEP hoặc kiểm kê địa phương; MOVES/COPERT cho giao thông khi phù hợp | Emission inventory theo sector/source. Ghi năm cơ sở, phương pháp, độ phân giải, hệ số phát thải. |
+| Phát tán cục bộ | **AERMOD**; CALPUFF khi bài toán phù hợp | Nồng độ do nguồn thải theo khí tượng/địa hình. Chọn theo guideline, địa hình, khoảng cách và loại nguồn. |
+| Hóa học khu vực | **CMAQ**, WRF-Chem | Hóa học–vận chuyển–lắng đọng đa chất ô nhiễm; tính toán và dữ liệu đầu vào nặng, không phải MVP mặc định. |
+| Quan trắc/QA/adapter | OpenAQ nếu coverage phù hợp, trạm địa phương, Python/R; Air-quality field adapter | So sánh model/observation; đưa pollutant concentration, plume/heatmap sang Unity và GAMA exposure. Không đổi concentration thành AQI nếu thiếu chuẩn, breakpoint và averaging period. |
+
+**Prototype ATMOS:** ERA5 + CAMS làm nền; AERMOD nếu câu hỏi là nguồn thải cục bộ phù hợp. CMAQ/WRF-Chem là hướng khu vực nâng cao. Phải chốt chuẩn AQI và averaging period.
+
+#### INFERNO — Khí hậu, cực đoan, hạn hán, nóng lên và thích ứng
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Kịch bản | **CMIP6 qua ESGF** | Ensemble mô hình khí hậu, SSP/forcing. CMIP6 là tập hợp output mô hình, không phải một solver duy nhất. |
+| Lịch sử/baseline | ERA5, ERA5-Land, station observations | Baseline và đánh giá sai lệch; reanalysis cũng có bias/độ phân giải giới hạn. |
+| Tác động liên ngành | **ISIMIP** protocols/data; impact models theo nước/cây trồng/hệ sinh thái | Đưa forcing khí hậu vào mô hình tác động. ISIMIP là framework/data/protocol, không phải impact solver. |
+| Xử lý khí hậu | **xclim**, xarray, CDO/NCO | Climate indices, aggregation, bias adjustment, ensemble processing. Công bố baseline, threshold và bias-correction method. |
+| Cực đoan/downscaling | Climpact/ETCCDI indices, Python/R; statistical downscaling hoặc WRF | Heatwave, extreme precipitation, drought, regional forcing. Downscaling không tự tạo độ chính xác; cần đánh giá độc lập. |
+| Adapter | Climate scenario adapter | Climate forcing/heat/drought indicators sang AQUA/GAIA/TERRA/NOVA/ENERGIA; giữ model, SSP, time window, baseline, ensemble member. |
+
+**Prototype INFERNO:** ESGF/CMIP6 + ERA5 baseline + xarray/xclim; đưa kịch bản có metadata sang các world. WRF/downscaling chỉ khi có yêu cầu và năng lực tính toán.
+
+#### OMEGA — Chất thải, vật liệu, tái chế và kinh tế tuần hoàn
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Dòng vật liệu | Thống kê rác địa phương, Eurostat/World Bank/UN datasets tùy khu vực | Thành phần rác, phát sinh, thu gom, xử lý, tái chế. Dữ liệu quốc gia không đại diện chính xác cấp phường/quận. |
+| LCA | **openLCA** + database phù hợp (ví dụ ecoinvent nếu license cho phép) | Tác động vòng đời, so sánh kịch bản. Phần mềm và database có license riêng; không mặc định database miễn phí. |
+| LCA lập trình | **Brightway** (Python) | Workflow LCA tự động hóa, sensitivity/scenario; quản lý database, method version, process mapping. |
+| Waste treatment | **EASETECH** hoặc model theo công nghệ/dòng rác | Xử lý chất thải, công nghệ, phát thải, thu hồi; chọn theo loại rác và phạm vi địa lý. |
+| Material Flow Analysis | **STAN** hoặc Python/pandas custom MFA | Cân bằng vật chất giữa hộ gia đình, thu gom, phân loại, tái chế, chôn lấp. Phân biệt khối lượng ướt/khô và kiểm tra mass balance. |
+| Hành vi/logistics | GAMA agents; OR-Tools/VRP solver nếu tối ưu tuyến | Phân loại, tham gia thu gom, tuyến xe, điểm tập kết. GAMA mô phỏng hành vi; tối ưu tuyến là bài toán riêng. |
+| Adapter | Material-flow adapter | Waste generation, collection, recovery, landfill, emissions qua CSV/Parquet/GeoPackage; chuẩn hóa kg/tấn, wet/dry basis, thời gian, taxonomy. |
+
+**Prototype OMEGA:** GAMA cho hành vi + MFA có kiểm tra cân bằng khối lượng; openLCA để so sánh tác động vòng đời khi có inventory/database hợp lệ. Brightway nếu cần tự động hóa Python.
+
+#### ENERGIA — Nguồn điện, lưới, lưu trữ và chuyển dịch năng lượng
+
+| Lớp | Công cụ / nguồn dữ liệu | Vai trò và ranh giới |
+|---|---|---|
+| Dữ liệu hệ thống | Load/generation/plant/network data, ERA5, dữ liệu vận hành địa phương | Phụ tải, công suất, phát điện, thời tiết, topology; kiểm tra quyền truy cập dữ liệu vận hành. |
+| Quy hoạch/tối ưu | **PyPSA**, **Calliope**, **oemof.solph** | Capacity expansion, dispatch, storage, sector coupling, network constraints. Kết quả phụ thuộc giả định, độ phân giải và solver. |
+| Phân tích lưới | **pandapower**, MATPOWER | Power flow, short circuit, network analysis; không đồng nghĩa tối ưu quy hoạch dài hạn. |
+| Công trình/phụ tải | EnergyPlus/OpenStudio | Nhu cầu năng lượng tòa nhà; không thay mô hình vận hành toàn lưới. |
+| Năng lượng tái tạo | NREL SAM, PVWatts, solar/wind resource datasets | Profile PV/wind/storage theo công nghệ/địa điểm; kiểm tra giả định thiết bị, suy hao, vị trí. |
+| Solver tối ưu | **HiGHS**, CBC hoặc solver thương mại | LP/MILP/QP tùy framework; chọn theo license, kích thước và tính năng. |
+| Adapter | Energy system adapter | Generation, demand, storage SOC, grid mix, emission factor → time series/network summary → GAMA/Unity. Không gửi lưới chi tiết tần suất cao nếu trải nghiệm không cần. |
+
+**Prototype ENERGIA:** PyPSA cho hệ thống/lưới và tối ưu; pandapower cho phân tích lưới phân phối; SAM/PVWatts tạo profile PV khi cần. Không lấy lưới châu Âu làm đại diện Việt Nam nếu chưa thay topology và tham số.
+
+### 6.4 Nền tảng dùng chung cho nhiều world
+
+| Năng lực | Công cụ/chuẩn ứng viên | World | Quy tắc |
+|---|---|---|---|
+| GIS/ETL | QGIS, GDAL, GRASS GIS, SAGA GIS | Cả 8 | Chuẩn CRS, resolution, NoData, metadata; pipeline tái lập |
+| Ảnh vệ tinh | Google Earth Engine, ESA SNAP, rasterio/rioxarray | GAIA, TERRA, NOVA, AQUA, INFERNO | GEE là dịch vụ cloud có quota/điều khoản; SNAP xử lý Sentinel tại máy |
+| Dữ liệu đa chiều | xarray, netCDF4, cfgrib, Zarr, CDO, NCO | AQUA, TERRA, ATMOS, INFERNO, ENERGIA | Tuân thủ CF conventions, coordinate/time metadata, chunking |
+| Phân tích | Python, pandas, NumPy, SciPy, Jupyter; R | Cả 8 | Notebook dùng khám phá; production cần script/job có test |
+| Điều phối job | Scientific Job Orchestrator (PROPOSED) | World có solver nặng | Chạy async; lưu input/output/version; không khóa Unity frame loop |
+| Agent-based | GAMA/GAML + SIMPLE GAMA Plugin | Cả 8 | Hành vi/agent/tương tác; không thay solver vật lý chuyên ngành |
+| 3D/XR | Blender → GLB/glTF/FBX → Unity 6/XR | Cả 8 | Asset là lớp trình bày; dữ liệu khoa học giữ riêng |
+| Kiểm định | pytest, Pandera/Great Expectations, model-specific validation | Cả 8 | Schema, unit, mass/energy balance, benchmark, uncertainty |
+
+### 6.5 Quy tắc chọn công cụ — không cài cả hệ sinh thái cùng lúc
+
+Mỗi domain owner phải tạo Tool Selection Record trước khi đưa công cụ vào build:
+
+| Trường bắt buộc | Câu hỏi |
+|---|---|
+| Bài toán | Cần mô phỏng/đánh giá đại lượng nào, ở quy mô nào? |
+| Độ trung thực | Indicator/gameplay abstraction hay solver vật lý/khoa học? |
+| Input | Dataset, nguồn, license, CRS, unit, time-step? |
+| Output | Biến, định dạng, độ phân giải, uncertainty, kích thước artifact? |
+| Phương pháp | Physics-based, empirical, statistical, optimization hay agent-based? |
+| Validation | Quan trắc/benchmark nào, metric nào? |
+| Tích hợp | CLI, Python API, REST, file exchange hay GUI-only? |
+| Vận hành | OS, CPU/RAM/GPU/HPC, thời gian chạy, dependencies? |
+| Chi phí/rủi ro | License/database/cloud quota/dữ liệu nhạy cảm? |
+| Quyết định | Adopt / Trial / Defer / Reject, người duyệt và ngày review? |
+
+Ưu tiên công cụ chạy batch/headless hoặc có API/file contract ổn định. Công cụ GUI-only vẫn có thể dùng nghiên cứu nhưng không được giả định đã tự động hóa. Mỗi world chọn một vertical slice trước; các công cụ còn lại giữ candidate.
+
+### 6.6 Luồng tích hợp chuẩn cho domain solver
+
+```text
+Dataset / API / Observation
+        |
+        v
+Ingestion + License + Metadata Check
+        |
+        v
+GIS / Scientific Preprocessing
+        |
+        v
+Domain Input Adapter
+        |
+        +------> GAMA (agent & behavior model)
+        |
+        +------> Domain Solver (SWAT+, Delft3D, SWMM, ...)
+                         |
+                         v
+               Output Adapter + QA
+                         |
+               Artifact Store (COG/NetCDF/Parquet)
+                         |
+               Small Result Contract (JSON)
+                         |
+                 GAMA / WebPlatform
+                         |
+                     Unity / XR
+```
+
+- Solver batch không chạy trong Unity main thread.
+- Mỗi job có job_id, scenario_id, model_id, model_version, input_revision, config_hash, status, started_at, finished_at, artifact_uri và quality_flags.
+- Unity nhận dữ liệu đủ cho hiển thị/tương tác: field tile/LOD, summary, event, timestamp và artifact reference.
+- Khi người chơi đổi policy/scenario, GAMA phát command/event; orchestrator chạy async; output chỉ áp dụng khi QA đạt và scenario revision còn đúng. Không áp output cũ lên scenario mới.
+- Cần cache theo input/config hash, timeout, retry, cancellation và trạng thái FAILED/STALE/INVALID.
+- Kết quả hiển thị phải phân biệt OBSERVED, MODELLED, SCENARIO, ILLUSTRATIVE; không trình bày indicator minh họa như phép đo thực tế.
+
+### 6.7 Kế hoạch triển khai theo ưu tiên
+
+| Giai đoạn | Phạm vi | Kết quả bắt buộc |
+|---|---|---|
+| P0 — Nền dữ liệu | QGIS/GDAL, schema, CRS/unit/time, artifact storage | Một dataset mẫu/world, metadata và validation report |
+| P1 — Một vertical slice | Chọn một world có dữ liệu và câu hỏi rõ; đề xuất TERRA hoặc NOVA | Input tái lập → solver → kiểm định → GAMA state → Unity visualization |
+| P2 — Coupling | Mở rộng AQUA/GAIA/ATMOS/INFERNO theo dữ liệu | Một coupling có biến, unit, timestep, test và provenance |
+| P3 — Kinh tế tuần hoàn/năng lượng | OMEGA + ENERGIA | Material/energy balance, scenario compare, KPI |
+| P4 — Độ trung thực cao | Solver khu vực, ensemble, uncertainty, co-simulation | Benchmark, profiling, versioned workflow, evidence |
+
+Thứ tự là đề xuất quản trị rủi ro, có thể đổi theo gameplay, dữ liệu và nhân lực.
+
+### 6.8 Ma trận công cụ và trạng thái trong dự án
+
+| Công cụ | World | Trạng thái tại thời điểm lập tài liệu |
+|---|---|---|
+| GAMA/GAML, SIMPLE WebPlatform, Unity 6/XR | Dùng chung | BASELINE DOC; phiên bản/cài đặt thực tế cần đối chiếu môi trường |
+| QGIS/GDAL, Blender | Dùng chung | Candidate nền tảng; chưa xác nhận toàn bộ pipeline đã cấu hình |
+| SWAT+, Delft3D, D-Water Quality, OpenDrift | AQUA/TERRA | PROPOSED/CANDIDATE; chưa có bằng chứng adapter/model run |
+| GEE, InVEST, Circuitscape, Marxan | GAIA | PROPOSED/CANDIDATE |
+| RUSLE2, WEPP, APSIM/DSSAT | TERRA | PROPOSED/CANDIDATE |
+| EPA SWMM, HEC-RAS 2D, ENVI-met, EnergyPlus | NOVA | PROPOSED/CANDIDATE |
+| CAMS, ERA5, AERMOD, CMAQ/WRF-Chem | ATMOS | PROPOSED/CANDIDATE |
+| CMIP6/ESGF, ISIMIP, xclim, WRF | INFERNO | PROPOSED/CANDIDATE |
+| openLCA, Brightway, EASETECH, STAN | OMEGA | PROPOSED/CANDIDATE |
+| PyPSA, pandapower, Calliope/oemof, SAM, HiGHS | ENERGIA | PROPOSED/CANDIDATE |
+| Scientific Job Orchestrator | Dùng chung | PROPOSED — cần thiết kế/triển khai nếu vertical slice chứng minh nhu cầu |
+
+**Điều kiện nâng trạng thái:** CONFIGURED cần manifest/cấu hình; INTEGRATED cần adapter + contract trong repo; TESTED cần input/output mẫu, log, test và môi trường; VALIDATED cần benchmark/quan trắc và phương pháp do domain owner duyệt.
+
 
 ### 6.1 Ví dụ quan hệ nhân quả cần đánh giá
 
@@ -432,6 +645,21 @@ Công cụ/mô hình khoa học ứng viên cần thẩm định riêng:
 - CMIP6: https://wcrp-cmip.org/cmip6/
 - openLCA: https://www.openlca.org/
 - PyPSA: https://pypsa.org/
+
+- Delft3D / D-Water Quality / OpenDrift: https://oss.deltares.nl/web/delft3d ; https://www.deltares.nl/en/software-and-data/products/d-water-quality ; https://opendrift.github.io/
+- SWAT+ official tools: https://swat.tamu.edu/software/
+- Soil erosion tools (RUSLE2, WEPP, RHEM): https://www.nrcs.usda.gov/resources/tech-tools/soil-erosion-tools
+- InVEST model catalogue: https://naturalcapitalalliance.stanford.edu/invest/models
+- Google Earth Engine: https://developers.google.com/earth-engine/
+- EPA SWMM: https://www.epa.gov/water-research/storm-water-management-model-swmm
+- HEC-RAS: https://www.hec.usace.army.mil/software/hec-ras/features.aspx
+- ENVI-met model architecture: https://model.envi-met.com/hg2e/doku.php?id=intro:modelconept
+- EPA AERMOD: https://www.epa.gov/scram/air-quality-dispersion-modeling-preferred-and-recommended-models
+- EPA CMAQ: https://www.epa.gov/cmaq
+- ERA5: https://www.ecmwf.int/en/forecasts/datasets/complete-era5-global-atmospheric-reanalysis
+- CMIP overview / ESGF: https://wcrp-cmip.org/cmip-overview/
+- PyPSA features: https://docs.pypsa.org/latest/home/features/
+- Open power tools portal: https://opentools.globalpst.org/
 
 ---
 
