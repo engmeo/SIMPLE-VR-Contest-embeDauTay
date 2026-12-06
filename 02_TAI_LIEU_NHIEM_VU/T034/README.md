@@ -1,34 +1,38 @@
 # T034 — Soil Properties Dataset
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T034 |
-| Nhóm công việc | TERRA – Đất & lưu vực |
-| Công việc | Soil Properties Dataset |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | TERRA – Đất & lưu vực |
+| Owner | Đỗ Gia Linh |
+| Trạng thái | Đang làm |
+| Đầu ra | Soil Property Dataset |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Phân loại nhóm đất, tầng đất, kết cấu, độ thấm, dung trọng và hàm lượng hữu cơ. Thu thập dữ liệu theo khu vực và độ sâu nếu có.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có đơn vị, độ sâu, nguồn, độ phân giải và độ tin cậy. Không gán một bộ thuộc tính đất cho toàn khu vực nếu dữ liệu thể hiện sự khác biệt.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T034 tạo bộ thuộc tính đất theo không gian và độ sâu để phục vụ xói mòn, thấm, dòng chảy và mô hình lưu vực. Soil texture (thành phần cơ giới) mô tả tỷ lệ cát, limon và sét; bulk density (dung trọng) là khối lượng đất khô trên thể tích; soil organic matter/carbon mô tả thành phần hữu cơ. Các thuộc tính này không thể thay thế lẫn nhau.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Trường dữ liệu
+Soil unit/class; horizon/depth range; sand/silt/clay fraction; bulk density; organic matter/carbon; saturated hydraulic conductivity/permeability; available water capacity nếu có; pH nếu cần; geometry/grid; unit; source; date; resolution; uncertainty; method.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chốt boundary TERRA và độ sâu cần mô tả.
+2. Thu thập bản đồ đất, hồ sơ phẫu diện, dữ liệu kiểm kê hoặc nguồn phù hợp.
+3. Kiểm tra CRS, độ phân giải, năm, depth interval và đơn vị.
+4. Chuẩn hóa phân loại đất; lưu mapping giữa hệ phân loại nếu nguồn khác nhau.
+5. Không gán giá trị của một phẫu diện cho toàn khu vực nếu không có phương pháp nội suy/đại diện.
+6. Ghi dữ liệu thiếu và độ tin cậy; không tự lấp bằng giá trị trung bình mà không đánh dấu.
+7. Tạo bảng thuộc tính liên kết với polygon/raster cell.
+8. Kiểm tra giá trị vật lý, tổng tỷ lệ thành phần cơ giới và tính nhất quán độ sâu.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có phân loại đất và depth interval.
+- [ ] Mỗi thuộc tính có đơn vị, nguồn và phương pháp.
+- [ ] Có CRS, độ phân giải và phạm vi.
+- [ ] Có uncertainty/quality flag.
+- [ ] Không gán đồng nhất thuộc tính khi dữ liệu cho thấy khác biệt.
+- [ ] Có kiểm tra miền giá trị và dữ liệu thiếu.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T034 là đầu vào cho T035 (xói mòn), T039 (SWAT+), T041/T042 (sử dụng đất và can thiệp). Metadata phải tuân T007/T009.
