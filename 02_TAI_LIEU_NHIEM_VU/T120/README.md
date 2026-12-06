@@ -1,34 +1,40 @@
 # T120 — Cross-world Impact Propagation Model
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T120 |
-| Nhóm công việc | Liên kết 8 thế giới & đánh giá đánh đổi |
-| Công việc | Cross-world Impact Propagation Model |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Liên kết 8 thế giới & đánh giá đánh đổi |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Cross-world Impact Propagation Module |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Triển khai cơ chế truyền tác động giữa các mô hình. Khi một thế giới thay đổi trạng thái, adapter phải chuyển các biến liên quan sang thế giới nhận. Xử lý đơn vị, thời gian, vị trí và thứ tự cập nhật.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Ít nhất một chuỗi liên kết chạy được từ thế giới nguồn đến thế giới nhận. Có test dữ liệu đầu vào/đầu ra, chuyển đổi đơn vị và timestep. Không chỉ vẽ mũi tên kết nối trên giao diện.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T120 biến causal link thành luồng dữ liệu thực thi. Khi state của producer thay đổi, module phải tạo payload đúng schema, chuyển đổi đơn vị/không gian/thời gian và cập nhật consumer theo thứ tự xác định. Mục tiêu tối thiểu là một link end-to-end chạy được, không cần tích hợp tất cả cặp world cùng lúc.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Kiến trúc module
+Trigger/source update; producer output reader; schema validator; unit converter; spatial mapper; temporal aligner; uncertainty/provenance handler; consumer updater; acknowledgement/logging. Mỗi bước phải có input/output và lỗi xác định.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình triển khai
+1. Chọn edge từ T119 và interface T010.
+2. Chốt variable schema T009/T110.
+3. Xác định trigger và thời điểm phát dữ liệu.
+4. Implement producer extraction và consumer update.
+5. Thực hiện unit conversion, spatial mapping và timestep alignment.
+6. Bảo toàn source class/uncertainty.
+7. Xử lý duplicate, stale, missing và out-of-order messages.
+8. Tạo test input/output với giá trị biết trước.
+9. Chạy end-to-end và ghi log tại producer, adapter, consumer.
+10. Kiểm tra vòng lặp phản hồi ngoài ý muốn và thứ tự cập nhật.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Ít nhất một chuỗi liên kết chạy end-to-end.
+- [ ] Có schema/unit/spatial/time mapping.
+- [ ] Có test đầu vào/đầu ra và conversion.
+- [ ] Có log/acknowledgement và error handling.
+- [ ] Có provenance/uncertainty.
+- [ ] Không chỉ là mũi tên UI hoặc dữ liệu hard-code.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T010/T009/T110–T113 và causal map T119; kiểm thử toàn chuỗi tại T128.
