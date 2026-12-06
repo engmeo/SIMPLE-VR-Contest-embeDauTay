@@ -1,34 +1,38 @@
 # T118 — Common Sustainability Framework
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T118 |
-| Nhóm công việc | Liên kết 8 thế giới & đánh giá đánh đổi |
-| Công việc | Common Sustainability Framework |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Liên kết 8 thế giới & đánh giá đánh đổi |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Common Sustainability Framework & Indicator Matrix |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xây dựng khung đánh giá chung cho 8 thế giới theo ba nhóm: môi trường, xã hội và kinh tế. Mỗi nhóm có chỉ số phù hợp, đơn vị, cách đo và đối tượng chịu tác động. Ví dụ: chất lượng nước, đa dạng sinh học, phát thải, chi phí, sinh kế, khả năng tiếp cận dịch vụ.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có bộ chỉ số chung và chỉ số riêng từng thế giới. Mỗi chỉ số có định nghĩa, đơn vị, nguồn và phương pháp đánh giá. Không cộng các chỉ số khác bản chất thành một điểm tổng nếu chưa có phương pháp giải thích.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T118 tạo một khung so sánh bền vững cho tám thế giới nhưng không ép các ngành dùng một chỉ số duy nhất. Ba trụ cột là môi trường, xã hội và kinh tế; chúng có thể xung đột. Một phương án có thể cải thiện chất lượng nước nhưng tăng chi phí hoặc làm giảm sinh kế của một nhóm.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Cấu trúc indicator matrix
+Mỗi chỉ số cần: Indicator ID; pillar; world; definition; unit; direction of improvement; measurement/calculation method; spatial/temporal scale; source; affected group; uncertainty; aggregation rule; limitations. Direction of improvement phải ghi rõ tăng là tốt hay xấu, hoặc có miền tối ưu.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chốt câu hỏi đánh giá và decision context.
+2. Lập chỉ số môi trường, xã hội, kinh tế cho từng world.
+3. Chọn một số chỉ số chung để so sánh, đồng thời giữ chỉ số chuyên ngành.
+4. Định nghĩa đơn vị, phương pháp và nguồn.
+5. Xác định ai/đâu chịu tác động; tránh chỉ báo cáo trung bình toàn hệ.
+6. Kiểm tra trùng lặp giữa chỉ số và nguy cơ double counting.
+7. Nếu chuẩn hóa hoặc gộp chỉ số, công bố công thức, trọng số và sensitivity.
+8. Nếu chưa có phương pháp tổng hợp có thể bảo vệ, trình bày dashboard đa chiều thay vì một điểm tổng.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có ba trụ cột môi trường/xã hội/kinh tế.
+- [ ] Có chỉ số chung và chỉ số riêng từng world.
+- [ ] Mỗi chỉ số có definition, unit, source và method.
+- [ ] Có hướng tốt/xấu và nhóm chịu tác động.
+- [ ] Có scale và uncertainty.
+- [ ] Không cộng chỉ số khác bản chất thành điểm tổng thiếu phương pháp.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T118 dùng T009/T007 và các indicator T016/T027/T047/T062/T076…; là nền cho T121/T122/T124/T128.
