@@ -1,34 +1,36 @@
 # T051 — Meteorological Domain
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T051 |
-| Nhóm công việc | ATMOS – Khí quyển & ô nhiễm |
-| Công việc | Meteorological Domain |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | ATMOS – Khí quyển & ô nhiễm |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Meteorological Domain Specification |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xác định miền không gian và thời gian nghiên cứu khí quyển. Chọn khu vực, độ cao, thời đoạn và phạm vi cần mô phỏng.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có phạm vi không gian, thời gian, độ cao và lý do lựa chọn. Phù hợp với dữ liệu khí tượng sẵn có.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Ý nghĩa
+Meteorological domain (miền khí tượng) là vùng không gian và thời gian mà dữ liệu khí tượng/mô hình được xem xét. Với phát tán chất ô nhiễm, miền phải đủ lớn để bao quát nguồn phát thải và vùng nhận, đồng thời phải xác định độ cao/lớp khí quyển phù hợp. Không chọn miền chỉ theo ranh giới hành chính nếu luồng khí vượt qua ranh giới đó.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Thông số cần chốt
+Boundary/coordinates; CRS; horizontal extent; vertical levels/height; time period; temporal resolution; terrain/land-use context; source locations; receptor area; prevailing wind considerations; data availability; limitations.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chốt câu hỏi: phát tán nguồn điểm, nguồn diện hay so sánh phơi nhiễm.
+2. Xác định nguồn và vùng nhận từ T054/T056.
+3. Chọn extent có thể bao trùm vùng ảnh hưởng cần nghiên cứu.
+4. Chọn độ cao/lớp dữ liệu theo mô hình và nguồn forcing.
+5. Chọn thời đoạn có dữ liệu tương thích; tránh ghép các chuỗi không cùng thời gian.
+6. Ghi lý do chọn, vùng ngoài miền và nguy cơ biên.
+7. Kiểm tra miền có phù hợp độ phân giải khí tượng và địa hình không.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có boundary/coordinates và CRS.
+- [ ] Có thời đoạn, timestep và độ cao.
+- [ ] Có lý do chọn miền gắn với nguồn và vùng nhận.
+- [ ] Có kiểm tra tương thích với dữ liệu khí tượng.
+- [ ] Ghi rõ giới hạn và vùng nằm ngoài miền.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T051 định hướng T052–T058; dùng chung với emission inventory T054 và exposure T056.
