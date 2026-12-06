@@ -1,34 +1,40 @@
 # T040 — Sediment Export Interface
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T040 |
-| Nhóm công việc | TERRA – Đất & lưu vực |
-| Công việc | Sediment Export Interface |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | TERRA – Đất & lưu vực |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Sediment Export Interface |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xây dựng đầu ra runoff/sediment yield để truyền sang AQUA. Xác định vị trí dòng chảy đi vào sông/hồ, đơn vị tải lượng và timestep.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có đơn vị, timestep, vị trí nhận, mapping không gian và uncertainty. AQUA có thể đọc dữ liệu mà không nhầm sediment load với concentration.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T040 là hợp đồng đầu ra từ TERRA sang AQUA. Runoff là dòng chảy mặt; sediment yield là lượng trầm tích được tạo/đưa ra khỏi đơn vị không gian theo định nghĩa mô hình; sediment load là khối lượng trầm tích đi qua mặt cắt trong một đơn vị thời gian. Concentration là khối lượng trên thể tích nước. Bốn khái niệm không được dùng thay thế nhau.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Đặc tả interface
+Link ID; producer model; receiver AQUA reach/lake; variable; value; unit; spatial ID/geometry; timestep; simulation time; aggregation; source class; uncertainty; schema version; missing-data flag.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Xác định output thực sự có từ mô hình TERRA/SWAT+/erosion model.
+2. Chốt biến và định nghĩa; phân biệt soil loss, sediment yield, sediment load, concentration.
+3. Xác định vị trí outlet hoặc điểm nhập sông/hồ.
+4. Mapping sub-basin/outlet sang reach AQUA; ghi CRS và phương pháp.
+5. Chuẩn hóa đơn vị và thời gian; nếu cần chuyển đổi, ghi công thức.
+6. Xác định timestep của TERRA và AQUA; quy tắc aggregate/resample.
+7. Gắn provenance, uncertainty và trạng thái dữ liệu.
+8. Tạo test payload và đối chiếu giá trị trước/sau mapping.
+9. Kiểm tra missing, out-of-range, duplicated message và vùng không có receiver.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có định nghĩa rõ biến truyền.
+- [ ] Có unit và timestep.
+- [ ] Có vị trí nhận và spatial mapping.
+- [ ] Có uncertainty/provenance.
+- [ ] Không nhầm sediment load với concentration.
+- [ ] Có schema/version và test.
+- [ ] AQUA đọc được payload hoặc có test parser độc lập.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T037 xác định watershed/outlet; T039 hoặc mô hình xói mòn cung cấp output; T010/T009 định nghĩa protocol/variable; T113 triển khai adapter; AQUA nhận ở T018/T024.
