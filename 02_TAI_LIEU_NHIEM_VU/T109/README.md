@@ -1,34 +1,37 @@
 # T109 — Optimization & Export
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T109 |
-| Nhóm công việc | Blender/3D – Asset khoa học |
-| Công việc | Optimization & Export |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Blender/3D – Asset khoa học |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Optimized Asset Package |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Thực hiện UV, texture baking, LOD, collision mesh và export FBX/GLTF. Kiểm tra import trong Unity.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Asset import đúng scale/material; poly/texture budget được ghi; collision và LOD hoạt động theo yêu cầu.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T109 chuẩn hóa asset để chạy realtime. UV là ánh xạ bề mặt 3D sang không gian 2D của texture; baking chuyển chi tiết/material thành texture; LOD là các mức chi tiết khác nhau theo khoảng cách; collision mesh là hình học phục vụ va chạm thay vì hiển thị.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Quy trình
+1. Kiểm tra asset nguồn và specification T107.
+2. Apply transforms và xác nhận scale/origin.
+3. Tạo UV unwrap, kiểm tra seam và texture resolution.
+4. Bake texture nếu cần; kiểm tra material output.
+5. Tạo LOD theo mức chi tiết và khoảng cách sử dụng.
+6. Tạo collider đơn giản, không nhất thiết dùng mesh render phức tạp.
+7. Export FBX/GLTF với axis, scale, smoothing, material và animation settings rõ.
+8. Import vào Unity; kiểm tra dimensions, pivot, normals, material, texture và collider.
+9. Đo polygon/texture/memory budget; ghi giới hạn và cấu hình export.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Tiêu chí nghiệm thu
+- [ ] UV/texture đúng và không lỗi nghiêm trọng.
+- [ ] Scale/pivot/orientation đúng trong Unity.
+- [ ] LOD chuyển mức đúng khi cần.
+- [ ] Collider hoạt động và phù hợp mục đích.
+- [ ] Export FBX/GLTF import đúng material/geometry.
+- [ ] Poly/texture budget được ghi.
+- [ ] Có file nguồn, optimized package và README.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
-
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 5. Phụ thuộc
+T108 cung cấp model; T107 quy định budget; T103/T104/T106 kiểm tra hiển thị, tương tác và hiệu năng.
