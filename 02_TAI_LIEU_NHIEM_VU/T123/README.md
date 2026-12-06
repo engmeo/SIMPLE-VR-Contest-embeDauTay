@@ -1,34 +1,39 @@
 # T123 — Budget & Resource Constraints
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T123 |
-| Nhóm công việc | Liên kết 8 thế giới & đánh giá đánh đổi |
-| Công việc | Budget & Resource Constraints |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | Liên kết 8 thế giới & đánh giá đánh đổi |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Resource Constraint Model |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Đưa giới hạn tiền, đất, nước, năng lượng, vật liệu và thời gian vào bài toán quyết định. Ví dụ: ngân sách có hạn nên không thể đồng thời nâng cấp mọi nhà máy xử lý, mở rộng lưới điện và phục hồi toàn bộ rừng.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Các ràng buộc được định nghĩa bằng biến và đơn vị. Phương án được đề xuất phải thỏa mãn giới hạn đã đặt hoặc chỉ rõ phần vượt giới hạn.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T123 đưa tính khan hiếm vào quyết định liên thế giới. Resource constraint (ràng buộc nguồn lực) giới hạn tổng tiền, đất, nước, năng lượng, vật liệu, nhân lực hoặc thời gian mà các phương án có thể sử dụng. Không được đề xuất mọi can thiệp cùng lúc nếu chúng dùng chung một ngân sách/tài nguyên hữu hạn.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Cách biểu diễn
+Resource ID; total availability; unit; time period; spatial allocation; current use; committed use; remaining capacity; source; constraint equation; priority rule; exceedance policy. Tách stock (trữ lượng) và flow (dòng sử dụng theo thời gian).
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn quyết định/scenario cần ràng buộc.
+2. Liệt kê nguồn lực liên quan và đơn vị.
+3. Xác định tổng khả dụng, thời gian và khu vực.
+4. Tính nhu cầu của từng intervention.
+5. Viết constraint, ví dụ tổng chi phí không vượt ngân sách hoặc tổng nước khai thác không vượt giới hạn.
+6. Xác định phân bổ theo world/sector và thứ tự ưu tiên nếu thiếu.
+7. Ghi nguồn dữ liệu và assumption.
+8. Kiểm tra phương án khả thi; nếu vượt, báo phần vượt và nguyên nhân.
+9. Test tình huống nguồn lực giảm/tăng và sensitivity.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Ràng buộc có biến, unit và period.
+- [ ] Có tổng nguồn lực và nhu cầu từng phương án.
+- [ ] Có quy tắc phân bổ/ưu tiên.
+- [ ] Phương án được kiểm tra feasible hoặc báo exceedance.
+- [ ] Có nguồn/assumption.
+- [ ] Có test khi nguồn lực thay đổi.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T118–T122 xác định mục tiêu và trade-offs; T124 dùng constraint trong experiment; T125 biến giới hạn thành lựa chọn của người chơi.
