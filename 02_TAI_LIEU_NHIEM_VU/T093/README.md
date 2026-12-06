@@ -1,34 +1,40 @@
 # T093 — Player Interaction
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T093 |
-| Nhóm công việc | GAMA/SIMPLE – Tích hợp VR |
-| Công việc | Player Interaction |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GAMA/SIMPLE – Tích hợp VR |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | Interaction Round-trip Demo |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Nhận player movement/interaction từ Unity và ánh xạ thành action trong GAMA. Gửi kết quả cập nhật ngược lại Unity.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Một hành động trong Unity làm thay đổi state GAMA và phản hồi được hiển thị trở lại. Có log kiểm tra hai chiều.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+Round-trip interaction (tương tác khứ hồi) nghĩa là input từ Unity đi tới GAMA, làm thay đổi trạng thái mô phỏng, rồi kết quả quay lại Unity để hiển thị. Chỉ việc Unity gửi được message hoặc GAMA nhận được message là chưa đủ; phải chứng minh state đã đổi và phản hồi khớp.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Hợp đồng action/state
+Mỗi action cần action ID, player/session ID, action type, target ID, parameters, timestamp/simulation tick và schema version. Response cần request/action ID tương ứng, success/failure, updated state/event và simulation time. Không dùng message không định danh khiến khó ghép request với response.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Chọn một interaction tối thiểu có hiệu ứng nhìn thấy được.
+2. Xác định object/agent target và state GAMA cần đổi.
+3. Tạo input trong Unity; gắn player ID và action ID.
+4. Validate message trước khi áp dụng.
+5. GAMA kiểm tra điều kiện và thực hiện action.
+6. Ghi state trước/sau và phát response/event.
+7. Unity nhận response và cập nhật UI/visualization.
+8. Test action hợp lệ, action không hợp lệ, message lặp, timeout và disconnect.
+9. Ghi log hai phía với cùng action/session ID.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Unity gửi được action có định danh.
+- [ ] GAMA nhận và validate message.
+- [ ] Action làm đổi đúng state theo rule.
+- [ ] Response quay lại Unity và hiển thị đúng.
+- [ ] Có log hai chiều để truy vết.
+- [ ] Có test lỗi/timeout/duplicate.
+- [ ] Demo có thể chạy lại theo README.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T090 linker; T091 player lifecycle; T092 object/geometry mapping; T110 schema và T112 transport; T115 functional QA.
