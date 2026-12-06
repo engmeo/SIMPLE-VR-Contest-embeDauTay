@@ -15,3 +15,9 @@
 \AtBeginEnvironment{longtable}{\small}
 \AtBeginEnvironment{tabular}{\small}
 \sloppy
+
+% Provide mathematical glyph fallbacks for arrows missing from Noto Sans.
+\usepackage{newunicodechar}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{←}{\ensuremath{\leftarrow}}
