@@ -1,34 +1,39 @@
 # T100 — Data Packaging
 
-| Trường | Giá trị |
-|---|---|
-| Task ID | T100 |
-| Nhóm công việc | GIS & Remote Sensing – Dữ liệu không gian |
-| Công việc | Data Packaging |
-| Trạng thái | Cần đối chiếu bảng nguồn |
-| Người thực hiện | Chưa nhập trong trang này |
-| Deadline | Chưa nhập |
+## 1. Thông tin và yêu cầu gốc
+| Nhóm | GIS & Remote Sensing – Dữ liệu không gian |
+| Owner | Chưa ghi |
+| Trạng thái | Chưa hoàn thành |
+| Đầu ra | GIS Data Delivery Package |
 
-## 1. Giải thích và cách thực hiện
-Chuyển nguyên văn phần mô tả từ bảng nhiệm vụ nguồn vào đây.
+**Mô tả gốc:** Xuất GeoPackage/GeoTIFF/CSV/NetCDF và metadata cho GAMA/Unity pipeline. Chuẩn hóa CRS, units và nodata.
 
-## 2. Đầu ra (Deliverable)
-Ghi đúng tên đầu ra theo bảng nhiệm vụ nguồn và liên kết file thực tế.
+**Nghiệm thu gốc:** Có schema, CRS, units, nodata và license. Các file được mở thử ở công cụ nhận dữ liệu.
 
-## 3. Tiêu chí nghiệm thu
-Chuyển nguyên văn tiêu chí nghiệm thu từ bảng nguồn; bổ sung bằng chứng kiểm tra.
+## 2. Mục tiêu
+T100 biến kết quả GIS thành gói dữ liệu có thể nạp vào module nhận. File tồn tại không có nghĩa pipeline đọc đúng; package phải kèm schema, metadata, CRS, unit, nodata và license.
 
-## 4. Phụ thuộc
-Liệt kê task đầu vào, điều kiện bắt đầu và các interface liên quan.
+## 3. Định dạng thường dùng
+GeoPackage cho vector và bảng không gian; GeoTIFF cho raster; CSV cho bảng/chuỗi tọa độ có schema rõ; NetCDF cho dữ liệu khoa học đa chiều/time series. Chọn định dạng theo cấu trúc dữ liệu và khả năng đọc của consumer.
 
-## 5. Kết quả thực hiện
-Ghi rõ những gì đã làm, cách tái hiện và giới hạn.
+## 4. Quy trình
+1. Liệt kê consumer: GAMA, Unity, adapter hoặc công cụ phân tích.
+2. Chốt schema/field names, type, unit và canonical variable.
+3. Chuẩn hóa CRS và geometry/raster grid.
+4. Định nghĩa nodata/null và encoding.
+5. Ghi metadata: source, date, license, resolution, timestep, processing, provenance.
+6. Xuất file và kiểm tra integrity.
+7. Mở thử trong công cụ nhận hoặc chạy parser/ingestion test.
+8. So sánh số feature/cell, sample values và bounding box với nguồn.
+9. Gói README, manifest, version và checksum nếu cần.
 
-## 6. Bằng chứng
-- Commit:
-- File/model/scene:
-- Ảnh/log/video:
-- Kết quả test:
+## 5. Tiêu chí nghiệm thu
+- [ ] Có schema, CRS, unit, nodata và license.
+- [ ] File đúng định dạng/encoding.
+- [ ] Metadata và provenance đầy đủ.
+- [ ] Được mở thử ở công cụ nhận.
+- [ ] Có kiểm tra số lượng/giá trị mẫu/bounds.
+- [ ] Có version và hướng dẫn nạp.
 
-## 7. Bàn giao
-Ghi hướng dẫn sử dụng, known issues và việc tiếp theo.
+## 6. Phụ thuộc
+T094–T099 cung cấp dữ liệu đã xử lý/QA; T111 ingestion adapter và T092 geometry output dùng package này.
