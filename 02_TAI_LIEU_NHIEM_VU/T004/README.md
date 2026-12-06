@@ -187,3 +187,6 @@ Bộ hồ sơ kiến trúc tiếng Việt được lưu tại thư mục `delive
 **Cách cập nhật:** sửa Markdown trước; cập nhật Draw.io khi thay đổi cấu trúc/luồng; DOCX và PDF được GitHub Actions sinh lại từ Markdown. Không chỉnh riêng bản Word/PDF khiến nội dung lệch nguồn chuẩn.
 
 **Phạm vi trạng thái:** bộ hồ sơ mô tả kiến trúc tham chiếu và hướng dẫn triển khai. Những phần chưa được xác minh trong môi trường dự án vẫn mang nhãn TBD/PROPOSED. Việc xuất bản tài liệu không đồng nghĩa nhiệm vụ T004 đã được nghiệm thu; giữ trạng thái công việc theo bảng phân công cho đến khi có đủ bằng chứng kiểm thử.
+
+
+**Bổ sung phiên bản 3.1:** Tài liệu đã mở rộng hệ sinh thái công cụ chuyên ngành cho đủ 8 world (nguồn dữ liệu, GIS/tiền xử lý, solver, phân tích/hiệu chỉnh, adapter, validation và roadmap). Sơ đồ Draw.io hiện có 6 trang; trang 6 tổng hợp tool ecosystem. Công cụ domain đều được ghi PROPOSED/CANDIDATE cho tới khi có bằng chứng cài đặt, adapter và kiểm thử. Xem mục 6.3–6.8 trong Markdown.
