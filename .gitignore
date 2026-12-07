@@ -54,8 +54,6 @@ ENV/
 *.pidb
 *.booproj
 *.svclog
-*.pdb
-*.mdb
 *.opendb
 *.VC.db
 sysinfo.txt
@@ -64,8 +62,6 @@ sysinfo.txt
 # Add project-specific generated output folders only after their paths are confirmed.
 
 # GIS temporary sidecars / desktop lock files
-*.qmd
 *.qix
-*.aux.xml
 *.gpkg-wal
 *.gpkg-shm
