@@ -19,6 +19,7 @@ THE INFINITE EARTH: THE NEXUS là trải nghiệm học tập tương tác VR h�
 5. [Bản đồ hệ thống](00_TONG_QUAN_DU_AN/ban-do-he-thong.md)
 6. [Danh mục nhiệm vụ và thứ tự phụ thuộc](05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
 7. [Tiến độ thực hiện](05_QUAN_LY_DU_AN/tien-do-thuc-hien.md)
+8. [T005 — Repository & Folder Convention](02_TAI_LIEU_NHIEM_VU/T005/README.md)
 
 ## Các thế giới
 
