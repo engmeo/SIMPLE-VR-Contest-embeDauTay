@@ -191,5 +191,5 @@ Tài liệu này định nghĩa convention mục tiêu dựa trên cấu trúc r
 - [Naming & Version Policy](T005_Naming_Version_Policy.md)
 - [Acceptance Checklist](T005_Acceptance_Checklist.md)
 - [Repository Structure Map](T005_Repository_Map.drawio)
-- [Repository root README](../../../README.md)
-- [Task register](../../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
+- [Repository root README](../../README.md)
+- [Task register](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
