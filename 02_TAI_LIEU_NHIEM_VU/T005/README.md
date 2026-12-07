@@ -29,5 +29,5 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 - [ ] Review và nghiệm thu.
 
 ## Related
-- [Task register](../../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
-- [Project root README](../../../README.md)
+- [Task register](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
+- [Project root README](../../README.md)
