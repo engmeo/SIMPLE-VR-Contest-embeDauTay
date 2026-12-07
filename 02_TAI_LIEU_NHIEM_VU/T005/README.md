@@ -10,7 +10,9 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 1. [T005 Repository & Folder Convention](T005_Repository_Convention.md) — quy chuẩn chính và bản đồ vị trí.
 2. [T005 Naming & Version Control Policy](T005_Naming_Version_Policy.md) — tên file, version, branch, commit và quy tắc theo công cụ.
 3. [T005 Repository Structure Map](T005_Repository_Map.drawio) — sơ đồ điều hướng cấu trúc.
-4. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.
+4. [T005 Repository Convention — DOCX](deliverables/T005_Repository_Convention.docx) — bản Word để review/bàn giao (được tạo tự động).
+5. [T005 Repository Convention — PDF](deliverables/T005_Repository_Convention.pdf) — bản PDF để đọc/phát hành (được tạo tự động).
+6. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.
 
 ## Phạm vi xác nhận
 - Cấu trúc cấp cao hiện có được giữ nguyên.
@@ -24,6 +26,8 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 - [x] Soạn naming/version policy.
 - [x] Tạo sơ đồ repository.
 - [x] Tạo acceptance checklist.
+- [x] Thiết lập workflow sinh DOCX/PDF tự động.
+- [ ] Xác nhận workflow sinh tài liệu thành công.
 - [ ] Kiểm thử clone sạch, navigation, task template và data handling.
 - [ ] Kiểm tra Unity/GAMA project path và ignore rules khi project được xác định.
 - [ ] Review và nghiệm thu.
