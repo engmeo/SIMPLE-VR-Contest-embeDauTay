@@ -217,6 +217,7 @@ Các mẫu sao chép được đặt tại `templates/`:
 - [README_TEST.md](templates/README_TEST.md): test record.
 - [project_registry.example.yml](templates/project_registry.example.yml): mẫu đăng ký project thực tế hoặc project ở repository khác.
 - [external_resources.example.yml](templates/external_resources.example.yml): mẫu đăng ký dataset/asset/tài liệu ở kho ngoài.
+- [TEST_NEW_MEMBER_HANDOVER.md](templates/TEST_NEW_MEMBER_HANDOVER.md): kịch bản để thành viên mới tự kiểm tra khả năng tiếp nhận repository.
 
 Không sửa trực tiếp template gốc khi tạo một hồ sơ cụ thể; sao chép template vào thư mục đích rồi điền nội dung.
 
