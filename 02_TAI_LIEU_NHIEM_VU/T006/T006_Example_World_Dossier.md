@@ -10,7 +10,7 @@
 | Status | Example only / not approved |
 | Scope level | Research/specification only |
 
-## 01. Executive Summary
+## 01. Tóm tắt điều hành
 
 Một thủy vực tiếp nhận nước từ lưu vực có hoạt động nông nghiệp/đô thị có thể nhận nitrogen (N) và phosphorus (P) qua runoff, wastewater và các đường vận chuyển khác. Dinh dưỡng dư thừa có thể kích thích tăng trưởng tảo; sinh khối chết và phân hủy tiêu thụ dissolved oxygen (DO — oxy hòa tan), có thể tạo điều kiện thiếu oxy.
 
@@ -20,9 +20,9 @@ Một thủy vực tiếp nhận nước từ lưu vực có hoạt động nôn
 
 **Current finding:** EPA, NOAA và USGS mô tả cơ chế tổng quát giữa dư thừa N/P, tăng trưởng tảo và suy giảm oxy do phân hủy sinh khối. Điều này hỗ trợ conceptual mechanism, không đủ để định lượng phản ứng của một thủy vực chưa được xác định.
 
-## 02. Problem Definition
+## 02. Xác định vấn đề
 
-| Field | Description |
+| Nội dung | Mô tả |
 |---|---|
 | Problem | Dinh dưỡng N/P từ lưu vực có thể làm tăng áp lực phú dưỡng tại thủy vực nhận nước |
 | Pressure | Fertilizer/manure runoff, wastewater, urban stormwater và các nguồn liên quan |
@@ -33,7 +33,7 @@ Một thủy vực tiếp nhận nước từ lưu vực có hoạt động nôn
 
 EPA mô tả nutrient pollution là dư thừa nitrogen/phosphorus; NOAA/USGS mô tả tảo phát triển và phân hủy có thể làm giảm oxy. Không suy ra mọi bloom đều độc hoặc mọi thủy vực phản ứng giống nhau.
 
-## 03. System Boundary
+## 03. Ranh giới hệ thống
 
 **Boundary cần chốt khi làm dossier thật:**
 - Spatial: một lưu vực/tiểu lưu vực và thủy vực nhận nước; ranh giới chính xác TBD.
@@ -44,7 +44,7 @@ EPA mô tả nutrient pollution là dư thừa nitrogen/phosphorus; NOAA/USGS m�
 
 **Status:** ASSUMPTION — chưa chọn địa điểm dự án; không có CRS/AOI cụ thể.
 
-## 04. Causal Mechanism
+## 04. Cơ chế nhân quả
 
 **Conceptual chain:**
 
@@ -59,11 +59,11 @@ Land use / wastewater / runoff → N and P delivery → nutrient availability �
 
 **Nuance:** Algal bloom không đồng nghĩa harmful algal bloom. Một số bloom tạo độc tố; các bloom khác gây hại qua tiêu thụ oxy, cản sáng hoặc tác động vật lý. Độc tố phụ thuộc loài và điều kiện môi trường.
 
-## 05. State Variables
+## 05. Các biến trạng thái
 
 Các biến dưới đây là candidate variables, chưa phải dictionary được phê duyệt.
 
-| Candidate ID | Variable | Operational definition | Candidate unit | Role | Spatial/temporal support |
+| Mã biến dự kiến | Tên biến | Định nghĩa đo lường | Đơn vị dự kiến | Vai trò | Phạm vi không gian / thời gian |
 |---|---|---|---|---|---|
 | AQUA-VAR-001 | Total nitrogen (TN) | Tổng N theo phương pháp phân tích được chọn | mg N/L hoặc mass/time | Input/state | Station/sample interval |
 | AQUA-VAR-002 | Total phosphorus (TP) | Tổng P theo phương pháp phân tích được chọn | mg P/L hoặc mass/time | Input/state | Station/sample interval |
@@ -75,9 +75,9 @@ Các biến dưới đây là candidate variables, chưa phải dictionary đư�
 
 TN/TP concentration không thay thế nutrient load. Chlorophyll-a là proxy, không phải phép đo toàn bộ biomass/toxicity. DO cần ghi độ sâu, thời điểm và phương pháp. Variable IDs phải được đối chiếu T009 trước triển khai.
 
-## 06. Data Inventory
+## 06. Danh mục dữ liệu
 
-| Data need | Potential source | Evidence class if acquired | Required metadata | Status |
+| Dữ liệu cần có | Nguồn có thể sử dụng | Nhãn bằng chứng khi thu thập | Thông tin bắt buộc | Trạng thái |
 |---|---|---|---|---|
 | TN/TP observations | Government/environment monitoring or peer-reviewed dataset | OBSERVED | Station, method, unit, period, QA/QC, license | NOT ACQUIRED |
 | Flow/discharge | Hydrological monitoring | OBSERVED | Gauge, time step, rating curve, uncertainty | NOT ACQUIRED |
@@ -88,7 +88,7 @@ TN/TP concentration không thay thế nutrient load. Chlorophyll-a là proxy, kh
 
 Potential institutional references: US EPA nutrient pollution/agriculture/HAB resources; NOAA eutrophication/nutrient pollution resources; USGS nutrients and eutrophication. Các trang này hỗ trợ cơ chế tổng quát, không phải dataset tại địa điểm dự án.
 
-## 07. Model Specification
+## 07. Mô tả mô hình
 
 **Proposed model class:** bắt đầu bằng conceptual causal model và input–output prototype minh bạch. Chỉ cân nhắc process-based nutrient/DO dynamics sau khi chọn thủy vực thật, có data, boundary conditions và calibration/validation data.
 
@@ -103,9 +103,9 @@ Candidate blocks:
 
 GAMA có thể biểu diễn spatial agents/regions, source nodes, receiving reaches và scenario interventions nếu phù hợp T003. Detailed hydrodynamics/biogeochemistry có thể cần process solver chuyên dụng hoặc hybrid. Không mặc định GAMA tự giải được aquatic chemistry chi tiết.
 
-## 08. Intervention Catalogue
+## 08. Phương án can thiệp
 
-| Candidate intervention | Mechanism | Potential benefit | Trade-off / uncertainty |
+| Can thiệp dự kiến | Cách tác động | Lợi ích có thể có | Đánh đổi / điểm chưa chắc chắn |
 |---|---|---|---|
 | Nutrient management in agriculture | Giảm thất thoát phân bón/phân chuồng qua rate, timing, placement | Giảm nutrient runoff/leaching potential | Chi phí áp dụng, yield, legacy nutrients, weather |
 | Wastewater nutrient removal | Giảm N/P discharge tại point source | Giảm point-source load | Capital/operating cost, sludge, energy |
@@ -114,9 +114,9 @@ GAMA có thể biểu diễn spatial agents/regions, source nodes, receiving rea
 
 Đây là nhóm giải pháp, không phải cam kết hiệu quả. Cần site-specific evidence hoặc ghi rõ model assumptions.
 
-## 09. Impact Distribution
+## 09. Ai được lợi, ai chịu tác động?
 
-| Receptor | Potential benefit / harm | Spatial/time dimension | Evidence |
+| Đối tượng chịu tác động | Lợi ích / thiệt hại có thể có | Phạm vi không gian / thời gian | Bằng chứng |
 |---|---|---|---|
 | Aquatic organisms | Harm từ low DO, habitat change hoặc toxin của một số HAB | Receiving water; event/season | Mechanism supported; local exposure unknown |
 | Downstream communities | Water-use, recreation, treatment/livelihood impacts | Downstream / seasonal–long term | Local evidence required |
@@ -126,11 +126,11 @@ GAMA có thể biểu diễn spatial agents/regions, source nodes, receiving rea
 
 Không giả định bên trả chi phí can thiệp cũng là bên nhận lợi ích.
 
-## 10. Cross-world Links
+## 10. Liên kết giữa các thế giới
 
 Các liên kết dưới đây là PROPOSED semantic links, chưa phải runtime integration.
 
-| Link | Source → Target | Candidate information | Mechanism | Coordination |
+| Mã liên kết | Nguồn → đích | Thông tin dự kiến truyền | Cơ chế | Điều cần thống nhất |
 |---|---|---|---|---|
 | XW-AQUA-01 | TERRA → AQUA | Land use, erosion/runoff, nutrient source pressure | Land management/hydrology influence nutrient delivery | Catchment boundary, spatial mapping, timestep, provenance |
 | XW-AQUA-02 | GAIA → AQUA | Riparian/wetland condition, habitat state | Vegetation/wetlands alter retention and habitat | Semantics, ecological scale, seasonality |
@@ -140,7 +140,7 @@ Các liên kết dưới đây là PROPOSED semantic links, chưa phải runtime
 
 T010 phải định nghĩa producer/consumer contract trước khi các link trở thành operational.
 
-## 11. Validation & Review
+## 11. Kiểm tra và đối chiếu
 
 **Future verification plan:** unit consistency for concentration/flow/load/oxygen; time alignment; boundary inflow/outflow; mass-balance checks where applicable; missing/out-of-range behavior; reproducibility by fixed model version/config/seed; UI evidence labels.
 
@@ -148,7 +148,7 @@ T010 phải định nghĩa producer/consumer contract trước khi các link tr�
 
 **Current status:** no implementation, calibration or validation performed.
 
-## 12. Limitations & Open Questions
+## 12. Giới hạn và câu hỏi mở
 
 1. Chưa chọn waterbody/catchment của dự án.
 2. Chưa thu thập/QA dữ liệu quan trắc địa phương.
@@ -158,7 +158,7 @@ T010 phải định nghĩa producer/consumer contract trước khi các link tr�
 6. Climate, temperature, stratification, residence time, salinity và mixing có thể thay đổi kết quả.
 7. Model class (GAMA rules, process model, hybrid, input-output) còn là quyết định theo T003/T004.
 
-## 13. References & Change Log
+## 13. Tài liệu tham khảo và lịch sử thay đổi
 
 ### References
 1. U.S. Environmental Protection Agency, “Basic Information on Nutrient Pollution.” https://www.epa.gov/nutrientpollution/basic-information-nutrient-pollution

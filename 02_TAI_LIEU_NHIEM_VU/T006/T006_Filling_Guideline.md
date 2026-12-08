@@ -1,13 +1,15 @@
 # T006 — Hướng dẫn xây dựng World Scientific Dossier
 
-| Metadata | Value |
+| Thông tin | Giá trị |
 |---|---|
 | Document ID | T006-GUIDE |
 | Version | 1.0.0 |
 | Audience | Researcher, GAMA modeler, GIS/data specialist, Unity/integration, reviewer |
 | Dependencies | T001–T005, T007–T010 |
 
-## 1. Mục tiêu và nguyên tắc
+## 1. Mục tiêu và cách dùng tài liệu
+
+Nếu bạn mới tham gia dự án, hãy nhớ: dossier là **hồ sơ giải thích một vấn đề bằng bằng chứng**, không phải bài giới thiệu thế giới hay bản mô tả ý tưởng VR. Bạn cần trả lời lần lượt: vấn đề gì, ở đâu, vì sao xảy ra, đo bằng gì, dữ liệu từ đâu, mô hình làm gì và giải pháp có đánh đổi gì.
 
 World Scientific Dossier là đặc tả khoa học có thể truy vết từ vấn đề → cơ chế → biến → dữ liệu → mô hình → can thiệp → tác động → bằng chứng. Đây không phải bài giới thiệu thế giới, kịch bản truyện, asset list hay báo cáo kết quả mô phỏng.
 
@@ -15,7 +17,9 @@ World Scientific Dossier là đặc tả khoa học có thể truy vết từ v�
 
 Không bắt đầu bằng cách chọn GAMA hoặc dựng Unity scene rồi tìm vấn đề khoa học để hợp thức hóa.
 
-## 2. Viết câu hỏi nghiên cứu
+## 2. Viết câu hỏi nghiên cứu (Research Question)
+
+Nói đơn giản: câu hỏi phải đủ hẹp để biết cần thu thập dữ liệu gì và kết quả nào có thể trả lời nó.
 
 Câu hỏi cần xác định:
 - System: hệ thống được nghiên cứu.
@@ -28,11 +32,15 @@ Mẫu: “Trong [boundary], [driver/intervention] ảnh hưởng thế nào đ�
 
 Câu hỏi quá rộng như “làm thế nào cứu môi trường?” không thể kiểm tra. Không chọn outcome chỉ vì có hiệu ứng hình ảnh đẹp.
 
-## 3. Chốt boundary trước khi chọn biến
+## 3. Xác định ranh giới nghiên cứu (System Boundary) trước khi chọn biến
+
+Ranh giới giống như vạch khung quanh phần hệ thống mà nhóm quyết định xem xét. Phần ngoài khung có thể trở thành đầu vào hoặc giới hạn của kết luận.
 
 Ghi rõ vùng được mô hình hóa, vùng ngoài, đầu vào/đầu ra đi qua boundary, điều kiện biên, thang thời gian và quy mô không gian. Boundary phải tương thích với GIS extent, dữ liệu, GAMA và scene Unity. Nếu mô hình chỉ bao phủ một đoạn sông, không ngoại suy kết luận cho cả lưu vực khi chưa xét các nhánh và nguồn ngoài boundary.
 
-## 4. Causal mechanism: cơ chế trước tương quan
+## 4. Cơ chế nhân quả (Causal Mechanism): giải thích quá trình, không chỉ nêu tương quan
+
+Hai đại lượng cùng tăng chưa chứng minh cái này gây ra cái kia. Cần chỉ ra quá trình trung gian và xem xét yếu tố khác.
 
 Với mỗi causal link, trả lời:
 1. Biến/nguyên nhân nào thay đổi?
@@ -46,20 +54,28 @@ Phân biệt **mechanism**, **correlation**, **causal claim** và **hypothesis**
 
 ## 5. Chọn biến và quy ước đo
 
-### 5.1. Vai trò
-- Driver: tác nhân ngoại sinh/áp lực.
-- Input: dữ liệu hoặc cấu hình đầu vào.
-- State: trạng thái nội tại cập nhật theo thời gian.
-- Parameter: hệ số/hằng số cấu hình.
-- Output: kết quả mô hình.
-- KPI: chỉ số đánh giá, có thể tính từ nhiều biến.
+Biến là đại lượng giúp mô tả hệ thống. Mỗi biến phải có định nghĩa đủ rõ để hai người khác nhau hiểu và đo cùng một ý nghĩa.
+
+### 5.1. Vai trò của từng loại biến
+
+- **Driver (tác nhân thúc đẩy):** yếu tố làm hệ thống thay đổi.
+- **Input (đầu vào):** dữ liệu/cấu hình đưa vào mô hình.
+- **State (trạng thái):** tình trạng hiện tại của hệ thống.
+- **Parameter (tham số):** giá trị quy định cách mô hình hoạt động.
+- **Output (đầu ra):** kết quả mô hình tạo ra.
+- **KPI (chỉ số đánh giá):** con số dùng để so sánh kết quả.
+
+
+
 
 ### 5.2. Metadata bắt buộc
 Variable ID ổn định; machine name/display name; operational definition; unit; sign convention; spatial support; temporal support; valid range; null/nodata policy; evidence/data ID; owner; version.
 
 Không so sánh hai biến cùng tên nếu khác đơn vị, dạng hóa học, vị trí lấy mẫu hoặc phương pháp đo.
 
-### 5.3. Concentration, load, stock, rate
+### 5.3. Phân biệt nồng độ, tải lượng, lượng tích trữ và tốc độ
+
+Bốn khái niệm này không thể thay thế cho nhau:
 - Concentration: lượng chất trên thể tích (ví dụ mg/L).
 - Load: khối lượng truyền qua một mặt cắt trên thời gian (ví dụ kg/day).
 - Stock: lượng đang tích trữ trong hệ (ví dụ kg).
@@ -67,7 +83,9 @@ Không so sánh hai biến cùng tên nếu khác đơn vị, dạng hóa học,
 
 Không thay concentration bằng load. Load từ concentration × volumetric flow chỉ hợp lệ khi đơn vị và thời điểm đo được đồng bộ; ghi rõ phép đổi đơn vị, cách nội suy và sai số.
 
-## 6. Data provenance và uncertainty
+## 6. Nguồn gốc dữ liệu (Data Provenance) và độ không chắc chắn (Uncertainty)
+
+Người đọc phải lần ngược được một con số về nguồn dữ liệu, phép xử lý hoặc giả định đã tạo ra nó.
 
 Áp dụng T007:
 - OBSERVED — quan trắc thực tế.
@@ -82,9 +100,11 @@ Phân biệt measurement, sampling, parameter, structural, scenario uncertainty 
 
 “Truy cập công khai” không đồng nghĩa được phép tái phân phối. License chưa rõ phải pending review trước phát hành.
 
-## 7. Chọn cấp mô hình theo T003
+## 7. Chọn cấp độ mô hình theo T003
 
-| Level | Khi dùng | Đầu ra | Không được tuyên bố |
+Không phải mô hình càng phức tạp càng tốt. Chọn mức đơn giản nhất vẫn trả lời được câu hỏi và có thể kiểm tra.
+
+| Cấp độ mô hình | Khi nào dùng | Kết quả tạo ra | Không được kết luận quá mức |
 |---|---|---|---|
 | Research / conceptual | Cơ chế có tài liệu nhưng thiếu data/phương trình | Causal diagram, variable list, assumptions | Model đã chạy |
 | Input–output / lookup | Prototype cần biểu diễn mapping đơn giản có nguồn | Mapping, range, provenance | Process-based simulation |
@@ -94,7 +114,9 @@ Phân biệt measurement, sampling, parameter, structural, scenario uncertainty 
 
 Chọn cấp thấp nhất đủ trả lời câu hỏi. Mô hình phức tạp hơn không mặc nhiên tốt hơn nếu data và validation không theo kịp.
 
-## 8. Thiết kế can thiệp và scenario
+## 8. Thiết kế phương án can thiệp và kịch bản
+
+Baseline là tình huống tham chiếu. Scenario là tình huống giả định có điều kiện rõ. Intervention là hành động chủ động làm thay đổi hệ thống.
 
 Mỗi intervention cần target variables, valid range, mechanism, preconditions, factors held constant, expected outcomes, side effects, cost, delay, reversibility và affected groups.
 
@@ -105,19 +127,22 @@ Tối thiểu định nghĩa:
 
 Không đổi nhiều yếu tố cùng lúc rồi gán toàn bộ khác biệt cho một can thiệp.
 
-## 9. Verification, validation và review
+## 9. Phân biệt kiểm tra chương trình, đối chiếu thực tế và rà soát
 
-- **Verification:** code có thực hiện đúng đặc tả, đơn vị, logic và thuật toán?
-- **Validation:** mô hình có phù hợp quan sát/dữ liệu trong miền sử dụng?
-- **Calibration:** điều chỉnh tham số trên calibration data; không dùng test độc lập để vừa fit vừa tuyên bố validation.
-- **Sensitivity analysis:** đầu ra đổi thế nào khi input/parameter đổi?
-- **Expert review:** chuyên gia đánh giá cơ chế, boundary, phạm vi; ghi vai trò, ngày và nhận xét.
+- **Verification (kiểm tra triển khai):** chương trình có làm đúng đặc tả không?
+- **Validation (đối chiếu thực tế):** mô hình có phù hợp dữ liệu/hiện tượng thực tế trong phạm vi dùng không?
+- **Calibration (hiệu chỉnh):** điều chỉnh tham số bằng bộ dữ liệu hiệu chỉnh.
+- **Sensitivity analysis (phân tích độ nhạy):** xem kết quả đổi thế nào khi đầu vào/tham số thay đổi.
+- **Expert review (rà soát chuyên gia):** người có chuyên môn đánh giá cơ chế, giả định và giới hạn.
+
+- Khi hiệu chỉnh, dùng bộ dữ liệu dành riêng cho hiệu chỉnh; không dùng cùng một bộ dữ liệu để vừa khớp tham số vừa tuyên bố đã kiểm định độc lập.
+- Ghi rõ người rà soát, vai trò, ngày và nhận xét.
 
 Checklist tối thiểu: unit/dimensional consistency; range/boundary; mass/energy balance nếu áp dụng; expected-direction tests chỉ khi cơ chế hỗ trợ; reproducibility (seed/config/version); comparison with independent observations; missing-data/failure behavior.
 
 Nếu chưa có validation data, ghi NOT VALIDATED và lập kế hoạch. “Kết quả nhìn hợp lý” không thay thế validation.
 
-## 10. Cross-world contract
+## 10. Quy ước trao đổi dữ liệu giữa các thế giới (Cross-world Contract)
 
 Mọi link phải đăng ký T010 và thống nhất:
 - producer/consumer;
@@ -131,9 +156,9 @@ Mọi link phải đăng ký T010 và thống nhất:
 
 Ví dụ “AQUA ảnh hưởng GAIA” là quá mơ hồ. Cần nêu biến nào được truyền, từ vùng nào đến receptor nào, qua cơ chế nào, đơn vị và độ trễ nào. Link chưa được duyệt phải là PROPOSED.
 
-## 11. Ánh xạ dossier sang GAMA, GIS và Unity
+## 11. Chuyển hồ sơ khoa học thành phần việc của GAMA, GIS và Unity
 
-| Dossier item | GAMA | GIS/data | Unity/VR |
+| Nội dung hồ sơ | GAMA | GIS / dữ liệu | Unity / VR |
 |---|---|---|---|
 | Boundary | Experiment extent | AOI, CRS, raster/vector | Scene origin, visible extent |
 | Variables | Agent/global attributes, parameters | Dataset fields, units | UI labels, legend, tooltip |
@@ -155,10 +180,10 @@ Theo baseline kiến trúc T004, GAMA là authoritative simulation state khi mô
 - SemVer: MAJOR đổi boundary/meaning; MINOR thêm cơ chế/biến; PATCH sửa metadata/diễn đạt không đổi semantics.
 - Review khoa học/dữ liệu và model/integration; ghi rõ vai trò kể cả khi một người kiêm nhiệm.
 
-## 13. Definition of Ready / Done
+## 13. Khi nào hồ sơ sẵn sàng và khi nào được xem là hoàn tất?
 
-**Ready for review:** đủ 13 mục; question/boundary cụ thể; causal chain; variable table; data inventory; model class; intervention; cross-world links; open issues.
+**Sẵn sàng gửi rà soát (Ready for review):** đủ 13 mục; câu hỏi và ranh giới cụ thể; có chuỗi cơ chế; bảng biến; danh mục dữ liệu; loại mô hình; phương án can thiệp; liên kết liên thế giới; và danh sách vấn đề còn mở.
 
-**Approved dossier:** nhất quán T001–T004; provenance theo T007; variables theo T009; links theo T010; claims có source/evidence label; có reviewer và resolution log; limitations công khai.
+**Hồ sơ được phê duyệt (Approved dossier):** nhất quán với T001–T004; nguồn gốc dữ liệu theo T007; biến theo T009; liên kết theo T010; kết luận có nguồn/nhãn bằng chứng; có người rà soát và ghi nhận cách xử lý góp ý; công khai giới hạn.
 
 **Không thuộc Done T006:** GAMA chạy, Unity integration, đủ data, 8 dossiers hoàn chỉnh hoặc scientific validation. Đây là deliverables của các task downstream.
