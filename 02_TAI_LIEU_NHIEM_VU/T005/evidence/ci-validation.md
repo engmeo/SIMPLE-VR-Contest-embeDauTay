@@ -1,24 +1,24 @@
-# T005 — CI validation evidence
+# T005 — Hồ sơ bằng chứng kiểm thử CI
 
-**Date:** 2026-12-08  
+**Ngày:** 2026-12-08  
 **Repository:** engmeo/SIMPLE-VR-Contest-embeDauTay  
 **Branch:** docs/t005-operational-rebuild
 
-## Structure and cross-document validation
+## 1. Kiểm tra cấu trúc và liên kết
 
-**Commit:** 45af38b247fc6248f1f0218d9cacb84c933bbefb  
-**Workflow run:** [48034578060](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034578060)  
-**Job:** validate-structure (147367951419)
+**Commit:** 8fbbbc9e2b4224eb49b73eb9909fe1b6d5368e4d  
+**Workflow:** [48035357898](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035357898)  
+**Job:** validate-structure (147370604827)
 
-**Result: PASS**
+**Kết quả: PASS**
 
-The GitHub Actions runner initialized a clean workspace, fetched the branch, checked it out, and ran:
+GitHub Actions đã khởi tạo workspace sạch, fetch branch, checkout commit và chạy:
 
 ```bash
 python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 ```
 
-Output:
+Kết quả validator:
 
 ```text
 T005 STRUCTURE VALIDATION: PASS
@@ -34,22 +34,33 @@ T005 STRUCTURE VALIDATION: PASS
 - 8 world IDs checked
 ```
 
-This is a fresh GitHub Actions checkout and automated validation. It is not a manual clone performed by another team member.
+Đây là fresh checkout do GitHub Actions thực hiện, không phải clone thủ công trên máy của thành viên.
 
-## DOCX/PDF package generation
+## 2. Sinh bộ bàn giao DOCX/PDF
 
-Earlier workflow run [48034257328](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328) completed successfully (DOCX/PDF generation and file verification passed).
-- Pandoc assembled the combined Markdown source.
-- DOCX generation passed.
-- XeLaTeX PDF generation passed.
-- Both generated files were checked as non-empty and uploaded as artifact `T005-handover-package`.
+**Commit được build:** 8fbbbc9e2b4224eb49b73eb9909fe1b6d5368e4d  
+**Workflow:** [48035358021](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035358021)  
+**Artifact:** T005-handover-package  
+**Artifact ID:** 16156630858  
+**Kích thước:** 166,237 bytes  
+**Hạn lưu artifact:** 2027-01-07
 
-The latest build against the 10-template revision is queued/running:
-[workflow run 48034957214](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034957214).
+**Kết quả: PASS**
 
-## Scope limits
+- Pandoc ghép năm tài liệu nguồn thành bộ bàn giao Markdown.
+- DOCX generation thành công.
+- XeLaTeX PDF generation thành công.
+- Bước verify xác nhận Markdown, DOCX và PDF đều tồn tại, không rỗng.
+- Artifact upload thành công để reviewer tải và kiểm tra.
 
-- No real Unity/GAMA project was opened or run as part of T005.
-- No real RAW dataset was available for checksum immutability testing.
-- No Git LFS quota or external binary store was approved.
-- Human new-member usability review and independent reviewer approval remain outstanding.
+Trên Pull Request, file xuất được đính kèm dưới dạng workflow artifact. Sau khi merge vào main, workflow sẽ commit bộ Markdown/DOCX/PDF vào thư mục deliverables.
+
+## 3. Giới hạn nghiệm thu
+
+- Chưa có thành viên thứ hai thực hiện bài thử tiếp nhận độc lập.
+- Chưa mở/chạy project GAMA hoặc Unity thật trong phạm vi T005.
+- Chưa có dataset RAW thật để kiểm tra checksum bất biến.
+- Chưa phê duyệt Git LFS hoặc external binary storage.
+- Chưa chạy secret scanning chuyên dụng; không tuyên bố đã quét secret.
+
+Các mục trên được giữ trạng thái awaiting review, blocked, not applicable hoặc deferred; không tạo bằng chứng giả.
