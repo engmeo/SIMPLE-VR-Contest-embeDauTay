@@ -19,6 +19,7 @@ required = [
     ROOT / ".gitignore",
     ROOT / ".gitattributes",
     ROOT / ".github" / "workflows" / "validate-t005.yml",
+    ROOT / "03_KIEN_TRUC_TOAN_CUC" / "03_KIEN_TRUC_TICH_HOP" / "ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md",
 ]
 templates = [
     "README_TASK.md", "README_WORLD.md", "README_PROJECT.md",
@@ -49,7 +50,7 @@ if spec_path.exists():
     for fragment in [
         "01_GAMA/models/worlds", "02_UNITY/Assets/01_Worlds",
         "03_DU_LIEU_KHOA_HOC_GIS", "04_TAI_NGUYEN_3D",
-        "06_KIEM_THU_DANH_GIA", "RAW", "PROCESSED", "DERIVED",
+        "06_KIEM_THU_DANH_GIA", "06_INTEGRATION_GATEWAY", "RAW", "PROCESSED", "DERIVED",
     ]:
         require(fragment in spec, f"Structure specification missing required section: {fragment}")
     for world in WORLDS:
@@ -57,6 +58,16 @@ if spec_path.exists():
         require(f"Assets/01_Worlds/{world}/" in spec, f"Missing Unity world path: {world}")
         require(f"01_RAW/{world}/" in spec, f"Missing RAW dataset path: {world}")
 checks.append("8 world placement paths across GAMA, Unity and GIS")
+
+architecture_path = ROOT / "03_KIEN_TRUC_TOAN_CUC" / "03_KIEN_TRUC_TICH_HOP" / "ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md"
+if architecture_path.exists():
+    architecture = architecture_path.read_text(encoding="utf-8")
+    require("01_GAMA/models/worlds/{WORLD_ID}/" in architecture, "Integration architecture must use canonical GAMA model path")
+    require("03_DU_LIEU_KHOA_HOC_GIS/01_RAW/" in architecture, "Integration architecture must use canonical GIS path")
+    require("05_XR_WEB_TICH_HOP/06_INTEGRATION_GATEWAY/" in architecture, "Integration architecture must use canonical Gateway path")
+    for obsolete in ["01_GAMA/worlds/{WORLD_ID}/", "03_GIS_SCIENTIFIC_DATA/worlds/", "05_XR_WEB_INTEGRATION/integration-gateway/"]:
+        require(obsolete not in architecture, f"Obsolete non-canonical path remains in integration architecture: {obsolete}")
+checks.append("Integration architecture canonical paths")
 
 convention_path = T005 / "T005_Repository_Convention.md"
 if convention_path.exists():
