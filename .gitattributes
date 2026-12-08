@@ -15,6 +15,7 @@
 *.tsv text eol=lf
 *.txt text eol=lf
 *.drawio text eol=lf
+*.mtl text eol=lf
 *.tex text eol=lf
 *.lua text eol=lf
 
@@ -31,9 +32,9 @@
 *.webp binary
 *.gif binary
 *.fbx binary
-*.obj binary
+*.obj text eol=lf
 *.glb binary
-*.gltf binary
+*.gltf text eol=lf
 *.blend binary
 *.stl binary
 *.wav binary
