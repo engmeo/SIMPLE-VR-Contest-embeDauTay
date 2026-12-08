@@ -7,7 +7,7 @@
 | Nhiệm vụ | T005 — Quy chuẩn repository và thư mục |
 | Repository | engmeo/SIMPLE-VR-Contest-embeDauTay |
 | Nhánh thay đổi | docs/t005-operational-rebuild |
-| Commit validator PASS | 45af38b247fc6248f1f0218d9cacb84c933bbefb |
+| Commit validator PASS | 2ed802adc7fed282e89dfcc440a96721a12d1e8b |
 | Người phụ trách | Nguyễn Anh Tuấn |
 | Người duyệt | Chưa phân công |
 | Trạng thái | **CONDITIONAL PASS — chờ reviewer và thành viên tiếp nhận xác nhận** |
@@ -35,14 +35,14 @@
 | ID | Bài kiểm tra | Bằng chứng | Kết quả |
 |---|---|---|---|
 | A01 | GitHub Actions fresh checkout | Workflow job 147367951419, step Checkout | PASS |
-| A02 | File cốt lõi và 9 template | Workflow run 48034578060 | PASS |
-| A03 | Đủ 8 world ID và đường dẫn GAMA/Unity/GIS | Workflow run 48034578060 | PASS |
+| A02 | File cốt lõi và 10 template | Workflow run 48034957116 | PASS |
+| A03 | Đủ 8 world ID và đường dẫn GAMA/Unity/GIS | Workflow run 48034957116 | PASS |
 | A04 | Validator chạy trên Python 3 | Log: T005 STRUCTURE VALIDATION: PASS | PASS |
-| A05 | Internal Markdown links | 36 links / 15 Markdown files | PASS |
+| A05 | Internal Markdown links | 37 links / 16 Markdown files | PASS |
 | A06 | Draw.io XML parse | ET.parse / mxfile root | PASS |
 | A07 | Task template copy smoke test | Temporary-directory copy | PASS |
 | A08 | T005 ↔ GAMA–Unity canonical path consistency | Integration architecture check | PASS |
-| A09 | DOCX/PDF package build | [Workflow build T005](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328) | PASS trên commit trước khi đồng bộ path; cần xác nhận build commit hiện tại |
+| A09 | DOCX/PDF package build | [Build cũ PASS](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328); [build bản hiện tại](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034957214) | PASS trên bản trước; bản hiện tại đang chờ runner |
 
 Lệnh chạy từ thư mục gốc:
 
@@ -55,7 +55,7 @@ python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 | ID | Test | Kết quả hiện tại | Ghi chú |
 |---|---|---|---|
 | V01 | Fresh checkout | PASS qua GitHub Actions | Runner đã init/fetch/checkout branch trong workspace sạch; chưa chạy clone thủ công trên máy thành viên |
-| V02 | Navigation/link integrity | PASS về mặt máy | 36 internal links được kiểm tra; human usability review còn chờ |
+| V02 | Navigation/link integrity | PASS về mặt máy | 37 internal links được kiểm tra; human usability review còn chờ |
 | V03 | Task template copy | PASS smoke test | Chưa có thành viên khác tạo task thật |
 | V04 | World placement | PASS theo đặc tả | Đủ 8 world path được validator kiểm tra |
 | V05 | RAW immutability | NOT APPLICABLE YET | Chưa có dataset RAW thực tế để chạy checksum trước/sau |
@@ -84,5 +84,5 @@ python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 | Ngày | Commit SHA | Kiểm tra | Kết quả | Evidence | Reviewer |
 |---|---|---|---|---|---|
 | 2026-12-08 | cd6633cd36f6d726453e281e96c4a6a200826eb8 | Fresh GitHub Actions checkout + 36 internal links + diagram + template smoke test | PASS | [Workflow run 48034123046](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034123046) | Chưa có |
-| 2026-12-08 | 45af38b247fc6248f1f0218d9cacb84c933bbefb | Cross-document canonical paths + full structure validation | PASS | [Workflow run 48034578060](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034578060) | Chưa có |
+| 2026-12-08 | 2ed802adc7fed282e89dfcc440a96721a12d1e8b | 10 templates + 37 internal links + cross-document canonical paths + full structure validation | PASS | [Workflow run 48034957116](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034957116) | Chưa có |
 | 2026-12-08 | Pending | DOCX/PDF build on latest canonical-path revision | PENDING | [Workflow run 48034589333](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034589333) | Chưa có |
