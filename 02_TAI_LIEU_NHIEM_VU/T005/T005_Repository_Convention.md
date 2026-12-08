@@ -212,7 +212,7 @@ Các mẫu sao chép được đặt tại `templates/`:
 - [README_GAMA_MODEL.md](templates/README_GAMA_MODEL.md): hồ sơ model GAMA.
 - [README_DATASET.md](templates/README_DATASET.md): metadata và provenance dataset.
 - [README_ASSET.md](templates/README_ASSET.md): hồ sơ asset 3D.
-- [README_TEST.md](templates/README_TEST.md): test record.
+- [README_TEST.md](templates/README_TEST.md): test record.\n- [project_registry.example.yml](templates/project_registry.example.yml): mẫu đăng ký project thực tế hoặc project ở repository khác.\n- [external_resources.example.yml](templates/external_resources.example.yml): mẫu đăng ký dataset/asset/tài liệu ở kho ngoài.
 
 Không sửa trực tiếp template gốc khi tạo một hồ sơ cụ thể; sao chép template vào thư mục đích rồi điền nội dung.
 
