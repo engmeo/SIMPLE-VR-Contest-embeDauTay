@@ -69,7 +69,7 @@ python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 ## 5. Evidence
 
 - [CI validation record](evidence/ci-validation.md)
-- [Workflow build DOCX/PDF preview](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328)
+- [Workflow build DOCX/PDF preview](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035358021)
 - Khi có kiểm thử thật, bổ sung navigation-test.md, template-test.md, data-integrity.md, gama-test.md, unity-test.md.
 - Không tạo evidence giả cho project hoặc dataset chưa tồn tại.
 
@@ -85,4 +85,4 @@ python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 |---|---|---|---|---|---|
 | 2026-12-08 | cd6633cd36f6d726453e281e96c4a6a200826eb8 | Fresh GitHub Actions checkout + 36 internal links + diagram + template smoke test | PASS | [Workflow run 48034123046](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034123046) | Chưa có |
 | 2026-12-08 | 8fbbbc9e2b4224eb49b73eb9909fe1b6d5368e4d | 10 templates + 37 internal links + cross-document canonical paths + full structure validation | PASS | [Workflow run 48035357898](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035357898) | Chưa có |
-| 2026-12-08 | Pending | DOCX/PDF build on latest canonical-path revision | PENDING | [Workflow run 48034589333](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034589333) | Chưa có |
+| 2026-12-08 | 8fbbbc9e2b4224eb49b73eb9909fe1b6d5368e4d | DOCX/PDF handover package generation and file verification | PASS | [Workflow run 48035358021](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035358021) | Chưa có |
