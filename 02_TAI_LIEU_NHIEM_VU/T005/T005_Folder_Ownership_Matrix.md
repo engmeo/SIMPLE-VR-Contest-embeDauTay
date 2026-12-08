@@ -14,12 +14,12 @@
 | Bộ tham số | `07_NOI_DUNG_THUC_THI/01_GAMA/parameters/worlds/{WORLD_ID}/` | Model Owner | Nguồn | Có đơn vị, miền giá trị, nguồn |
 | GAMA output | `07_NOI_DUNG_THUC_THI/01_GAMA/outputs/{WORLD_ID}/{run_id}/` | Người chạy / Model Owner | Sinh tự động | Không commit mặc định |
 | Dataset RAW | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/01_RAW/{WORLD_ID}/{theme}/{dataset_id}/` | Data Steward | Nguồn bất biến | Không sửa/ghi đè |
-| Dataset PROCESSED | `.../02_PROCESSED/{WORLD_ID}/{theme}/{dataset_id}/` | Data Engineer / Analyst | Sinh từ pipeline | Có provenance |
-| Dataset DERIVED | `.../03_DERIVED/{WORLD_ID}/{theme}/{dataset_id}/` | Analyst / Model Owner | Sinh từ phân tích | Có công thức/phương pháp |
-| Dataset minh họa | `.../04_ILLUSTRATIVE/{WORLD_ID}/{theme}/{dataset_id}/` | World Lead | Nguồn demo | Gắn nhãn synthetic/mock |
+| Dataset PROCESSED | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/02_PROCESSED/{WORLD_ID}/{theme}/{dataset_id}/` | Data Engineer / Analyst | Sinh từ pipeline | Có provenance |
+| Dataset DERIVED | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/03_DERIVED/{WORLD_ID}/{theme}/{dataset_id}/` | Analyst / Model Owner | Sinh từ phân tích | Có công thức/phương pháp |
+| Dataset minh họa | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/04_ILLUSTRATIVE/{WORLD_ID}/{theme}/{dataset_id}/` | World Lead | Nguồn demo | Gắn nhãn synthetic/mock |
 | Metadata/checksum | `.../06_METADATA/{WORLD_ID}/{dataset_id}/` | Data Steward | Nguồn quản lý | Có license, CRS, units |
 | Unity scene | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scenes/` | Unity Lead / World Developer | Nguồn | Giữ .meta |
-| Unity script/prefab | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/{Scripts,Prefabs}/` | Unity Lead | Nguồn | Shared code đưa sang 02_Shared |
+| Unity script | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scripts/` | Unity Lead | Nguồn | Shared code đưa sang 02_Shared/Scripts |\n| Unity prefab | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Prefabs/` | Unity Lead | Nguồn | Prefab dùng chung đưa sang 02_Shared/Prefabs |
 | XR dùng chung | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/03_XR/` | XR Lead | Nguồn | Không nhân bản theo world |
 | API/adapter | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical |
 | Asset 3D nguồn | `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/01_SOURCE/{WORLD_ID}/{category}/{asset_id}/` | 3D/Content Lead | Nguồn | Có license và metadata |
