@@ -34,29 +34,29 @@
 
 ## 4. Cấu trúc hồ sơ gồm 13 phần
 
-1. Executive Summary
-2. Problem Definition
-3. System Boundary
-4. Causal Mechanism
-5. State Variables
-6. Data Inventory
-7. Model Specification
-8. Intervention Catalogue
-9. Impact Distribution
-10. Cross-world Links
-11. Validation & Review
-12. Limitations & Open Questions
-13. References & Change Log
+1. Tóm tắt điều hành
+2. Xác định vấn đề
+3. Ranh giới hệ thống
+4. Cơ chế nhân quả
+5. Các biến trạng thái
+6. Danh mục dữ liệu
+7. Mô tả mô hình
+8. Phương án can thiệp
+9. Ai được lợi, ai chịu tác động?
+10. Liên kết giữa các thế giới
+11. Kiểm tra và đối chiếu
+12. Giới hạn và câu hỏi mở
+13. Tài liệu tham khảo và lịch sử thay đổi
 
 ## 5. Phạm vi tám thế giới
 
-The template is designed for AQUA, GAIA, TERRA, NOVA, ATMOS, INFERNO, OMEGA and ENERGIA.
+Template này dùng chung cho AQUA, GAIA, TERRA, NOVA, ATMOS, INFERNO, OMEGA và ENERGIA.
 
-T006 creates the common format and one example. It does **not** create eight completed dossiers. Each world dossier must be authored and reviewed under its own scope/data/model tasks.
+T006 tạo biểu mẫu chung và một hồ sơ ví dụ. T006 **không** đồng nghĩa cả tám hồ sơ thế giới đã được nghiên cứu hoàn chỉnh. Mỗi thế giới vẫn cần hồ sơ riêng, dữ liệu và rà soát theo nhiệm vụ tương ứng.
 
 ## 6. Nhiệm vụ liên quan và điểm phụ thuộc
 
-| Task | Relationship |
+| Mã nhiệm vụ | Liên quan như thế nào |
 |---|---|
 | T001 | Competition requirements and constraints |
 | T002 | Learning objectives and player-facing learning outcomes |
@@ -68,13 +68,13 @@ T006 creates the common format and one example. It does **not** create eight com
 | T009 | Canonical variable dictionary |
 | T010 | Cross-world data/causal interface |
 
-If a dependency is not finalized, record a pending decision; do not invent an approved schema or content.
+Nếu nhiệm vụ phụ thuộc chưa hoàn tất, hãy ghi rõ nội dung đang chờ quyết định; không tự coi một quy ước chưa duyệt là tiêu chuẩn chính thức.
 
 ## 7. Quy tắc bằng chứng và trạng thái
 
-Use T007 labels consistently: OBSERVED, MODEL_OUTPUT, DERIVED, ASSUMPTION, ILLUSTRATIVE.
+Dùng thống nhất các nhãn T007: OBSERVED (đã quan sát), MODEL_OUTPUT (đầu ra mô hình), DERIVED (tính/suy ra từ dữ liệu khác), ASSUMPTION (giả định), ILLUSTRATIVE (chỉ để minh họa).
 
-Document approval and implementation are separate. A dossier may be APPROVED while its model is NOT_IMPLEMENTED; a model may be RUNNABLE without being scientifically VALIDATED.
+Phê duyệt hồ sơ và triển khai mô hình là hai việc khác nhau. Hồ sơ có thể được duyệt dù mô hình chưa được lập trình; mô hình có thể chạy được nhưng chưa được đối chiếu với thực tế.
 
 ## 8. Nghiệm thu và bàn giao
 
