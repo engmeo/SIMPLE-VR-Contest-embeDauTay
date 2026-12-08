@@ -196,6 +196,8 @@ Không đặt nhiều bản “final” ở nhiều thư mục. Một deliverabl
 Tài liệu này định nghĩa convention mục tiêu dựa trên cấu trúc repository đã kiểm tra. Nó **không tự chứng minh** mọi project Unity/GAMA, dataset, asset hoặc workflow đã được đặt đúng vị trí hay kiểm thử. Những hạng mục chưa có bằng chứng phải giữ trạng thái `NOT TESTED` hoặc `BLOCKED`, không đánh dấu hoàn tất.
 
 ## 12. Liên kết
+- [Repository Structure Specification](T005_Repository_Structure_Specification.md)
+- [Folder Ownership Matrix](T005_Folder_Ownership_Matrix.md)
 - [Naming & Version Policy](T005_Naming_Version_Policy.md)
 - [Acceptance Checklist](T005_Acceptance_Checklist.md)
 - [Repository Structure Map](T005_Repository_Map.drawio)
@@ -203,7 +205,7 @@ Tài liệu này định nghĩa convention mục tiêu dựa trên cấu trúc r
 - [Task register](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
 
 
-## 12. Bộ mẫu sử dụng ngay
+## 13. Bộ mẫu sử dụng ngay
 
 Các mẫu sao chép được đặt tại `templates/`:
 - [README_TASK.md](templates/README_TASK.md): trang điều hướng task.
@@ -212,11 +214,13 @@ Các mẫu sao chép được đặt tại `templates/`:
 - [README_GAMA_MODEL.md](templates/README_GAMA_MODEL.md): hồ sơ model GAMA.
 - [README_DATASET.md](templates/README_DATASET.md): metadata và provenance dataset.
 - [README_ASSET.md](templates/README_ASSET.md): hồ sơ asset 3D.
-- [README_TEST.md](templates/README_TEST.md): test record.\n- [project_registry.example.yml](templates/project_registry.example.yml): mẫu đăng ký project thực tế hoặc project ở repository khác.\n- [external_resources.example.yml](templates/external_resources.example.yml): mẫu đăng ký dataset/asset/tài liệu ở kho ngoài.
+- [README_TEST.md](templates/README_TEST.md): test record.
+- [project_registry.example.yml](templates/project_registry.example.yml): mẫu đăng ký project thực tế hoặc project ở repository khác.
+- [external_resources.example.yml](templates/external_resources.example.yml): mẫu đăng ký dataset/asset/tài liệu ở kho ngoài.
 
 Không sửa trực tiếp template gốc khi tạo một hồ sơ cụ thể; sao chép template vào thư mục đích rồi điền nội dung.
 
-## 13. Quy tắc lưu trữ và bảo toàn
+## 14. Quy tắc lưu trữ và bảo toàn
 
 - `.gitignore` chỉ loại trừ cache/build rõ ràng theo công cụ và đường dẫn; không ignore toàn cục mọi file `.log`, `.tmp`, `.bak` vì có thể là dữ liệu nguồn hoặc bằng chứng cần lưu.
 - `.gitattributes` chuẩn hóa line ending cho text và khai báo định dạng nhị phân. Chỉ bật Git LFS sau khi nhóm phê duyệt quota, chi phí, giới hạn file, quyền truy cập và đã thử clone/fetch trên máy thành viên.
