@@ -90,3 +90,31 @@ Pandoc source assembly, DOCX generation, XeLaTeX PDF generation, output file ver
 - Artifact ID: 16156486566
 - Size: 166,066 bytes
 - Expires: 2027-01-07
+
+
+## 6. Final validation after Asset Bible integration
+
+**Commit validated:** f77747115bc85b8908b029301bc7db59f83b4ac1  
+**Workflow:** [48038540835](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48038540835)  
+**Result:** PASS
+
+Validator output:
+
+```text
+T005 STRUCTURE VALIDATION: PASS
+- 11 required files
+- 10 reusable templates
+- 8 world placement paths across GAMA, Unity and GIS
+- Integration architecture canonical paths
+- Convention index
+- 40 internal Markdown links across 16 Markdown files
+- Draw.io XML parse
+- Scoped ignore and text/binary attributes
+- Asset Bible registry, Asset ID and production path mapping
+- Task-template copy smoke test
+- 8 world IDs checked
+```
+
+The Asset Bible registry check verifies the project-level inventory README, stable Asset ID convention, Canon vs proposed scope, production source/export/animation paths and XLSX binary policy.
+
+The workbook content was inspected from the task-provided XLSX. The XLSX binary itself is not yet committed to this repository revision; its canonical destination is defined in the registry README.
