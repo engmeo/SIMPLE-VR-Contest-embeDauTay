@@ -18,13 +18,21 @@
 
 ## 2. Deliverable package
 
-1. [World Scientific Dossier Template](T006_World_Scientific_Dossier_Template.md) — canonical 13-section template.
-2. [Filling Guideline](T006_Filling_Guideline.md) — method for questions, boundaries, mechanisms, variables, evidence, models and review.
-3. [AQUA Example Dossier](T006_Example_World_Dossier.md) — worked conceptual example, explicitly not approved and not based on project-site data.
-4. [Acceptance Checklist](T006_Acceptance_Checklist.md) — requirement traceability and self-review.
-5. [Handover Report](T006_Handover_Report.md) — scope, exclusions and handover procedure.
+1. [World Scientific Dossier Template](T006_World_Scientific_Dossier_Template.md) — canonical 13-section template, Vietnamese-first labels and fill-in explanations.
+2. [Quick-start glossary](T006_Glossary_Quickstart.md) — plain-language explanations of recurring technical terms and how to use the dossier.
+3. [Filling Guideline](T006_Filling_Guideline.md) — method for questions, boundaries, mechanisms, variables, evidence, models and review.
+4. [AQUA Example Dossier](T006_Example_World_Dossier.md) — worked conceptual example, explicitly not approved and not based on project-site data.
+5. [Acceptance Checklist](T006_Acceptance_Checklist.md) — requirement traceability and self-review.
+6. [Handover Report](T006_Handover_Report.md) — scope, exclusions and handover procedure.
 
-## 3. The 13-section standard
+## 3. Cách đọc nhanh
+
+- Người mới: đọc bảng thuật ngữ, sau đó xem ví dụ AQUA.
+- Người viết hồ sơ: sao chép template và làm lần lượt từ câu hỏi nghiên cứu đến giới hạn.
+- Người rà soát: dùng checklist; không đánh dấu PASS khi chưa có bằng chứng.
+- Tiếng Việt được ưu tiên để dễ hiểu; thuật ngữ tiếng Anh giữ trong ngoặc để tra cứu paper và trao đổi kỹ thuật.
+
+## 4. The 13-section standard
 
 1. Executive Summary
 2. Problem Definition
@@ -40,13 +48,13 @@
 12. Limitations & Open Questions
 13. References & Change Log
 
-## 4. Eight-world coverage
+## 5. Eight-world coverage
 
 The template is designed for AQUA, GAIA, TERRA, NOVA, ATMOS, INFERNO, OMEGA and ENERGIA.
 
 T006 creates the common format and one example. It does **not** create eight completed dossiers. Each world dossier must be authored and reviewed under its own scope/data/model tasks.
 
-## 5. Dependencies and interfaces
+## 6. Dependencies and interfaces
 
 | Task | Relationship |
 |---|---|
@@ -62,13 +70,13 @@ T006 creates the common format and one example. It does **not** create eight com
 
 If a dependency is not finalized, record a pending decision; do not invent an approved schema or content.
 
-## 6. Evidence and status policy
+## 7. Evidence and status policy
 
 Use T007 labels consistently: OBSERVED, MODEL_OUTPUT, DERIVED, ASSUMPTION, ILLUSTRATIVE.
 
 Document approval and implementation are separate. A dossier may be APPROVED while its model is NOT_IMPLEMENTED; a model may be RUNNABLE without being scientifically VALIDATED.
 
-## 7. Acceptance and handover
+## 8. Acceptance and handover
 
 See [T006 Acceptance Checklist](T006_Acceptance_Checklist.md). Current package self-review is PASS for document deliverables. Independent scientific review, site-specific data and executable model validation are not claimed.
 
