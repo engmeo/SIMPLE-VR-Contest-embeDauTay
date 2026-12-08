@@ -9,7 +9,7 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 ## Deliverables
 1. [T005 Repository & Folder Convention](T005_Repository_Convention.md) — quy chuẩn chính và bản đồ vị trí.
 2. [T005 Naming & Version Control Policy](T005_Naming_Version_Policy.md) — tên file, version, branch, commit và quy tắc theo công cụ.
-3. [T005 Repository Structure Specification](T005_Repository_Structure_Specification.md) — cây thư mục kỹ thuật, 8 thế giới, GAMA, Unity, GIS, 3D và QA.\n4. [T005 Folder Ownership Matrix](T005_Folder_Ownership_Matrix.md) — vị trí canonical, vai trò quản lý, nguồn hay file sinh tự động.\n5. [Bộ mẫu dùng ngay](templates/) — task, world, project, GAMA model, dataset, asset và test.\n6. [T005 Repository Structure Map](T005_Repository_Map.drawio) — sơ đồ phân tầng.
+3. [T005 Repository Structure Specification](T005_Repository_Structure_Specification.md) — cây thư mục kỹ thuật, 8 thế giới, GAMA, Unity, GIS, 3D và QA.\n4. [T005 Folder Ownership Matrix](T005_Folder_Ownership_Matrix.md) — vị trí canonical, vai trò quản lý, nguồn hay file sinh tự động.\n5. [Bộ mẫu dùng ngay](templates/) — task, world, project, GAMA model, dataset, asset, test và danh mục project/tài nguyên ngoài.\n6. [T005 Repository Structure Map](T005_Repository_Map.drawio) — sơ đồ phân tầng.
 7. [T005 Repository Convention — DOCX](deliverables/T005_Repository_Convention.docx) — bản Word để review/bàn giao (được tạo tự động).
 8. [T005 Repository Convention — PDF](deliverables/T005_Repository_Convention.pdf) — bản PDF để đọc/phát hành (được tạo tự động).
 9. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.\n10. [T005 automated validator](scripts/validate_t005_structure.py) — kiểm tra file đặc tả, 8 mã world và bộ mẫu.
@@ -27,7 +27,7 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 - [x] Tạo sơ đồ repository.
 - [x] Tạo acceptance checklist.
 - [x] Thiết lập workflow sinh DOCX/PDF tự động.
-- [x] Xác nhận workflow sinh tài liệu thành công (run trước đó: [47800325569](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/47800325569)).\n- [x] Bổ sung cây thư mục đích cụ thể cho đủ 8 world và các khu vực kỹ thuật.\n- [x] Bổ sung ma trận vị trí canonical và vai trò quản lý.\n- [x] Bổ sung 7 mẫu README có thể sao chép.\n- [x] Bổ sung .gitattributes và thu hẹp .gitignore theo đường dẫn sinh tự động.\n- [x] Thêm kiểm tra cấu trúc tự động trong GitHub Actions.
+- [x] Xác nhận workflow sinh tài liệu thành công (run trước đó: [47800325569](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/47800325569)).\n- [x] Bổ sung cây thư mục đích cụ thể cho đủ 8 world và các khu vực kỹ thuật.\n- [x] Bổ sung ma trận vị trí canonical và vai trò quản lý.\n- [x] Bổ sung 9 mẫu README có thể sao chép.\n- [x] Bổ sung .gitattributes và thu hẹp .gitignore theo đường dẫn sinh tự động.\n- [x] Thêm kiểm tra cấu trúc tự động trong GitHub Actions.
 - [ ] Kiểm thử clone sạch, navigation, task template và data handling.
 - [ ] Kiểm tra Unity/GAMA project path và ignore rules khi project được xác định.
 - [ ] Review và nghiệm thu.
