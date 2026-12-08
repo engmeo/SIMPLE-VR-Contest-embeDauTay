@@ -58,7 +58,7 @@ ENV/
 /07_NOI_DUNG_THUC_THI/01_GAMA/outputs/
 
 # Temporary GIS sidecars / desktop lock files (not complete datasets)
-/*.qix
+*.qix
 *.gpkg-wal
 *.gpkg-shm
 
