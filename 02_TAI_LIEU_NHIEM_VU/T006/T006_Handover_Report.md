@@ -10,7 +10,7 @@
 | Prepared | 2026-12-08 |
 | Requirement source | T006 task README |
 | Status | Document package prepared; internal documentation QA PASS |
-| Branch | docs/t006-world-scientific-dossier |
+| Branch | docs/t006-readability-self-review |
 
 ## 2. Purpose
 
@@ -22,11 +22,12 @@ T006 delivers the reusable template and operating guidance. It does not claim th
 
 | File | Purpose | Intended user |
 |---|---|---|
-| T006_World_Scientific_Dossier_Template.md | Canonical 13-section template | Each world owner |
+| T006_World_Scientific_Dossier_Template.md | Vietnamese-first 13-section template | Each world owner |
 | T006_Filling_Guideline.md | Scientific/data/model authoring instructions | Researchers and reviewers |
 | T006_Example_World_Dossier.md | AQUA worked conceptual example | All contributors |
 | T006_Acceptance_Checklist.md | Requirement traceability and self-review | Reviewer / project lead |
 | T006_Handover_Report.md | Scope, exclusions and handover | Project team |
+| T006_Glossary_Quickstart.md | Beginner glossary and reading path | New contributors / all contributors |
 | README.md | Task entry point and dependency map | All contributors |
 
 ## 4. Scientific and technical conventions
@@ -65,7 +66,7 @@ These activities must be tracked in their respective tasks and cannot be inferre
 
 ## 8. Acceptance status
 
-Self-review passes the T006 document-package requirements. Independent scientific sign-off and implementation/data activities remain separate and open. See T006_Acceptance_Checklist.md.
+Internal documentation QA passes the T006 document-package requirements, including readability improvements. Scientific-domain sign-off and site-specific validation are not part of this document-package closure. See T006_Acceptance_Checklist.md.
 
 ## 9. Internal quality review
 
