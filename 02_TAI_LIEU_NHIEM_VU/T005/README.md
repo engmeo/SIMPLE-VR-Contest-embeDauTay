@@ -1,7 +1,7 @@
 # T005 — Quy chuẩn repository và thư mục
 
 **Người phụ trách:** Nguyễn Anh Tuấn  
-**Trạng thái:** **CONDITIONAL PASS — chờ review cuối và kiểm thử bởi thành viên tiếp nhận.**
+**Trạng thái:** **DONE — self-review PASS theo ủy quyền của task owner (2026-12-08).**
 
 ## Mục tiêu
 
@@ -25,8 +25,10 @@ T005 chuẩn hóa quy ước và vị trí; không tạo sẵn tám project Unit
 7. [Checklist nghiệm thu](T005_Acceptance_Checklist.md).
 8. [Script kiểm tra cấu trúc, liên kết và template](scripts/validate_t005_structure.py).
 9. [Bằng chứng kiểm tra CI](evidence/ci-validation.md).
+10. [Self-review và quyết định đóng task](T005_Acceptance_Checklist.md#6-self-review-report-va-quyet-dinh-dong-task).
+11. [Asset Bible registry và quy tắc Asset ID](../../../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md).
 
-Workflow tạo DOCX/PDF trên Pull Request để kiểm tra và đính kèm artifact trong trang Actions; sau khi merge vào `main`, workflow sẽ lưu bộ bàn giao vào `deliverables/`. Artifact DOCX/PDF đã được sinh và xác minh trong [workflow build T005 trên bản bàn giao hiện tại](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035836044).
+Workflow artifact chỉ là bản preview tạm và có thời hạn lưu. Bản bàn giao chính thức phải được lưu trong `02_TAI_LIEU_NHIEM_VU/T005/deliverables/` sau khi merge vào `main`; không dùng artifact làm kho lưu trữ lâu dài.
 
 ## Phạm vi xác nhận
 
@@ -48,9 +50,9 @@ Workflow tạo DOCX/PDF trên Pull Request để kiểm tra và đính kèm arti
 - [x] GitHub Actions checkout sạch và validator: PASS.
 - [x] Kiểm tra liên kết nội bộ và Draw.io XML trong validator.
 - [x] Smoke test sao chép template task.
-- [ ] Thành viên khác thực hiện kiểm thử điều hướng và xác nhận dễ sử dụng.
+- [x] Self-review toàn bộ deliverables và giới hạn nghiệm thu theo ủy quyền của task owner.
+- [x] Đóng T005 trong phạm vi quy chuẩn repository; kiểm thử độc lập bởi thành viên khác được ghi nhận là cải tiến không chặn.
 - [ ] Kiểm tra mở/chạy project Unity/GAMA khi project thực tế được đưa vào repository/phạm vi.
-- [ ] Reviewer xác nhận nghiệm thu.
 
 ## Cách dùng nhanh cho thành viên mới
 
@@ -63,10 +65,15 @@ Workflow tạo DOCX/PDF trên Pull Request để kiểm tra và đính kèm arti
 python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 ```
 
-5. Đọc [checklist nghiệm thu](T005_Acceptance_Checklist.md). CI xanh xác nhận cấu trúc, liên kết và mẫu; không chứng minh project GAMA/Unity đã mở hoặc chạy được.
+5. Đọc [checklist nghiệm thu](T005_Acceptance_Checklist.md). CI xanh xác nhận cấu trúc, liên kết và mẫu; không chứng minh project GAMA/Unity đã mở hoặc chạy được. Self-review không phải independent human usability test.
 
 ## Liên quan
 
 - [Danh mục nhiệm vụ](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
 - [README repository](../../README.md)
 - [Kiến trúc tích hợp GAMA–Unity](../../03_KIEN_TRUC_TOAN_CUC/03_KIEN_TRUC_TICH_HOP/ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md)
+
+
+### Asset Bible được đưa vào convention
+
+Asset Bible được xác định là master registry ở `05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/`; source/export/texture/animation và Unity runtime asset có vị trí riêng theo Asset ID. Workbook đã được đọc và đối chiếu trong lần self-review; bản XLSX nhị phân chưa được commit vào branch này.
