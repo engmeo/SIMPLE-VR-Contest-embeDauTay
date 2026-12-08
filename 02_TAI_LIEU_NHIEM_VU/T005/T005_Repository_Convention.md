@@ -105,6 +105,14 @@ Chỉ tạo thư mục con khi có nội dung thực tế. Không tạo hàng lo
 
 Các project trên là các đơn vị độc lập theo công cụ; T005 chỉ định nghĩa cách định vị và quản lý, không khẳng định các kết nối runtime đã tồn tại.
 
+## 3A. Đặc tả kỹ thuật chi tiết (bắt buộc đọc)
+
+Cây thư mục đích, đường dẫn chính xác cho đủ tám thế giới, cấu trúc GAMA, cấu trúc Unity, GIS/scientific data, asset 3D, test và quy tắc project ngoài repository được quy định trong [T005_Repository_Structure_Specification.md](T005_Repository_Structure_Specification.md). Không dùng phần mô tả tổng quát bên dưới để tự suy ra một đường dẫn khác.
+
+Ma trận ai quản lý loại file nào và vị trí canonical nằm tại [T005_Folder_Ownership_Matrix.md](T005_Folder_Ownership_Matrix.md).
+
+**Quyết định cấu trúc:** bổ sung khu vực đích `07_NOI_DUNG_THUC_THI/` cho GAMA, Unity, GIS/dữ liệu, tài nguyên 3D, XR/tích hợp và kiểm thử. Khu vực này là chuẩn cho nội dung triển khai mới; không có nghĩa các project đã được tạo. Unity dùng một project chung theo kiến trúc hiện tại, không tạo tám Unity project. GAMA chia model/experiment/parameter theo world. Dataset có kho canonical riêng; model chỉ tham chiếu dataset ID.
+
 ## 4. Quy tắc tổ chức theo 8 thế giới
 
 Mã world cố định: `AQUA`, `GAIA`, `TERRA`, `NOVA`, `ATMOS`, `INFERNO`, `OMEGA`, `ENERGIA`.
@@ -193,3 +201,25 @@ Tài liệu này định nghĩa convention mục tiêu dựa trên cấu trúc r
 - [Repository Structure Map](T005_Repository_Map.drawio)
 - [Repository root README](../../README.md)
 - [Task register](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
+
+
+## 12. Bộ mẫu sử dụng ngay
+
+Các mẫu sao chép được đặt tại `templates/`:
+- [README_TASK.md](templates/README_TASK.md): trang điều hướng task.
+- [README_WORLD.md](templates/README_WORLD.md): hồ sơ điều hướng một thế giới.
+- [README_PROJECT.md](templates/README_PROJECT.md): đăng ký project GAMA/Unity/GIS/XR/Web.
+- [README_GAMA_MODEL.md](templates/README_GAMA_MODEL.md): hồ sơ model GAMA.
+- [README_DATASET.md](templates/README_DATASET.md): metadata và provenance dataset.
+- [README_ASSET.md](templates/README_ASSET.md): hồ sơ asset 3D.
+- [README_TEST.md](templates/README_TEST.md): test record.
+
+Không sửa trực tiếp template gốc khi tạo một hồ sơ cụ thể; sao chép template vào thư mục đích rồi điền nội dung.
+
+## 13. Quy tắc lưu trữ và bảo toàn
+
+- `.gitignore` chỉ loại trừ cache/build rõ ràng theo công cụ và đường dẫn; không ignore toàn cục mọi file `.log`, `.tmp`, `.bak` vì có thể là dữ liệu nguồn hoặc bằng chứng cần lưu.
+- `.gitattributes` chuẩn hóa line ending cho text và khai báo định dạng nhị phân. Chỉ bật Git LFS sau khi nhóm phê duyệt quota, chi phí, giới hạn file, quyền truy cập và đã thử clone/fetch trên máy thành viên.
+- Git LFS pointer không phải binary; nghiệm thu phải tải được LFS object thật.
+- Dữ liệu khoa học lớn/nhạy cảm/không có quyền phân phối lưu ở kho được duyệt; repository giữ metadata, checksum, manifest và hướng dẫn truy xuất.
+- RAW là bất biến; xử lý tạo bản mới. Không đưa credential vào URL hoặc README.
