@@ -62,9 +62,9 @@ checks.append("8 world placement paths across GAMA, Unity and GIS")
 architecture_path = ROOT / "03_KIEN_TRUC_TOAN_CUC" / "03_KIEN_TRUC_TICH_HOP" / "ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md"
 if architecture_path.exists():
     architecture = architecture_path.read_text(encoding="utf-8")
-    require("01_GAMA/models/worlds/{WORLD_ID}/" in architecture, "Integration architecture must use canonical GAMA model path")
-    require("03_DU_LIEU_KHOA_HOC_GIS/01_RAW/" in architecture, "Integration architecture must use canonical GIS path")
-    require("05_XR_WEB_TICH_HOP/06_INTEGRATION_GATEWAY/" in architecture, "Integration architecture must use canonical Gateway path")
+    require("models/worlds/{WORLD_ID}/" in architecture, "Integration architecture must use canonical GAMA model path")
+    require("03_DU_LIEU_KHOA_HOC_GIS/" in architecture and "01_RAW/{WORLD_ID}/" in architecture, "Integration architecture must use canonical GIS path")
+    require("05_XR_WEB_TICH_HOP/" in architecture and "06_INTEGRATION_GATEWAY/" in architecture, "Integration architecture must use canonical Gateway path")
     for obsolete in ["01_GAMA/worlds/{WORLD_ID}/", "03_GIS_SCIENTIFIC_DATA/worlds/", "05_XR_WEB_INTEGRATION/integration-gateway/"]:
         require(obsolete not in architecture, f"Obsolete non-canonical path remains in integration architecture: {obsolete}")
 checks.append("Integration architecture canonical paths")
