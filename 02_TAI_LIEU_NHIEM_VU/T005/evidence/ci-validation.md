@@ -23,11 +23,11 @@ Output:
 ```text
 T005 STRUCTURE VALIDATION: PASS
 - 10 required files
-- 9 reusable templates
+- 10 reusable templates
 - 8 world placement paths across GAMA, Unity and GIS
 - Integration architecture canonical paths
 - Convention index
-- 36 internal Markdown links across 15 Markdown files
+- 37 internal Markdown links across 16 Markdown files
 - Draw.io XML parse
 - Scoped ignore and text/binary attributes
 - Task-template copy smoke test
@@ -38,14 +38,14 @@ This is a fresh GitHub Actions checkout and automated validation. It is not a ma
 
 ## DOCX/PDF package generation
 
-Earlier workflow run [48034257328](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328) completed successfully:
+Earlier workflow run [48034257328](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328) completed successfully (DOCX/PDF generation and file verification passed).
 - Pandoc assembled the combined Markdown source.
 - DOCX generation passed.
 - XeLaTeX PDF generation passed.
 - Both generated files were checked as non-empty and uploaded as artifact `T005-handover-package`.
 
-A second build is running against the canonical-path-aligned revision:
-[workflow run 48034589333](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034589333).
+The latest build against the 10-template revision is queued/running:
+[workflow run 48034957214](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034957214).
 
 ## Scope limits
 
