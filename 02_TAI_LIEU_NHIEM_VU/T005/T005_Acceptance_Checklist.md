@@ -25,10 +25,10 @@
 | D05 | Quy tắc RAW/PROCESSED/DERIVED/ILLUSTRATIVE/EXTERNAL và metadata | Structure Specification + dataset template | DONE — chuẩn đích |
 | D06 | Ma trận vị trí, owner, file nguồn/sinh tự động | Folder Ownership Matrix | DONE |
 | D07 | Naming, version, branch, commit, run ID | Naming & Version Policy | DONE |
-| D08 | Template task/world/project/model/dataset/asset/test | templates/ | DONE — 7 mẫu |
+| D08 | Template task/world/project/model/dataset/asset/test/registry | templates/ | DONE — 9 mẫu |
 | D09 | .gitignore có phạm vi cụ thể, không ignore rộng dữ liệu nguồn | .gitignore | DONE — cần review sau khi có project thật |
 | D10 | .gitattributes | .gitattributes | DONE — chưa bật LFS |
-| D11 | Sơ đồ kỹ thuật đủ sâu, phân biệt hiện trạng và chuẩn đích | Draw.io | IN PROGRESS |
+| D11 | Sơ đồ kỹ thuật đủ sâu, phân biệt hiện trạng và chuẩn đích | Draw.io | DONE — sơ đồ đã thay thế |
 | D12 | Hướng dẫn thành viên mới và trạng thái trung thực | README + checklist | DONE |
 
 ## 3. Kiểm tra tự động tài liệu
