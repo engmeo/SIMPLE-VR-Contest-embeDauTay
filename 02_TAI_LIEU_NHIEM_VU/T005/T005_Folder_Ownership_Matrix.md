@@ -20,7 +20,9 @@
 | Metadata/checksum | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/06_METADATA/{WORLD_ID}/{dataset_id}/` | Data Steward | Nguồn quản lý | Có license, CRS, units |
 | Unity scene | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scenes/` | Unity Lead / World Developer | Nguồn | Giữ .meta |
 | Unity script | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scripts/` | Unity Lead | Nguồn | Shared code đưa sang 02_Shared/Scripts |
-| Unity models/materials/textures | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/{Models,Materials,Textures}/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
+| Unity models | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Models/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
+| Unity materials | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Materials/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
+| Unity textures | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Textures/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
 | Unity prefab | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Prefabs/` | Unity Lead | Nguồn | Prefab dùng chung đưa sang 02_Shared/Prefabs |
 | XR dùng chung | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/03_XR/` | XR Lead | Nguồn | Không nhân bản theo world |
 | API/adapter | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical |
