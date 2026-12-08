@@ -17,14 +17,16 @@
 | Dataset PROCESSED | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/02_PROCESSED/{WORLD_ID}/{theme}/{dataset_id}/` | Data Engineer / Analyst | Sinh từ pipeline | Có provenance |
 | Dataset DERIVED | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/03_DERIVED/{WORLD_ID}/{theme}/{dataset_id}/` | Analyst / Model Owner | Sinh từ phân tích | Có công thức/phương pháp |
 | Dataset minh họa | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/04_ILLUSTRATIVE/{WORLD_ID}/{theme}/{dataset_id}/` | World Lead | Nguồn demo | Gắn nhãn synthetic/mock |
-| Metadata/checksum | `.../06_METADATA/{WORLD_ID}/{dataset_id}/` | Data Steward | Nguồn quản lý | Có license, CRS, units |
+| Metadata/checksum | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/06_METADATA/{WORLD_ID}/{dataset_id}/` | Data Steward | Nguồn quản lý | Có license, CRS, units |
 | Unity scene | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scenes/` | Unity Lead / World Developer | Nguồn | Giữ .meta |
 | Unity script | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Scripts/` | Unity Lead | Nguồn | Shared code đưa sang 02_Shared/Scripts |
+| Unity models/materials/textures | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/{Models,Materials,Textures}/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
 | Unity prefab | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Prefabs/` | Unity Lead | Nguồn | Prefab dùng chung đưa sang 02_Shared/Prefabs |
 | XR dùng chung | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/03_XR/` | XR Lead | Nguồn | Không nhân bản theo world |
-| API/adapter | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical |
+| API/adapter | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical |
 | Asset 3D nguồn | `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/01_SOURCE/{WORLD_ID}/{category}/{asset_id}/` | 3D/Content Lead | Nguồn | Có license và metadata |
 | Asset 3D export | `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/02_EXPORT/{WORLD_ID}/{category}/{asset_id}/` | 3D/Content Lead | Sinh từ source | Không ghi đè source |
+| Tài nguyên ngoài | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/05_EXTERNAL/{WORLD_ID}/{theme}/{dataset_id}/` | Data Steward | Tham chiếu ngoài | Ghi URL/DOI, version, license, checksum |
 | Test case | `07_NOI_DUNG_THUC_THI/06_KIEM_THU_DANH_GIA/02_TEST_CASES/{WORLD_ID}/` | QA Lead / Test Owner | Nguồn | Có ID, expected result |
 | Test result | `07_NOI_DUNG_THUC_THI/06_KIEM_THU_DANH_GIA/04_TEST_RESULTS/{WORLD_ID}/{date}/{run_id}/` | Người chạy test | Sinh từ lần chạy | Có môi trường/commit |
 | Tài liệu task | `02_TAI_LIEU_NHIEM_VU/Txxx/` | Task Owner | Nguồn | Theo mẫu task |
