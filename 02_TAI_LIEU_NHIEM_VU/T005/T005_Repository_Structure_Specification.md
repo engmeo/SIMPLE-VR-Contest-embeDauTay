@@ -44,6 +44,9 @@ Ký hiệu:
 │   ├── 04_ASSET_DUNG_CHUNG/
 │   └── 05_CONG_CU_VA_SCRIPT_DUNG_CHUNG/
 ├── 05_QUAN_LY_DU_AN/
+│   └── 02_DANH_MUC_ASSET/
+│       ├── README.md
+│       └── THE_INFINITE_EARTH_ASSET_BIBLE_REDESIGNED.xlsx  [SOURCE WORKBOOK]
 ├── 06_TAI_LIEU_THAM_KHAO/
 └── 07_NOI_DUNG_THUC_THI/                         [BỔ SUNG]
     ├── README.md
@@ -265,3 +268,49 @@ Gateway runtime có canonical path tại `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HO
 ## 12. Quy tắc tạo thư mục
 
 Không tạo hàng loạt thư mục rỗng. Tạo thư mục khi có file đầu tiên; thêm `README.md` nếu thư mục cần giải thích hoặc có quy tắc riêng. Không đặt placeholder giả làm bằng chứng có project. Cây trên là chuẩn đích; trạng thái từng khu vực phải được ghi trong project registry.
+
+
+## 8. Asset Bible — danh mục sản xuất tài nguyên
+
+Asset Bible là **project-wide asset registry**, không phải thư mục chứa tất cả model/texture đã dựng. Workbook nguồn có canonical location:
+
+`05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/THE_INFINITE_EARTH_ASSET_BIBLE_REDESIGNED.xlsx`
+
+Các sheet: `00_HUONG_DAN` (quy tắc); `01_ASSET_MASTER` (master register); `02_ENVIRONMENT`; `03_CHARACTERS`; `04_CREATURES_FLORA`; `05_ANIMATION`; `06_WORLD_STATES`; `07_TECH_DELIVERY`; `08_PRODUCTION_PLAN`; `09_WORLD_INDEX`.
+
+### 8.1 Quy mô và trạng thái workbook được rà soát
+
+| Thành phần | Số dòng dữ liệu |
+|---|---:|
+| Asset Master | 978 |
+| Environment | 104 |
+| Characters | 76 |
+| Creatures & Flora | 130 |
+| Animation | 79 |
+| World States | 90 |
+| Technical Delivery | 14 |
+| Production Plan | 7 |
+| World Index | 9 |
+
+Asset Master có 978 Asset ID duy nhất: 26 mục Canon, 952 mục Đề xuất mở rộng; 88 P0, 800 P1, 90 P2. Trạng thái 978 mục hiện là `Chưa bắt đầu`; các trường người phụ trách, deadline và link bàn giao chưa được điền. Đây là quy mô danh mục, không phải số asset đã hoàn thành.
+
+World scope gồm tám world chính, THE NEXUS và DÙNG CHUNG. THE NEXUS/DÙNG CHUNG là scope tài nguyên, không phải world ID thứ chín/thứ mười.
+
+### 8.2 Từ Asset ID đến file thực tế
+
+- Asset ID ổn định, ví dụ `AST-0001`; không đổi ID khi đổi tên hiển thị.
+- 3D source: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/01_SOURCE/{WORLD_ID}/{category}/{asset_id}/`.
+- Runtime export: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/02_EXPORT/{WORLD_ID}/{category}/{asset_id}/`.
+- Texture: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/03_TEXTURES/{WORLD_ID}/{asset_id}/`.
+- Audio/video: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/04_AUDIO_VIDEO/{WORLD_ID}/{asset_id}/`.
+- Shared assets: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/05_SHARED/{category}/{asset_id}/`.
+- Animation: `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/06_ANIMATION/{WORLD_ID}/{asset_id}/`.
+- Unity runtime asset: `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/` hoặc `Assets/02_Shared/`.
+
+Một Asset ID có thể có nhiều file con (source, export, texture, rig, animation, LOD, collider, preview, license). Các file phải tham chiếu cùng Asset ID trong README/metadata để truy vết về workbook.
+
+### 8.3 Lưu trữ và kiểm soát phiên bản
+
+Workbook XLSX khoảng 153 KB trong lần rà soát này, được quản lý như binary thông thường bằng Git; không cần Git LFS chỉ vì định dạng XLSX. `.gitattributes` đã phân loại `*.xlsx binary`. Chỉ cân nhắc LFS/external storage khi dung lượng thực tế, lịch sử version hoặc quota yêu cầu.
+
+**Tình trạng file nguồn:** workbook được cung cấp làm đầu vào cho lượt rà soát; nội dung/schema đã được kiểm tra. Bản XLSX nhị phân chưa được thêm vào branch GitHub trong commit tài liệu này. Khi đưa workbook vào repository, đặt đúng canonical path nêu trên; không tạo bản sao ở thư mục 3D.
