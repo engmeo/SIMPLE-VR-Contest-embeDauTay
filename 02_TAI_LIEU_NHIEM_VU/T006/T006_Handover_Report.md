@@ -9,7 +9,7 @@
 | Package version | 1.0.0 |
 | Prepared | 2026-12-08 |
 | Requirement source | T006 task README |
-| Status | Document package prepared; self-review PASS |
+| Status | Document package prepared; internal documentation QA PASS |
 | Branch | docs/t006-world-scientific-dossier |
 
 ## 2. Purpose
@@ -67,6 +67,10 @@ These activities must be tracked in their respective tasks and cannot be inferre
 
 Self-review passes the T006 document-package requirements. Independent scientific sign-off and implementation/data activities remain separate and open. See T006_Acceptance_Checklist.md.
 
-## 9. References
+## 9. Internal quality review
+
+On 2026-12-08, the assistant reviewed the T006 deliverables against the task requirements. Scope: completeness, Vietnamese-first readability, terminology consistency, cross-document alignment, evidence labels, scope boundaries and unsupported-claim control. Result: **PASS for the document package**. This is not independent scientific certification or validation against a real project site.
+
+## 10. References
 
 See the AQUA example dossier for institutional references supporting nutrient enrichment, eutrophication, algal blooms and dissolved-oxygen mechanisms. They support the conceptual example, not project-specific findings.
