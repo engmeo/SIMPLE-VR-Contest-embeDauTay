@@ -36,16 +36,16 @@ Reviewer ghi rõ đây là self-review, không phải independent human review. 
 
 | ID | Bài kiểm tra | Bằng chứng | Kết quả |
 |---|---|---|---|
-| A01 | GitHub Actions fresh checkout | CI run gắn với commit cuối của PR | PASS |
-| A02 | File cốt lõi và 10 template | Validator output | PASS |
+| A01 | GitHub Actions fresh checkout | [Workflow 48038540835](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48038540835) | PASS |
+| A02 | 11 file bắt buộc và 10 template | Validator output | PASS |
 | A03 | Đủ 8 world ID và đường dẫn GAMA/Unity/GIS | Validator output | PASS |
 | A04 | Validator chạy trên Python 3 | Log: T005 STRUCTURE VALIDATION: PASS | PASS |
-| A05 | Internal Markdown links | Validator đếm và kiểm tra toàn bộ relative links | PASS |
+| A05 | Internal Markdown links | 40 links / 16 Markdown files | PASS |
 | A06 | Draw.io XML parse | ET.parse / mxfile root | PASS |
 | A07 | Task template copy smoke test | Temporary-directory copy | PASS |
 | A08 | T005 ↔ GAMA–Unity canonical path consistency | Integration architecture check | PASS |
 | A09 | DOCX/PDF package build | [Workflow build](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035836044) | PASS — Markdown, DOCX, PDF sinh thành công, verify và upload artifact |
-| A10 | Asset Bible registry + XLSX storage policy | Validator kiểm tra registry README và *.xlsx binary | PASS |
+| A10 | Asset Bible registry + XLSX storage policy | Workflow 48038540835 — registry/Asset ID/path mapping + *.xlsx binary | PASS |
 
 Lệnh validator:
 
@@ -93,4 +93,4 @@ python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
 |---|---|---|---|---|
 | 2026-12-08 | 8fbbbc9e2b4224eb49b73eb9909fe1b6d5368e4d | 10 templates, 37 links, canonical paths, full structure validation | PASS | [Workflow 48035357898](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035357898) |
 | 2026-12-08 | d48198fdfbc8d2443a07b2ee1a8dac20ed3c061d | DOCX/PDF generation and artifact verification | PASS | [Workflow 48035836044](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035836044) |
-| 2026-12-08 | Pending final post-Asset-Bible CI | Asset Bible registry + updated canonical paths + links | PENDING | GitHub Actions on latest PR commit |
+| 2026-12-08 | f77747115bc85b8908b029301bc7db59f83b4ac1 | Asset Bible registry + 11 required files + 10 templates + 40 internal links + canonical paths | PASS | [Workflow 48038540835](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48038540835) |
