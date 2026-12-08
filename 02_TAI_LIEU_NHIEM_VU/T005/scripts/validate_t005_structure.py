@@ -78,7 +78,7 @@ if convention_path.exists():
         "T005_Folder_Ownership_Matrix.md",
         "T005_Naming_Version_Policy.md",
         "T005_Acceptance_Checklist.md",
-        "ASSET_BIBLE",
+        "Asset Bible",
     ] + templates:
         require(name in body, f"Convention does not index {name}")
 checks.append("Convention index")
