@@ -108,3 +108,37 @@ Trước mỗi commit/PR, kiểm tra:
 - Không có dữ liệu cá nhân hoặc dữ liệu bị hạn chế chia sẻ.
 - Không có file cache, build hoặc output khổng lồ ngoài chủ đích.
 - Không có license/copyright bị bỏ qua.
+
+
+## 12. Quy tắc ID theo loại tài nguyên
+
+| Loại | Mẫu ID/tên | Ví dụ |
+|---|---|---|
+| World | Mã cố định uppercase | `AQUA` |
+| GAMA model | `{world}_{domain}_{model}` | `aqua_river_basin` |
+| Experiment | `exp_{purpose}_{scale}` | `exp_flood_sensitivity_basin` |
+| Parameter set | `{model}_{scenario}_{version}` | `aqua_river_basin_baseline_v1` |
+| Dataset | `{world}_{theme}_{region}_{period}_{class}_vN` | `aqua_discharge_mekong_2020_2025_raw_v1` |
+| Asset | `{world}_{object}_{variant}` | `terra_terrain_tile_001` |
+| Unity scene | `{world}_{purpose}` | `aqua_river_overview` |
+| Test | `{world}_{component}_{behavior}` | `test_aqua_data_ingestion` |
+| Run | `{date}_{model}_{experiment}_{seed}_{sequence}` | `2026-12-08_aqua_river_exp_baseline_s042_r001` |
+
+Tên file phải đủ ngắn để đọc trong Unity/GAMA/GIS, nhưng không được đánh đổi khả năng nhận diện. Không nhét tên người, máy cá nhân hoặc đường dẫn máy vào ID.
+
+## 13. Quy tắc version theo dữ liệu và mô hình
+
+- Dataset version tăng khi nội dung dữ liệu thay đổi; metadata phải chỉ rõ nguồn và quy trình. Không thay thế bản RAW cũ bằng bản tải mới.
+- Model version theo Git commit/tag; có thể ghi nhãn `vMAJOR.MINOR.PATCH` cho mốc phát hành.
+- Experiment không được coi là một phiên bản model mới; nó là cấu hình chạy gắn với model commit.
+- Run ID phải duy nhất; không dùng lại thư mục output của lần chạy khác.
+- Asset source và asset export có version liên hệ; ghi tool/version và thông số export.
+- Unity `.meta` GUID là định danh tham chiếu của Unity; không tự tạo lại hoặc sửa GUID để đổi tên asset.
+
+## 14. Branch và commit cho nhóm nhỏ
+
+Khuyến nghị: `task/Txxx-short-scope`, `feature/short-scope`, `fix/short-scope`, `docs/short-scope`, `chore/short-scope`. Một nhánh cho một phạm vi thay đổi; không đưa dữ liệu lớn hoặc binary không liên quan vào cùng commit tài liệu. Commit message theo `Txxx: verb scope`; PR phải có mục tiêu, danh sách đường dẫn, test đã chạy, kết quả, rủi ro và ảnh hưởng dữ liệu.
+
+## 15. Lưu ý về ngôn ngữ
+
+Tên hiển thị trong README, tài liệu, bảng điều khiển và hồ sơ bàn giao dùng tiếng Việt. Tên thư mục/file kỹ thuật dùng ASCII không dấu để tương thích đa nền tảng. Giữ nguyên từ chuyên ngành/định dạng chuẩn như `GAMA`, `Unity`, `GIS`, `XR`, `RAW`, `CRS`, `LOD`, `API`, `SHA-256`, `Git LFS`; lần đầu xuất hiện trong tài liệu cần giải thích ngắn bằng tiếng Việt.
