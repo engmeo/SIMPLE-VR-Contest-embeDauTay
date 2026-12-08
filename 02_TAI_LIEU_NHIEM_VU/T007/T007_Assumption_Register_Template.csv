@@ -1,0 +1,1 @@
+assumption_id,statement,rationale,affected_variable_ids,affected_models_or_tasks,assumed_value_or_range,unit,scope,impact_if_wrong,impact_rationale,verification_method,sensitivity_test,evidence_data_ids,owner,approver,status,created_date,review_date,replaced_by,change_log
