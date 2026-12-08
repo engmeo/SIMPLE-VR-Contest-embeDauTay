@@ -1,58 +1,66 @@
-# T007 — Data Provenance & Assumption Register
+# T007 — Nguồn gốc dữ liệu và sổ đăng ký giả định
 
-## 1. Thông tin và yêu cầu gốc
-| Trường | Giá trị |
+**Tên tiếng Anh:** Data Provenance & Assumption Register  
+**Phiên bản bộ tài liệu:** 1.0.0  
+**Phạm vi:** Nền tảng dữ liệu dùng chung cho toàn dự án  
+**Trạng thái:** Hoàn thành bộ quy tắc và biểu mẫu; chưa có nghĩa là mọi dataset/giả định của tám thế giới đã được nhập.
+
+## 1. T007 giải quyết vấn đề gì?
+
+Khi một con số xuất hiện trong hồ sơ khoa học, GIS, GAMA hoặc Unity, người đọc phải biết nó đến từ đâu, ai tạo, đại diện cho khu vực/thời gian nào, dùng đơn vị gì, đã qua xử lý gì, có quyền sử dụng không và độ không chắc chắn được đánh giá ra sao.
+
+Nếu không trả lời được, không được trình bày con số đó như dữ liệu quan trắc đã xác minh.
+
+## 2. Bộ deliverable
+
+1. [Quy định nguồn gốc dữ liệu và quản lý giả định](T007_Data_Provenance_Policy.md).
+2. [Hướng dẫn bắt đầu nhanh](T007_Quickstart.md).
+3. [Từ điển metadata và quy tắc điền trường](T007_Metadata_Schema.md).
+4. [Mẫu sổ đăng ký dữ liệu — CSV](T007_Data_Register_Template.csv).
+5. [Mẫu sổ đăng ký giả định — CSV](T007_Assumption_Register_Template.csv).
+6. [Checklist nghiệm thu và self-review](T007_Acceptance_Checklist.md).
+7. [Báo cáo bàn giao](T007_Handover_Report.md).
+8. [Script kiểm tra CSV](scripts/validate_t007_registers.py).
+
+## 3. Năm nhãn bằng chứng
+
+| Nhãn | Nghĩa |
 |---|---|
-| Nhóm | Nền tảng toàn dự án |
-| Owner | Chưa ghi |
-| Trạng thái | Chưa hoàn thành |
-| Đầu ra | Data Provenance & Assumption Register |
+| OBSERVED | Đo/quan sát thực tế |
+| MODEL_OUTPUT | Đầu ra do một mô hình tạo ra |
+| DERIVED | Tính/biến đổi từ dữ liệu khác |
+| ASSUMPTION | Điều tạm chấp nhận nhưng chưa xác minh |
+| ILLUSTRATIVE | Giá trị dựng để minh họa/demo |
 
-**Mô tả gốc:** Thiết lập quy tắc ghi nguồn và phân loại dữ liệu: quan trắc thực tế, dữ liệu mô hình, dữ liệu suy diễn, giả định và giá trị minh họa. Ghi nguồn, năm, độ phân giải, đơn vị, giấy phép và độ bất định.
+Nhãn phải phản ánh nguồn gốc thực tế. Import một file vào GAMA không làm nó trở thành OBSERVED. Giá trị do mô hình tạo ra không phải OBSERVED chỉ vì nó trông hợp lý.
 
-**Nghiệm thu gốc:** Mọi biến khoa học sử dụng trong mô hình đều truy được nguồn hoặc được gắn nhãn giả định/minh họa. Không trình bày dữ liệu giả định như số liệu quan trắc.
+## 4. Dùng bộ này như thế nào?
 
-## 2. Khái niệm
-Data provenance (nguồn gốc dữ liệu) ghi lại dữ liệu đến từ đâu, ai tạo, thời điểm nào và đã qua xử lý gì. Assumption register (sổ đăng ký giả định) ghi những lựa chọn chưa được xác minh nhưng đang được dùng để xây dựng/chạy mô hình. Mục tiêu là để người đọc phân biệt bằng chứng thực tế với đầu vào dựng cho demo.
+- Thành viên mới: đọc Quickstart trước.
+- Người tìm/nhập dữ liệu: tạo một dòng trong Data Register cho mỗi dataset hoặc nguồn có thể quản lý riêng.
+- Người xây mô hình: kiểm tra mọi biến/parameter đầu vào đã có Data ID hoặc Assumption ID.
+- Người đặt giả định: ghi vào Assumption Register trước khi dùng trong mô hình.
+- Người review: kiểm tra nguồn, license, đơn vị, phạm vi không gian/thời gian, xử lý và uncertainty.
 
-## 3. Phân loại dữ liệu bắt buộc
-| Nhãn | Ý nghĩa | Quy tắc |
-|---|---|---|
-| OBSERVED | Quan trắc/đo thực tế | Ghi thiết bị/phương pháp, thời gian, nguồn |
-| MODEL_OUTPUT | Kết quả từ mô hình | Ghi tên và phiên bản mô hình, cấu hình |
-| DERIVED | Dữ liệu suy diễn từ nguồn khác | Ghi input và phép biến đổi |
-| ASSUMPTION | Giả định chưa xác minh | Ghi lý do, phạm vi và cách kiểm tra |
-| ILLUSTRATIVE | Giá trị dựng để minh họa | Gắn nhãn rõ trong UI và báo cáo |
+Hai file CSV là biểu mẫu trống để sao chép và điền. Không ghi dữ liệu dự án giả vào biểu mẫu gốc.
 
-Không đổi nhãn để kết quả trông đáng tin hơn. Dữ liệu import vào GAMA không tự trở thành dữ liệu quan trắc.
+## 5. Phạm vi và giới hạn
 
-## 4. Metadata cần lưu
-Data ID; tên biến/dataset; mô tả; phân loại; tác giả/tổ chức; URL/DOI; năm dữ liệu/năm công bố; ngày tải; license; khu vực; CRS; độ phân giải; timestep; đơn vị; phương pháp thu thập; xử lý đã làm; missing/nodata; uncertainty; version; đường dẫn/checksum; task/model sử dụng; owner.
+T007 cung cấp quy tắc, cấu trúc metadata, biểu mẫu và kiểm tra cú pháp cơ bản. T007 không tự thu thập dữ liệu, không xác nhận giấy phép thay cho chủ sở hữu dữ liệu, không định lượng uncertainty khi nguồn không cung cấp và không hoàn thành register cho cả tám thế giới.
 
-Với giả định, bổ sung: Assumption ID, nội dung, lý do, biến ảnh hưởng, giá trị/khoảng, phạm vi, mức độ nhạy, người chấp thuận, cách kiểm tra, ngày xem xét lại và trạng thái OPEN/ACCEPTED/REJECTED/REPLACED.
+Mọi bản ghi thực tế cần được thành viên phụ trách dữ liệu nhập, gắn bằng chứng nguồn và review. Dữ liệu thiếu nguồn phải được giữ ở trạng thái chưa xác minh hoặc thay bằng ASSUMPTION/ILLUSTRATIVE phù hợp; không tự tạo URL, DOI, license, sai số hay số đo.
 
-## 5. Quy trình
-1. Thu thập biến/dataset từ dossier, GAMA, GIS và interface.
-2. Truy nguồn đến tài liệu/trang dữ liệu gốc, không chỉ ghi tên website.
-3. Ghi đơn vị, CRS, độ phân giải và timestep đúng theo nguồn.
-4. Ghi mọi bước lọc, nội suy, reprojection, resampling, aggregation và unit conversion.
-5. Gán một trong năm nhãn; nếu một bảng có nhiều loại trường thì phân loại ở cấp cột/biến.
-6. Ghi uncertainty hoặc nêu rõ chưa định lượng; không tự bịa khoảng sai số.
-7. Gắn nhãn ILLUSTRATIVE tại nơi người chơi nhìn thấy.
-8. Khi nguồn/model đổi, tăng version và ghi change log.
+## 6. Liên kết với nhiệm vụ khác
 
-## 6. Ví dụ cấu trúc (minh họa, không phải dữ liệu dự án)
-Một bản ghi có thể gồm: DATA-AQUA-001; variable=water_discharge; class=OBSERVED; unit=m3/s; source=URL/DOI; spatial=river station; temporal=daily; license=...; processing=none; uncertainty=as reported. Nếu chưa có nguồn, tạo ASSUMPTION hoặc ILLUSTRATIVE thay vì điền nguồn giả.
+| Task | Quan hệ |
+|---|---|
+| T005 | Quy định vị trí lưu file và quy ước repository |
+| T006 | Mỗi biến/dataset trong World Scientific Dossier cần provenance hoặc nhãn ASSUMPTION/ILLUSTRATIVE |
+| T008 | Quy trình scientific review kiểm tra bằng chứng và giả định |
+| T009 | Variable ID/định nghĩa/đơn vị phải khớp từ điển biến chuẩn |
+| T010 | Cross-world data contract phải mang theo Data ID/provenance/uncertainty phù hợp |
+| T083–T088, T094–T100 | Mô hình GAMA và pipeline GIS cần tham chiếu register thay vì chép nguồn rời rạc |
 
-## 7. Tiêu chí nghiệm thu
-- [ ] Mọi biến dùng trong mô hình có provenance hoặc nhãn ASSUMPTION/ILLUSTRATIVE.
-- [ ] Có tác giả/tổ chức, năm, URL/DOI và ngày truy cập khi phù hợp.
-- [ ] Có đơn vị, CRS/độ phân giải/timestep nếu áp dụng.
-- [ ] Có mô tả phép xử lý và input gốc.
-- [ ] Có license và giới hạn sử dụng.
-- [ ] Có uncertainty hoặc ghi rõ chưa định lượng.
-- [ ] Giá trị minh họa được gắn nhãn rõ.
-- [ ] Có version và lịch sử cập nhật.
+## 7. Trạng thái nghiệm thu
 
-## 8. Phụ thuộc và bàn giao
-Phối hợp T006/T009; cung cấp đầu vào cho T111, T114 và T126. Bàn giao register có thể tra cứu, quy tắc thêm dataset và danh sách các biến chưa có nguồn xác minh.
+Bộ tài liệu và biểu mẫu T007 có thể được nghiệm thu ở cấp **documentation/tooling package** sau khi checklist và script kiểm tra đạt. Không được suy diễn điều đó thành “mọi dữ liệu dự án đã có nguồn” hoặc “mọi giả định đã được chuyên gia phê duyệt”.
