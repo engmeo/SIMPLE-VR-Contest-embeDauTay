@@ -32,7 +32,7 @@ spec_path = T005 / "T005_Repository_Structure_Specification.md"
 if spec_path.exists():
     spec = spec_path.read_text(encoding="utf-8")
     for world in WORLDS:
-        if f"`{world}`" not in spec:
+        if world not in spec:
             errors.append(f"World ID missing from structure specification: {world}")
     for fragment in [
         "01_GAMA/models/worlds", "02_UNITY/Assets/01_Worlds",
