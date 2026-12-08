@@ -258,6 +258,10 @@ Bản xuất chạy nằm ở `02_EXPORT`, không ghi đè source. Metadata asse
 
 Nếu Unity/GAMA hoặc dữ liệu nằm ở repository/kho khác, không copy toàn bộ chỉ để tạo cảm giác đồng bộ. Đăng ký trong `07_DANH_MUC_DU_AN/project_registry.yml` hoặc `external_resources.yml`: tên, loại, world, URL, nhánh/tag/commit hoặc version, owner, quyền truy cập, vị trí tài liệu, cách lấy, license và trạng thái xác minh. URL không ổn định phải có hướng dẫn mirror/archival được duyệt.
 
-## 10. Quy tắc tạo thư mục
+## 10. Integration Gateway
+
+Gateway runtime có canonical path tại `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/06_INTEGRATION_GATEWAY/`. Không đặt Gateway trong thư mục GAMA hoặc Unity. Các contract/schema dùng chung được quản lý tại `03_API_CONTRACTS/`; adapter/runtime implementation nằm trong `06_INTEGRATION_GATEWAY/app/`. Cấu trúc này là đích chuẩn, chỉ tạo khi bắt đầu triển khai.
+
+## 12. Quy tắc tạo thư mục
 
 Không tạo hàng loạt thư mục rỗng. Tạo thư mục khi có file đầu tiên; thêm `README.md` nếu thư mục cần giải thích hoặc có quy tắc riêng. Không đặt placeholder giả làm bằng chứng có project. Cây trên là chuẩn đích; trạng thái từng khu vực phải được ghi trong project registry.
