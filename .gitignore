@@ -29,12 +29,10 @@ __pycache__/
 venv/
 ENV/
 
-# Logs and temporary files
-*.log
-*.tmp
-*.bak
-*.old
-*.orig
+# Temporary/editor backup files (avoid broad log/data exclusions)
+*~
+*.swp
+*.swo
 
 # Unity generated folders (keep source Assets, Packages and ProjectSettings)
 [Ll]ibrary/
@@ -65,3 +63,17 @@ sysinfo.txt
 *.qix
 *.gpkg-wal
 *.gpkg-shm
+
+# T005 execution outputs — keep source and selected evidence trackable
+/07_NOI_DUNG_THUC_THI/01_GAMA/outputs/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Ll]ibrary/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Tt]emp/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Oo]bj/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Ll]ogs/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Uu]ser[Ss]ettings/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Bb]uild/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Bb]uilds/
+/07_NOI_DUNG_THUC_THI/06_KIEM_THU_DANH_GIA/04_TEST_RESULTS/**/raw_logs/
+
+# Do not globally ignore *.log, *.tmp, *.bak or scientific formats:
+# some may be source data or approved test evidence.
