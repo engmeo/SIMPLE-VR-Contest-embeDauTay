@@ -75,3 +75,18 @@ Các mục trên được giữ trạng thái awaiting review, blocked, not appl
 The final checklist/evidence updates were checked again from a fresh runner checkout. The validator confirmed 10 required files, 10 templates, 8 world placement paths, canonical GAMA–Unity paths, 37 internal Markdown links across 16 Markdown files, valid Draw.io XML, scoped ignore/attributes and the task-template copy smoke test.
 
 The successful package-generation evidence remains [workflow 48035358021](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035358021), which generated and verified the Markdown, DOCX and PDF outputs and uploaded the T005-handover-package artifact.
+
+
+## 5. DOCX/PDF build on final acceptance revision
+
+**Commit:** d48198fdfbc8d2443a07b2ee1a8dac20ed3c061d  
+**Workflow:** [48035836044](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035836044)  
+**Job:** build (147372359164)  
+**Result:** PASS
+
+Pandoc source assembly, DOCX generation, XeLaTeX PDF generation, output file verification and artifact upload all completed successfully.
+
+- Artifact: T005-handover-package
+- Artifact ID: 16156486566
+- Size: 166,066 bytes
+- Expires: 2027-01-07
