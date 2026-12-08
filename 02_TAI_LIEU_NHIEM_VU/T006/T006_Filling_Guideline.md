@@ -66,12 +66,7 @@ Biến là đại lượng giúp mô tả hệ thống. Mỗi biến phải có 
 - **KPI (chỉ số đánh giá):** con số dùng để so sánh kết quả.
 
 
-- Driver: tác nhân ngoại sinh/áp lực.
-- Input: dữ liệu hoặc cấu hình đầu vào.
-- State: trạng thái nội tại cập nhật theo thời gian.
-- Parameter: hệ số/hằng số cấu hình.
-- Output: kết quả mô hình.
-- KPI: chỉ số đánh giá, có thể tính từ nhiều biến.
+
 
 ### 5.2. Metadata bắt buộc
 Variable ID ổn định; machine name/display name; operational definition; unit; sign convention; spatial support; temporal support; valid range; null/nodata policy; evidence/data ID; owner; version.
@@ -109,7 +104,7 @@ Phân biệt measurement, sampling, parameter, structural, scenario uncertainty 
 
 Không phải mô hình càng phức tạp càng tốt. Chọn mức đơn giản nhất vẫn trả lời được câu hỏi và có thể kiểm tra.
 
-| Level | Khi dùng | Đầu ra | Không được tuyên bố |
+| Cấp độ mô hình | Khi nào dùng | Kết quả tạo ra | Không được kết luận quá mức |
 |---|---|---|---|
 | Research / conceptual | Cơ chế có tài liệu nhưng thiếu data/phương trình | Causal diagram, variable list, assumptions | Model đã chạy |
 | Input–output / lookup | Prototype cần biểu diễn mapping đơn giản có nguồn | Mapping, range, provenance | Process-based simulation |
@@ -140,11 +135,8 @@ Không đổi nhiều yếu tố cùng lúc rồi gán toàn bộ khác biệt c
 - **Sensitivity analysis (phân tích độ nhạy):** xem kết quả đổi thế nào khi đầu vào/tham số thay đổi.
 - **Expert review (rà soát chuyên gia):** người có chuyên môn đánh giá cơ chế, giả định và giới hạn.
 
-- **Verification:** code có thực hiện đúng đặc tả, đơn vị, logic và thuật toán?
-- **Validation:** mô hình có phù hợp quan sát/dữ liệu trong miền sử dụng?
-- **Calibration:** điều chỉnh tham số trên calibration data; không dùng test độc lập để vừa fit vừa tuyên bố validation.
-- **Sensitivity analysis:** đầu ra đổi thế nào khi input/parameter đổi?
-- **Expert review:** chuyên gia đánh giá cơ chế, boundary, phạm vi; ghi vai trò, ngày và nhận xét.
+- Khi hiệu chỉnh, dùng bộ dữ liệu dành riêng cho hiệu chỉnh; không dùng cùng một bộ dữ liệu để vừa khớp tham số vừa tuyên bố đã kiểm định độc lập.
+- Ghi rõ người rà soát, vai trò, ngày và nhận xét.
 
 Checklist tối thiểu: unit/dimensional consistency; range/boundary; mass/energy balance nếu áp dụng; expected-direction tests chỉ khi cơ chế hỗ trợ; reproducibility (seed/config/version); comparison with independent observations; missing-data/failure behavior.
 
@@ -166,7 +158,7 @@ Ví dụ “AQUA ảnh hưởng GAIA” là quá mơ hồ. Cần nêu biến nà
 
 ## 11. Chuyển hồ sơ khoa học thành phần việc của GAMA, GIS và Unity
 
-| Dossier item | GAMA | GIS/data | Unity/VR |
+| Nội dung hồ sơ | GAMA | GIS / dữ liệu | Unity / VR |
 |---|---|---|---|
 | Boundary | Experiment extent | AOI, CRS, raster/vector | Scene origin, visible extent |
 | Variables | Agent/global attributes, parameters | Dataset fields, units | UI labels, legend, tooltip |
@@ -190,8 +182,8 @@ Theo baseline kiến trúc T004, GAMA là authoritative simulation state khi mô
 
 ## 13. Khi nào hồ sơ sẵn sàng và khi nào được xem là hoàn tất?
 
-**Ready for review:** đủ 13 mục; question/boundary cụ thể; causal chain; variable table; data inventory; model class; intervention; cross-world links; open issues.
+**Sẵn sàng gửi rà soát (Ready for review):** đủ 13 mục; câu hỏi và ranh giới cụ thể; có chuỗi cơ chế; bảng biến; danh mục dữ liệu; loại mô hình; phương án can thiệp; liên kết liên thế giới; và danh sách vấn đề còn mở.
 
-**Approved dossier:** nhất quán T001–T004; provenance theo T007; variables theo T009; links theo T010; claims có source/evidence label; có reviewer và resolution log; limitations công khai.
+**Hồ sơ được phê duyệt (Approved dossier):** nhất quán với T001–T004; nguồn gốc dữ liệu theo T007; biến theo T009; liên kết theo T010; kết luận có nguồn/nhãn bằng chứng; có người rà soát và ghi nhận cách xử lý góp ý; công khai giới hạn.
 
 **Không thuộc Done T006:** GAMA chạy, Unity integration, đủ data, 8 dossiers hoàn chỉnh hoặc scientific validation. Đây là deliverables của các task downstream.
