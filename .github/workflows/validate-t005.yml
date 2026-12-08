@@ -1,0 +1,28 @@
+name: Validate T005 repository convention
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T005/**"
+      - ".gitignore"
+      - ".gitattributes"
+      - ".github/workflows/validate-t005.yml"
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T005/**"
+      - ".gitignore"
+      - ".gitattributes"
+      - ".github/workflows/validate-t005.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate T005 specification and templates
+        run: python3 "02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py"
