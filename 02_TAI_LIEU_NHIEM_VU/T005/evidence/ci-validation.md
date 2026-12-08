@@ -64,3 +64,14 @@ Trên Pull Request, file xuất được đính kèm dưới dạng workflow art
 - Chưa chạy secret scanning chuyên dụng; không tuyên bố đã quét secret.
 
 Các mục trên được giữ trạng thái awaiting review, blocked, not applicable hoặc deferred; không tạo bằng chứng giả.
+
+
+## 4. Re-validation after final acceptance-record update
+
+**Commit:** d48198fdfbc8d2443a07b2ee1a8dac20ed3c061d  
+**Workflow:** [48035835687](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035835687)  
+**Result:** PASS
+
+The final checklist/evidence updates were checked again from a fresh runner checkout. The validator confirmed 10 required files, 10 templates, 8 world placement paths, canonical GAMA–Unity paths, 37 internal Markdown links across 16 Markdown files, valid Draw.io XML, scoped ignore/attributes and the task-template copy smoke test.
+
+The successful package-generation evidence remains [workflow 48035358021](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48035358021), which generated and verified the Markdown, DOCX and PDF outputs and uploaded the T005-handover-package artifact.
