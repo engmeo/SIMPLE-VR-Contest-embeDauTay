@@ -23,7 +23,7 @@
 | D05 | RAW/PROCESSED/DERIVED/ILLUSTRATIVE/EXTERNAL và metadata | PASS — convention + dataset template |
 | D06 | Ma trận vị trí, owner, file nguồn/sinh tự động | PASS |
 | D07 | Naming, version, branch, commit, run ID | PASS |
-| D08 | Template task/world/project/model/dataset/asset/test/registry | PASS — 9 mẫu |
+| D08 | Template task/world/project/model/dataset/asset/test/registry | PASS — 10 mẫu |
 | D09 | .gitignore có phạm vi cụ thể, không ignore rộng dữ liệu nguồn | PASS — cần review khi project thật xuất hiện |
 | D10 | .gitattributes | PASS — chưa bật LFS có chủ đích |
 | D11 | Sơ đồ kỹ thuật, phân biệt hiện trạng và chuẩn đích | PASS — Draw.io XML được kiểm tra |
