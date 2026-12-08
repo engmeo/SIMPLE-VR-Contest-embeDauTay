@@ -1,7 +1,7 @@
 # T006 — World Scientific Dossier
 
 **Package version:** 1.0.0  
-**Status:** Document package prepared; independent scientific sign-off pending.
+**Status:** Document package complete; internal documentation QA PASS (2026-12-08).
 
 ## 1. Task baseline
 
@@ -32,7 +32,7 @@
 - Người rà soát: dùng checklist; không đánh dấu PASS khi chưa có bằng chứng.
 - Tiếng Việt được ưu tiên để dễ hiểu; thuật ngữ tiếng Anh giữ trong ngoặc để tra cứu paper và trao đổi kỹ thuật.
 
-## 4. The 13-section standard
+## 4. Cấu trúc hồ sơ gồm 13 phần
 
 1. Executive Summary
 2. Problem Definition
@@ -48,13 +48,13 @@
 12. Limitations & Open Questions
 13. References & Change Log
 
-## 5. Eight-world coverage
+## 5. Phạm vi tám thế giới
 
 The template is designed for AQUA, GAIA, TERRA, NOVA, ATMOS, INFERNO, OMEGA and ENERGIA.
 
 T006 creates the common format and one example. It does **not** create eight completed dossiers. Each world dossier must be authored and reviewed under its own scope/data/model tasks.
 
-## 6. Dependencies and interfaces
+## 6. Nhiệm vụ liên quan và điểm phụ thuộc
 
 | Task | Relationship |
 |---|---|
@@ -70,14 +70,14 @@ T006 creates the common format and one example. It does **not** create eight com
 
 If a dependency is not finalized, record a pending decision; do not invent an approved schema or content.
 
-## 7. Evidence and status policy
+## 7. Quy tắc bằng chứng và trạng thái
 
 Use T007 labels consistently: OBSERVED, MODEL_OUTPUT, DERIVED, ASSUMPTION, ILLUSTRATIVE.
 
 Document approval and implementation are separate. A dossier may be APPROVED while its model is NOT_IMPLEMENTED; a model may be RUNNABLE without being scientifically VALIDATED.
 
-## 8. Acceptance and handover
+## 8. Nghiệm thu và bàn giao
 
-See [T006 Acceptance Checklist](T006_Acceptance_Checklist.md). Current package self-review is PASS for document deliverables. Independent scientific review, site-specific data and executable model validation are not claimed.
+See [T006 Acceptance Checklist](T006_Acceptance_Checklist.md). Gói tài liệu đã qua rà soát nội bộ về cấu trúc, độ rõ ràng, tính nhất quán và giới hạn tuyên bố. Đây không phải chứng nhận khoa học độc lập; dữ liệu tại địa điểm, mô hình chạy được và kiểm định thực tế vẫn thuộc các nhiệm vụ tiếp theo.
 
 Each world owner should copy the canonical template, fill all 13 sections, register variables/data/links with T007/T009/T010, align model scope with T003 and obtain scientific review before marking APPROVED.
