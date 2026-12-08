@@ -26,7 +26,7 @@ T005 chuẩn hóa quy ước và vị trí; không tạo sẵn tám project Unit
 8. [Script kiểm tra cấu trúc, liên kết và template](scripts/validate_t005_structure.py).
 9. [Bằng chứng kiểm tra CI](evidence/ci-validation.md).
 10. [Self-review và quyết định đóng task](T005_Acceptance_Checklist.md#6-self-review-report-va-quyet-dinh-dong-task).
-11. [Asset Bible registry và quy tắc Asset ID](../../../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md).
+11. [Asset Bible registry và quy tắc Asset ID](../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md).
 
 Workflow artifact chỉ là bản preview tạm và có thời hạn lưu. Bản bàn giao chính thức phải được lưu trong `02_TAI_LIEU_NHIEM_VU/T005/deliverables/` sau khi merge vào `main`; không dùng artifact làm kho lưu trữ lâu dài.
 
