@@ -20,7 +20,7 @@ T005 chuẩn hóa quy ước và vị trí; không tạo sẵn tám project Unit
 2. [Đặc tả cấu trúc repository](T005_Repository_Structure_Specification.md).
 3. [Ma trận vị trí và quyền sở hữu](T005_Folder_Ownership_Matrix.md).
 4. [Quy tắc đặt tên và quản lý phiên bản](T005_Naming_Version_Policy.md).
-5. [Bộ 9 mẫu sử dụng ngay](templates/).
+5. [Bộ 10 mẫu sử dụng ngay](templates/).
 6. [Bản đồ cấu trúc kỹ thuật](T005_Repository_Map.drawio).
 7. [Checklist nghiệm thu](T005_Acceptance_Checklist.md).
 8. [Script kiểm tra cấu trúc, liên kết và template](scripts/validate_t005_structure.py).
