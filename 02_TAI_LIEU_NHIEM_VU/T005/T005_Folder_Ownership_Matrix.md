@@ -53,4 +53,4 @@ Một người có thể kiêm nhiều vai trò trong nhóm nhỏ; vai trò vẫ
 
 ### Asset Bible và Asset ID
 
-Workbook Asset Bible là registry cấp dự án, được quản lý tại `05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/`. Asset ID (ví dụ `AST-0001`) liên kết dòng master với các thư mục source/export/texture/animation và Unity runtime. Không đặt file model/texture vào thư mục registry. Xem [Asset Bible registry README](../../../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md) để biết schema và quy mô workbook đã rà soát.
+Workbook Asset Bible là registry cấp dự án, được quản lý tại `05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/`. Asset ID (ví dụ `AST-0001`) liên kết dòng master với các thư mục source/export/texture/animation và Unity runtime. Không đặt file model/texture vào thư mục registry. Xem [Asset Bible registry README](../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md) để biết schema và quy mô workbook đã rà soát.
