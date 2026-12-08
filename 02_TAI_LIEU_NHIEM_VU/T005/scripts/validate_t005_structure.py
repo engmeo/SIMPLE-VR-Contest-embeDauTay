@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 T005 = ROOT / "02_TAI_LIEU_NHIEM_VU" / "T005"
 WORLDS = ["AQUA", "GAIA", "TERRA", "NOVA", "ATMOS", "INFERNO", "OMEGA", "ENERGIA"]
 required = [
