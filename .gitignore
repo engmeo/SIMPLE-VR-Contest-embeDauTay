@@ -1,4 +1,4 @@
-# OS / editor noise
+# Operating system / editor noise
 .DS_Store
 Thumbs.db
 Desktop.ini
@@ -6,6 +6,7 @@ Desktop.ini
 .idea/
 *.swp
 *.swo
+*~
 
 # Secrets and local environment
 .env
@@ -29,39 +30,40 @@ __pycache__/
 venv/
 ENV/
 
-# Logs and temporary files
-*.log
-*.tmp
-*.bak
-*.old
-*.orig
+# Unity generated files — scoped to the canonical Unity project only.
+# If a Unity project is stored elsewhere, add equivalent rules in its own root.
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Ll]ibrary/
 
-# Unity generated folders (keep source Assets, Packages and ProjectSettings)
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-[Mm]emoryCaptures/
-[Rr]ecordings/
-[Bb]uild/
-[Bb]uilds/
-*.csproj
-*.sln
-*.suo
-*.user
-*.userprefs
-*.pidb
-*.booproj
-*.svclog
-*.opendb
-*.VC.db
-sysinfo.txt
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Tt]emp/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Oo]bj/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Ll]ogs/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Uu]ser[Ss]ettings/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Mm]emoryCaptures/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Rr]ecordings/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Bb]uild/
+/07_NOI_DUNG_THUC_THI/02_UNITY/[Bb]uilds/
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.csproj
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.sln
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.suo
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.user
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.userprefs
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.pidb
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.booproj
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.svclog
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.opendb
+/07_NOI_DUNG_THUC_THI/02_UNITY/*.VC.db
+/07_NOI_DUNG_THUC_THI/02_UNITY/sysinfo.txt
 
-# GAMA / model outputs: do not ignore generic data formats.
-# Add project-specific generated output folders only after their paths are confirmed.
+# GAMA outputs are generated; preserve all source and scientific data formats.
+/07_NOI_DUNG_THUC_THI/01_GAMA/outputs/
 
-# GIS temporary sidecars / desktop lock files
+# Temporary GIS sidecars / desktop lock files (not complete datasets)
 *.qix
 *.gpkg-wal
 *.gpkg-shm
+
+# Test raw logs are excluded; curated reports/evidence remain trackable.
+/07_NOI_DUNG_THUC_THI/06_KIEM_THU_DANH_GIA/04_TEST_RESULTS/**/raw_logs/
+
+# Do not globally ignore *.log, *.tmp, *.bak or scientific formats:
+# they may be source data or approved evidence.

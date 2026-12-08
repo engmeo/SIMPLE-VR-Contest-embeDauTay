@@ -1,0 +1,19 @@
+# Mau danh muc tai nguyen ngoai repository.
+# Khong ghi token, password, private URL co credential.
+resources:
+  - resource_id: "DATASET_OR_ASSET_ID"
+    title: "Tên tài nguyên"
+    type: "DATASET | ASSET | DOCUMENT | MODEL | TOOL"
+    worlds: ["TERRA"]
+    provider: "Nhà cung cấp/tác giả"
+    url_or_doi: "https://... hoặc DOI"
+    version: "Phiên bản nguồn"
+    accessed_on: "YYYY-MM-DD"
+    license: "SPDX identifier hoặc UNKNOWN"
+    checksum_sha256: "sha256 nếu có"
+    storage_location: "Kho lưu trữ được phê duyệt"
+    access_level: "PUBLIC | TEAM | RESTRICTED"
+    redistribution_allowed: false
+    owner_role: "Data Steward / Content Lead"
+    status: "PROPOSED | VERIFIED | UNAVAILABLE"
+    notes: "Ghi điều kiện truy cập, attribution và giới hạn."

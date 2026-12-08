@@ -1,13 +1,18 @@
 # Kiến trúc tích hợp
 
-Ghi lại interface contract giữa GAMA, integration layer và Unity/SIMPLE.
+## Baseline runtime GAMA–Unity
 
-Các nội dung bắt buộc:
-- Producer/consumer và ownership của state.
-- Message schema và version.
-- Transport/protocol sau khi prototype xác nhận.
-- Frequency, latency và đồng bộ thời gian.
-- Retry, timeout, reconnect và stale-data policy.
-- Logging, tracing và test cases.
+- [ARCH-INT-GU-001 — Kiến trúc tích hợp runtime GAMA–Unity](ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md)
 
-Không giả định JSON/API/WebSocket đã được sử dụng nếu chưa có bằng chứng triển khai.
+Tài liệu trên chốt baseline cho state ownership, Unity command catalog, GAMA output contract, Gateway, message schema, simulation clock, reconnect/recovery, GIS/CRS transform, security, observability, folder placement, test plan và Definition of Done.
+
+**Trạng thái:** BASELINE ĐỀ XUẤT — chưa được coi là đã triển khai hoặc VERIFIED. Mọi thay đổi giao thức/ownership phải được ghi thành Architecture Decision Record (ADR) và cập nhật schema/test tương ứng.
+
+## Quy tắc
+
+- Producer/consumer và state ownership phải được chỉ rõ.
+- Mọi message phải có version, session, tick/sequence và correlation khi phù hợp.
+- Unity không được tự sửa authoritative simulation state.
+- Gateway–GAMA connection phải độc lập với Unity client connection.
+- Reconnect, replay, snapshot và recovery phải có test.
+- Mọi dữ liệu không gian phải có CRS, units, transform và origin metadata.

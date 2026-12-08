@@ -1,0 +1,55 @@
+# Text normalization
+* text=auto
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.gaml text eol=lf
+*.py text eol=lf
+*.cs text eol=lf
+*.shader text eol=lf
+*.compute text eol=lf
+*.asmdef text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.txt text eol=lf
+*.drawio text eol=lf
+*.mtl text eol=lf
+*.tex text eol=lf
+*.lua text eol=lf
+
+# Binary assets — do not enable LFS automatically; see T005 storage policy
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tif binary
+*.tiff binary
+*.webp binary
+*.gif binary
+*.fbx binary
+*.obj text eol=lf
+*.glb binary
+*.gltf text eol=lf
+*.blend binary
+*.stl binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.mov binary
+*.zip binary
+*.7z binary
+*.parquet binary
+*.nc binary
+*.grib binary
+*.gpkg binary
+*.shp binary
+*.shx binary
+*.dbf binary
+*.prj text
+*.cpg text
+*.meta text
