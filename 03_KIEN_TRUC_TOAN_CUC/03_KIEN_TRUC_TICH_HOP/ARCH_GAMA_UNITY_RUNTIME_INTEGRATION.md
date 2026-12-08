@@ -485,37 +485,38 @@ Vị trí đích theo T005 (không tạo project rỗng hoặc di chuyển file 
 
 ~~~text
 07_NOI_DUNG_THUC_THI/
-├── 01_GAMA/worlds/{WORLD_ID}/
-│   ├── models/
-│   ├── experiments/
-│   ├── adapters/
-│   ├── parameters/
-│   └── tests/
+├── 01_GAMA/
+│   ├── models/worlds/{WORLD_ID}/{model_id}/
+│   ├── experiments/worlds/{WORLD_ID}/
+│   ├── parameters/worlds/{WORLD_ID}/
+│   ├── tests/worlds/{WORLD_ID}/
+│   └── outputs/{WORLD_ID}/{run_id}/
 ├── 02_UNITY/Assets/
 │   ├── 01_Worlds/{WORLD_ID}/
 │   └── 02_Shared/Integration/
-├── 03_GIS_SCIENTIFIC_DATA/worlds/{WORLD_ID}/
-│   ├── manifests/
-│   ├── raw/
-│   ├── processed/
-│   └── derived/
-├── 04_3D_ASSETS/
-├── 05_XR_WEB_INTEGRATION/integration-gateway/
-│   ├── app/api/
-│   ├── app/sessions/
-│   ├── app/gama/
-│   ├── app/adapters/
-│   ├── app/schemas/
-│   ├── app/spatial/
-│   ├── app/journal/
-│   ├── app/observability/
-│   ├── tests/
-│   ├── configs/
-│   └── README.md
-└── 06_QA_TESTS/
-    ├── integration/
-    ├── performance/
-    └── recovery/
+├── 03_DU_LIEU_KHOA_HOC_GIS/
+│   ├── 01_RAW/{WORLD_ID}/{theme}/{dataset_id}/
+│   ├── 02_PROCESSED/{WORLD_ID}/{theme}/{dataset_id}/
+│   ├── 03_DERIVED/{WORLD_ID}/{theme}/{dataset_id}/
+│   └── 07_MANIFESTS/
+├── 04_TAI_NGUYEN_3D/
+└── 05_XR_WEB_TICH_HOP/
+    └── 06_INTEGRATION_GATEWAY/
+        ├── app/api/
+        ├── app/sessions/
+        ├── app/gama/
+        ├── app/adapters/
+        ├── app/schemas/
+        ├── app/spatial/
+        ├── app/journal/
+        ├── app/observability/
+        ├── tests/
+        ├── configs/
+        └── README.md
+
+QA cases/results remain canonical under:
+06_KIEM_THU_DANH_GIA/02_TEST_CASES/{WORLD_ID}/
+06_KIEM_THU_DANH_GIA/04_TEST_RESULTS/{WORLD_ID}/{YYYY-MM-DD}/{run_id}/
 ~~~
 
 Gateway implementation mặc định: Python 3.12+; FastAPI cho REST/WebSocket; ưu tiên đánh giá Python client chính thức của GAMA trước khi tự viết native client. Pin dependencies và GAMA version. Bọc client sau interface GamaTransport để domain logic không phụ thuộc thư viện cụ thể.
@@ -623,7 +624,7 @@ model_id: aqua_core
 model_version: 0.1.0
 gama:
   version: PINNED_VERSION
-  project_path: 07_NOI_DUNG_THUC_THI/01_GAMA/worlds/AQUA
+  project_path: 07_NOI_DUNG_THUC_THI/01_GAMA/models/worlds/AQUA
   model_file: models/aqua_core.gaml
   experiment: AquaRuntime
 protocol:
