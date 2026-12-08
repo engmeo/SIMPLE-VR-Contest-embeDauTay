@@ -1,5 +1,4 @@
 from pathlib import Path
-import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -18,7 +17,8 @@ required = [
 templates = [
     "README_TASK.md", "README_WORLD.md", "README_PROJECT.md",
     "README_GAMA_MODEL.md", "README_DATASET.md", "README_ASSET.md",
-    "README_TEST.md", "project_registry.example.yml", "external_resources.example.yml", "project_registry.example.yml",\n    "external_resources.example.yml",
+    "README_TEST.md", "project_registry.example.yml",
+    "external_resources.example.yml",
 ]
 errors = []
 for path in required:
@@ -42,9 +42,9 @@ if spec_path.exists():
         if fragment not in spec:
             errors.append(f"Structure specification missing required section: {fragment}")
 
-convention = T005 / "T005_Repository_Convention.md"
-if convention.exists():
-    body = convention.read_text(encoding="utf-8")
+convention_path = T005 / "T005_Repository_Convention.md"
+if convention_path.exists():
+    body = convention_path.read_text(encoding="utf-8")
     for name in ["T005_Repository_Structure_Specification.md", "T005_Folder_Ownership_Matrix.md"]:
         if name not in body:
             errors.append(f"Convention does not link to {name}")
@@ -54,7 +54,7 @@ if convention.exists():
 
 if errors:
     print("T005 STRUCTURE VALIDATION: FAIL")
-    print("\n".join(f"- {e}" for e in errors))
+    print("\\n".join(f"- {error}" for error in errors))
     sys.exit(1)
 print("T005 STRUCTURE VALIDATION: PASS")
 print(f"- {len(required)} core files checked")
