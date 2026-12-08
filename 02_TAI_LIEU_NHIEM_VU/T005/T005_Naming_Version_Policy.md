@@ -12,7 +12,7 @@
 | Model GAMA | Tên phản ánh domain/model | `aqua_river_basin_model.gaml` |
 | Experiment | `exp_<purpose>_<scale>` | `exp_sediment_sensitivity_basin` |
 | Dataset | `<world>_<theme>_<region>_<period>_<class>_v<version>` | `aqua_discharge_mekong_2020_2025_raw_v1` |
-| Asset 3D | `<world>_<object>_<variant>_<lod>` | `terra_terrain_tile_01_lod0` |
+| Asset 3D | `<world>_<asset_id>_<object>_<variant>_<lod>` | `terra_ast-0001_terrain_tile_01_lod0` |
 | Test | `test_<component>_<behavior>` | `test_aqua_data_ingestion` |
 | Branch | `<type>/<short-scope>` | `docs/t005-folder-convention` |
 
@@ -142,3 +142,12 @@ Khuyến nghị: `task/Txxx-short-scope`, `feature/short-scope`, `fix/short-scop
 ## 15. Lưu ý về ngôn ngữ
 
 Tên hiển thị trong README, tài liệu, bảng điều khiển và hồ sơ bàn giao dùng tiếng Việt. Tên thư mục/file kỹ thuật dùng ASCII không dấu để tương thích đa nền tảng. Giữ nguyên từ chuyên ngành/định dạng chuẩn như `GAMA`, `Unity`, `GIS`, `XR`, `RAW`, `CRS`, `LOD`, `API`, `SHA-256`, `Git LFS`; lần đầu xuất hiện trong tài liệu cần giải thích ngắn bằng tiếng Việt.
+
+
+## 10. Asset ID và Asset Bible
+
+- Asset ID là định danh bất biến trong master registry, theo dạng `AST-0001`, `AST-0002`, ...; không đổi ID khi đổi tên hiển thị hoặc chuyển thư mục.
+- Tên file source/export/runtime nên chứa world scope + Asset ID + object/variant/LOD, ví dụ `aqua_ast-0123_coral_branch_lod0.fbx`.
+- Với asset dùng chung, dùng scope `shared` thay cho world ID; THE NEXUS có thể dùng scope `nexus`. Không tạo mã world mới cho DÙNG CHUNG.
+- Các bản source, export, texture, rig, animation, collider, LOD và preview phải tham chiếu cùng Asset ID trong README/metadata.
+- Workbook XLSX là binary; Git thường phù hợp với file registry dung lượng nhỏ. Không bật LFS tự động.
