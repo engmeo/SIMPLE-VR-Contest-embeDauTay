@@ -25,7 +25,7 @@ on:
       - ".github/workflows/build-t005-docs.yml"
 
 concurrency:
-  group: build-t005-docs
+  group: build-t005-handover-v2
   cancel-in-progress: false
 
 permissions:
@@ -40,8 +40,10 @@ jobs:
 
       - name: Install Pandoc, XeLaTeX and Vietnamese fonts
         run: |
-          sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-noto-core
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-noto-core || {
+            sudo apt-get update
+            sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-noto-core
+          }
 
       - name: Assemble complete handover source
         run: |
