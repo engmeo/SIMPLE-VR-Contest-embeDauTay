@@ -1,58 +1,75 @@
 # T006 — World Scientific Dossier
 
-## 1. Thông tin và yêu cầu gốc
-| Trường | Giá trị |
+**Package version:** 1.0.0  
+**Status:** Document package prepared; independent scientific sign-off pending.
+
+## 1. Task baseline
+
+| Field | Value |
 |---|---|
-| Nhóm | Nền tảng toàn dự án |
-| Owner | Chưa ghi trong bảng nguồn |
-| Trạng thái | Chưa hoàn thành |
-| Đầu ra | World Scientific Dossier Template |
+| Group | Project-wide Foundation |
+| Owner | Not specified in source task record |
+| Source status | Not completed |
+| Required output | World Scientific Dossier Template |
 
-**Mô tả gốc:** Tạo một mẫu hồ sơ khoa học thống nhất cho cả 8 thế giới. Mỗi hồ sơ phải có vấn đề môi trường, ranh giới hệ thống, cơ chế nhân quả, biến trạng thái, dữ liệu, mô hình, giải pháp can thiệp, đối tượng chịu ảnh hưởng và giới hạn.
+**Original requirement:** Create a consistent scientific dossier template for all eight worlds. Each dossier describes environmental problem, system boundary, causal mechanism, state variables, data, model, interventions, affected stakeholders and limitations.
 
-**Nghiệm thu gốc:** Có đủ cấu trúc để mô tả một thế giới từ nguyên nhân → quá trình → trạng thái → tác động → giải pháp. Có mục riêng cho liên kết với các thế giới khác.
+**Original acceptance:** Describe a world through cause → process → state → impact → solution, with a dedicated section for cross-world links.
 
-## 2. Mục đích
-World Scientific Dossier (hồ sơ khoa học thế giới) là tài liệu mô tả một thế giới dựa trên cơ chế, dữ liệu và giới hạn khoa học. Nó giúp nhóm không biến thế giới thành một cảnh 3D thuần trang trí. T006 tạo mẫu dùng chung, không thay thế việc viết tám hồ sơ riêng.
+## 2. Deliverable package
 
-## 3. Cấu trúc mẫu bắt buộc
-1. Tóm tắt: vấn đề, khu vực đại diện, câu hỏi cần trả lời.
-2. Problem definition: vấn đề môi trường/xã hội và nhóm chịu tác động.
-3. System boundary: ranh giới địa lý, thời gian, thành phần trong/ngoài hệ.
-4. Causal mechanism: nguyên nhân → quá trình → biến trạng thái → tác động.
-5. State variables: tên, định nghĩa, đơn vị, kiểu, miền giá trị, không gian, timestep.
-6. Data inventory: nguồn, năm, độ phân giải, license, xử lý và uncertainty.
-7. Model specification: loại mô hình, phương trình/quy tắc, agent, điều kiện biên và giả định.
-8. Intervention catalogue: quyết định có thể thay đổi, cơ chế tác động và nguồn lực.
-9. Impact distribution: lợi ích, chi phí, rủi ro và nhóm chịu ảnh hưởng.
-10. Cross-world links: thế giới nguồn/nhận, biến truyền, cơ chế, đơn vị, vị trí, độ trễ.
-11. Validation/review: dữ liệu đối chiếu, chuyên gia, test logic và kết quả.
-12. Limitations/open questions: giới hạn và vấn đề chưa xác minh.
-13. References/change log: nguồn tham khảo, phiên bản và lịch sử thay đổi.
+1. [World Scientific Dossier Template](T006_World_Scientific_Dossier_Template.md) — canonical 13-section template.
+2. [Filling Guideline](T006_Filling_Guideline.md) — method for questions, boundaries, mechanisms, variables, evidence, models and review.
+3. [AQUA Example Dossier](T006_Example_World_Dossier.md) — worked conceptual example, explicitly not approved and not based on project-site data.
+4. [Acceptance Checklist](T006_Acceptance_Checklist.md) — requirement traceability and self-review.
+5. [Handover Report](T006_Handover_Report.md) — scope, exclusions and handover procedure.
 
-## 4. Cách điền
-- Chọn câu hỏi hẹp, có thể kiểm tra; không dùng câu hỏi bao trùm như “mô phỏng môi trường”.
-- Xác định boundary trước khi chọn biến và lập cân bằng.
-- Vẽ causal chain; mỗi mũi tên phải có cơ chế và điều kiện áp dụng.
-- Chỉ chọn biến cần để trả lời câu hỏi; ghi định nghĩa và đơn vị.
-- Gắn từng biến với nguồn T007 hoặc nhãn giả định/minh họa.
-- Chọn mức mô hình phù hợp phạm vi T003: định lượng, agent rule, input/output hoặc minh họa.
-- Mô tả intervention, bên hưởng lợi và bên chịu chi phí/rủi ro.
-- Phân biệt verification (kiểm tra mô hình làm đúng đặc tả) với validation (đánh giá mức phù hợp với thế giới thực).
-- Ghi phần chưa biết, không lấp bằng số liệu tự tạo.
+## 3. The 13-section standard
 
-## 5. Phân loại bằng chứng
-OBSERVED là dữ liệu quan trắc; MODEL_OUTPUT là đầu ra mô hình; DERIVED là dữ liệu suy diễn từ nguồn khác; ASSUMPTION là giả định; ILLUSTRATIVE là giá trị minh họa cho demo. Các nhãn phải được giữ nhất quán trong hồ sơ, model và giao diện.
+1. Executive Summary
+2. Problem Definition
+3. System Boundary
+4. Causal Mechanism
+5. State Variables
+6. Data Inventory
+7. Model Specification
+8. Intervention Catalogue
+9. Impact Distribution
+10. Cross-world Links
+11. Validation & Review
+12. Limitations & Open Questions
+13. References & Change Log
 
-## 6. Tiêu chí nghiệm thu
-- [ ] Mẫu có đủ 13 mục.
-- [ ] Có chuỗi nguyên nhân → quá trình → trạng thái → tác động → giải pháp.
-- [ ] Có mục riêng cho liên kết giữa các thế giới.
-- [ ] Mỗi biến có đơn vị, không gian và thời gian.
-- [ ] Dữ liệu có nguồn/license/uncertainty hoặc ghi rõ chưa biết.
-- [ ] Giả định và minh họa không bị trình bày như quan trắc.
-- [ ] Có mục validation, review và limitations.
-- [ ] Mẫu dùng được cho cả tám thế giới mà không ép chung một phương trình.
+## 4. Eight-world coverage
 
-## 7. Phụ thuộc và bàn giao
-Dựa trên T001–T003; phối hợp T007 (provenance), T008 (review), T009 (dictionary), T010 (cross-world protocol). Bàn giao mẫu có hướng dẫn điền từng mục và một ví dụ minh họa được gắn nhãn rõ là ví dụ, không phải kết quả đã xác minh.
+The template is designed for AQUA, GAIA, TERRA, NOVA, ATMOS, INFERNO, OMEGA and ENERGIA.
+
+T006 creates the common format and one example. It does **not** create eight completed dossiers. Each world dossier must be authored and reviewed under its own scope/data/model tasks.
+
+## 5. Dependencies and interfaces
+
+| Task | Relationship |
+|---|---|
+| T001 | Competition requirements and constraints |
+| T002 | Learning objectives and player-facing learning outcomes |
+| T003 | Research vs prototype scope; model fidelity |
+| T004 | System architecture and component ownership |
+| T005 | Repository and file conventions |
+| T007 | Data provenance and assumption register |
+| T008 | Scientific review process |
+| T009 | Canonical variable dictionary |
+| T010 | Cross-world data/causal interface |
+
+If a dependency is not finalized, record a pending decision; do not invent an approved schema or content.
+
+## 6. Evidence and status policy
+
+Use T007 labels consistently: OBSERVED, MODEL_OUTPUT, DERIVED, ASSUMPTION, ILLUSTRATIVE.
+
+Document approval and implementation are separate. A dossier may be APPROVED while its model is NOT_IMPLEMENTED; a model may be RUNNABLE without being scientifically VALIDATED.
+
+## 7. Acceptance and handover
+
+See [T006 Acceptance Checklist](T006_Acceptance_Checklist.md). Current package self-review is PASS for document deliverables. Independent scientific review, site-specific data and executable model validation are not claimed.
+
+Each world owner should copy the canonical template, fill all 13 sections, register variables/data/links with T007/T009/T010, align model scope with T003 and obtain scientific review before marking APPROVED.
