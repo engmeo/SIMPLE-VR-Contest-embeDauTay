@@ -20,6 +20,7 @@ required = [
     ROOT / ".gitattributes",
     ROOT / ".github" / "workflows" / "validate-t005.yml",
     ROOT / "03_KIEN_TRUC_TOAN_CUC" / "03_KIEN_TRUC_TICH_HOP" / "ARCH_GAMA_UNITY_RUNTIME_INTEGRATION.md",
+    ROOT / "05_QUAN_LY_DU_AN" / "02_DANH_MUC_ASSET" / "README.md",
 ]
 templates = [
     "README_TASK.md", "README_WORLD.md", "README_PROJECT.md",
@@ -77,6 +78,7 @@ if convention_path.exists():
         "T005_Folder_Ownership_Matrix.md",
         "T005_Naming_Version_Policy.md",
         "T005_Acceptance_Checklist.md",
+        "ASSET_BIBLE",
     ] + templates:
         require(name in body, f"Convention does not index {name}")
 checks.append("Convention index")
@@ -125,7 +127,16 @@ require("*.meta" not in gitignore, "Unity .meta files must not be globally ignor
 require("*.gaml text" in attributes, ".gitattributes must classify GAML as text")
 require("*.meta text" in attributes, ".gitattributes must preserve Unity metadata as text")
 require("*.gpkg binary" in attributes, ".gitattributes must classify GeoPackage as binary")
+require("*.xlsx binary" in attributes, ".gitattributes must classify XLSX registries as binary")
 checks.append("Scoped ignore and text/binary attributes")
+
+# Asset Bible registry must distinguish inventory metadata from production binaries.
+asset_registry = ROOT / "05_QUAN_LY_DU_AN" / "02_DANH_MUC_ASSET" / "README.md"
+if asset_registry.exists():
+    registry_text = asset_registry.read_text(encoding="utf-8")
+    for fragment in ["THE_INFINITE_EARTH_ASSET_BIBLE_REDESIGNED.xlsx", "978 Asset ID", "AST-0001", "Canon", "Đề xuất mở rộng", "01_SOURCE", "02_EXPORT", "06_ANIMATION"]:
+        require(fragment in registry_text, f"Asset Bible registry missing required detail: {fragment}")
+checks.append("Asset Bible registry, Asset ID and production path mapping")
 
 # Smoke-test that a task template can be copied without modifying the source template.
 task_template = T005 / "templates" / "README_TASK.md"
