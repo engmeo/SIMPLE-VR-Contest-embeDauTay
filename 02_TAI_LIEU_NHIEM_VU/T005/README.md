@@ -1,46 +1,69 @@
-# T005 — Repository & Folder Convention
+# T005 — Quy chuẩn repository và thư mục
 
-**Owner:** Nguyễn Anh Tuấn  
-**Trạng thái:** Đang hoàn thiện — đã bổ sung đặc tả kỹ thuật, ma trận vị trí, bộ mẫu và kiểm tra tự động; kiểm thử clone sạch và xác minh project thực tế vẫn cần chạy.
+**Người phụ trách:** Nguyễn Anh Tuấn  
+**Trạng thái:** Đang hoàn thiện — bộ quy chuẩn kỹ thuật và mẫu đã được bổ sung; cần xác nhận CI sau lần sửa cuối, kiểm thử clone sạch và kiểm tra với project GAMA/Unity thực tế.
 
 ## Mục tiêu
-Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, naming convention, Git/versioning, dữ liệu lớn, asset và bàn giao. T005 không di chuyển hàng loạt file và không thay đổi cấu trúc project gốc của Unity/GAMA.
 
-## Deliverables
-1. [T005 Repository & Folder Convention](T005_Repository_Convention.md) — quy chuẩn chính và bản đồ vị trí.
-2. [T005 Naming & Version Control Policy](T005_Naming_Version_Policy.md) — tên file, version, branch, commit và quy tắc theo công cụ.
-3. [T005 Repository Structure Specification](T005_Repository_Structure_Specification.md) — cây thư mục kỹ thuật, 8 thế giới, GAMA, Unity, GIS, 3D và QA.\n4. [T005 Folder Ownership Matrix](T005_Folder_Ownership_Matrix.md) — vị trí canonical, vai trò quản lý, nguồn hay file sinh tự động.\n5. [Bộ mẫu dùng ngay](templates/) — task, world, project, GAMA model, dataset, asset, test và danh mục project/tài nguyên ngoài.\n6. [T005 Repository Structure Map](T005_Repository_Map.drawio) — sơ đồ phân tầng.
-7. [T005 Repository Convention — DOCX](deliverables/T005_Repository_Convention.docx) — bản Word để review/bàn giao (được tạo tự động).
-8. [T005 Handover Package — DOCX](deliverables/T005_Handover_Package.docx) — bộ bàn giao tổng hợp (được sinh tự động sau khi merge vào main).\n9. [T005 Handover Package — PDF](deliverables/T005_Handover_Package.pdf) — bản PDF tổng hợp để đọc/phát hành.\n10. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.\n11. [T005 automated validator](scripts/validate_t005_structure.py) — kiểm tra file đặc tả, 8 mã world và bộ mẫu.
-9. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.\n10. [T005 automated validator](scripts/validate_t005_structure.py) — kiểm tra file đặc tả, 8 mã world và bộ mẫu.
+Giúp thành viên mới biết chính xác:
+- Tài nguyên nào nằm ở đâu.
+- Ai chịu trách nhiệm quản lý.
+- File nào là nguồn, file nào được sinh tự động.
+- Cách đặt tên, quản lý phiên bản, dữ liệu lớn và bàn giao.
+- Cách định vị tài nguyên của từng thế giới mà không cần hỏi người tạo cấu trúc.
+
+T005 không tạo sẵn tám project Unity/GAMA, không tải dữ liệu khoa học hàng loạt và không tự di chuyển project hiện có.
+
+## Bộ deliverable
+
+1. [Quy chuẩn repository chính](T005_Repository_Convention.md) — nguyên tắc, phạm vi và quy trình áp dụng.
+2. [Đặc tả cấu trúc repository](T005_Repository_Structure_Specification.md) — cây thư mục kỹ thuật, đường dẫn cho đủ tám thế giới, GAMA, Unity, GIS, asset 3D, XR và QA.
+3. [Ma trận vị trí và quyền sở hữu](T005_Folder_Ownership_Matrix.md) — canonical path, vai trò quản lý, nguồn hay file sinh tự động.
+4. [Quy tắc đặt tên và quản lý phiên bản](T005_Naming_Version_Policy.md) — ID, version, branch, commit và run ID.
+5. [Bộ mẫu sử dụng ngay](templates/) — task, world, project, GAMA model, dataset, asset, test và hai mẫu registry YAML.
+6. [Bản đồ cấu trúc kỹ thuật](T005_Repository_Map.drawio) — sơ đồ phân biệt khu vực cấp cao hiện có và cấu trúc thực thi đích.
+7. [Checklist nghiệm thu](T005_Acceptance_Checklist.md) — tiêu chí tài liệu, CI và kiểm thử vận hành.
+8. [Script kiểm tra cấu trúc](scripts/validate_t005_structure.py) — kiểm tra file cốt lõi, tám mã world và bộ mẫu.
+9. [Bộ bàn giao DOCX](deliverables/T005_Handover_Package.docx) và [PDF](deliverables/T005_Handover_Package.pdf) — được sinh tự động sau khi cập nhật vào nhánh main.
 
 ## Phạm vi xác nhận
-- Cấu trúc cấp cao hiện có được giữ nguyên.
-- Không tự tạo project Unity/GAMA giả hoặc khẳng định đã tích hợp công cụ.
-- RAW data không ghi đè; dữ liệu giả định/minh họa phải được gắn nhãn.
-- Tài liệu đã soạn không đồng nghĩa repository/project đã vượt qua kiểm thử.
+
+- Các thư mục cấp cao 00–06 hiện có được giữ nguyên.
+- `07_NOI_DUNG_THUC_THI/` là **cấu trúc đích T005 đề xuất** cho nội dung triển khai mới; chưa khẳng định đã có project hoặc dữ liệu trong đó.
+- Một Unity project chung được tổ chức theo world trong `Assets/01_Worlds/`, trừ khi kiến trúc được duyệt thay đổi.
+- GAMA model/experiment/parameter chia theo world; dữ liệu có kho canonical riêng và được tham chiếu bằng dataset ID.
+- Project ở repository/kho ngoài phải được đăng ký, không sao chép tùy tiện.
+- Không bật Git LFS trước khi thống nhất quota, chi phí, quyền truy cập và thử nghiệm clone/fetch.
 
 ## Tiến độ
-- [x] Kiểm tra cấu trúc repository hiện hành.
-- [x] Soạn quy chuẩn cấu trúc và lưu trữ.
-- [x] Soạn naming/version policy.
-- [x] Tạo sơ đồ repository.
-- [x] Tạo acceptance checklist.
-- [x] Thiết lập workflow sinh DOCX/PDF tự động.
-- [x] Xác nhận workflow sinh tài liệu thành công (run trước đó: [47800325569](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/47800325569)).\n- [x] Bổ sung cây thư mục đích cụ thể cho đủ 8 world và các khu vực kỹ thuật.\n- [x] Bổ sung ma trận vị trí canonical và vai trò quản lý.\n- [x] Bổ sung 9 mẫu README có thể sao chép.\n- [x] Bổ sung .gitattributes và thu hẹp .gitignore theo đường dẫn sinh tự động.\n- [x] Thêm kiểm tra cấu trúc tự động trong GitHub Actions.
-- [ ] Kiểm thử clone sạch, navigation, task template và data handling.
-- [ ] Kiểm tra Unity/GAMA project path và ignore rules khi project được xác định.
-- [ ] Review và nghiệm thu.
 
-## Related
-- [Task register](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
-- [Project root README](../../README.md)
-
+- [x] Đặc tả cây thư mục đích và vị trí cho đủ tám thế giới.
+- [x] Quy định cấu trúc GAMA, Unity, GIS/scientific data, asset 3D, XR/integration và QA.
+- [x] Tạo ma trận canonical path và trách nhiệm.
+- [x] Tạo chín mẫu hồ sơ có thể sao chép.
+- [x] Bổ sung `.gitattributes` và thu hẹp `.gitignore`.
+- [x] Thay sơ đồ cấp cao bằng sơ đồ kỹ thuật chi tiết.
+- [x] Thêm GitHub Actions validator.
+- [x] Cập nhật workflow sinh bộ DOCX/PDF tổng hợp.
+- [ ] Xác nhận CI validator xanh sau lần sửa cuối.
+- [ ] Kiểm thử clone sạch, navigation và tạo hồ sơ mẫu bởi thành viên mới.
+- [ ] Kiểm tra mở/chạy project Unity/GAMA khi xác định được project thực tế.
+- [ ] Review và nghiệm thu cuối cùng.
 
 ## Cách dùng nhanh cho thành viên mới
 
-1. Đọc [đặc tả cấu trúc](T005_Repository_Structure_Specification.md), sau đó tra [ma trận vị trí](T005_Folder_Ownership_Matrix.md).
-2. Tạo task/world/model/dataset/asset/test bằng cách sao chép mẫu trong `templates/`.
-3. Trước khi thêm file lớn, kiểm tra policy trong convention; không tự bật Git LFS.
-4. Chạy kiểm tra cấu trúc: `python 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py`.
-5. Đọc trạng thái thật trong [Acceptance Checklist](T005_Acceptance_Checklist.md). CI xanh chỉ chứng minh tài liệu và template đúng cấu trúc; không chứng minh Unity/GAMA đã mở/chạy được.
+1. Đọc [đặc tả cấu trúc](T005_Repository_Structure_Specification.md).
+2. Tra [ma trận vị trí](T005_Folder_Ownership_Matrix.md) để biết file cần lưu ở đâu và ai quản lý.
+3. Sao chép mẫu phù hợp trong `templates/`; không sửa template gốc.
+4. Chạy kiểm tra cấu trúc từ thư mục gốc:
+
+```bash
+python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
+```
+
+5. Kiểm tra [checklist nghiệm thu](T005_Acceptance_Checklist.md). CI xanh chỉ xác nhận tài liệu/mẫu hợp lệ, không chứng minh project GAMA/Unity đã mở hoặc chạy được.
+
+## Liên quan
+
+- [Danh mục nhiệm vụ](../../05_QUAN_LY_DU_AN/danh-muc-nhiem-vu.md)
+- [README repository](../../README.md)
