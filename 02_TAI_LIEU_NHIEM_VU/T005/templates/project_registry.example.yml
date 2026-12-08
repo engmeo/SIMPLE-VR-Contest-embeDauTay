@@ -1,0 +1,18 @@
+# Mau danh muc project. Sao chep vao:
+# 07_NOI_DUNG_THUC_THI/07_DANH_MUC_DU_AN/project_registry.yml
+# Chỉ đăng ký project có thật; không điền đường dẫn giả.
+projects:
+  - project_id: "PROJECT_ID"
+    name_vi: "Tên project"
+    type: "GAMA | UNITY | GIS | XR | WEB | INTEGRATION"
+    worlds: ["AQUA"]
+    repository_url: "https://github.com/owner/repository"
+    default_branch: "main"
+    pinned_ref: "commit-sha-or-release-tag"
+    canonical_path: "relative/path/or-external"
+    owner_role: "Vai trò phụ trách"
+    access: "PUBLIC | TEAM | RESTRICTED"
+    setup_guide: "relative/path/to/README.md"
+    status: "PROPOSED | IN_PROGRESS | IMPLEMENTED | VERIFIED | BLOCKED"
+    last_verified: "YYYY-MM-DD"
+    notes: "Ghi giới hạn/quyền truy cập."
