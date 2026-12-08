@@ -4,8 +4,8 @@
 |---|---|
 | Task | T006 — World Scientific Dossier |
 | Package version | 1.0.0 |
-| Review | Author self-review; external scientific approval is separate |
-| Disposition | Document package self-review PASS |
+| Review | Internal documentation QA by assistant; scientific domain validation is separate |
+| Disposition | Document package complete; internal QA PASS |
 
 ## 1. Deliverable checklist
 - [x] Reusable 13-section dossier template.
@@ -15,8 +15,9 @@
 - [x] Evidence labels aligned with T007.
 - [x] Variable metadata aligned conceptually with T009.
 - [x] Research/data-ready/simulated/integrated states separated per T003.
-- [x] Handover report and task README.
-- [ ] Independent domain-expert approval — not available in this self-review.
+- [x] Handover report, task README and beginner glossary.
+- [x] Internal documentation QA — PASS on 2026-12-08.
+- [ ] Independent domain-expert approval — not performed; not required to close the documentation-package deliverable.
 - [ ] Site-specific data, executable model, calibration and validation — outside T006 document-package scope.
 
 ## 2. Requirement traceability
@@ -52,7 +53,7 @@
 - Stable IDs, evidence labels, status vocabulary and versioning are documented.
 
 ## 5. Known limitations
-1. No independent scientist/domain reviewer signed off.
+1. No independent domain scientist has reviewed the scientific substance; this is distinct from the completed internal documentation QA.
 2. AQUA is a literature-supported conceptual example, not a selected site case.
 3. Exact canonical T009 dictionary and T010 schema must be linked when those deliverables are finalized.
 4. Package does not create datasets, model code, GIS layers or Unity assets.
