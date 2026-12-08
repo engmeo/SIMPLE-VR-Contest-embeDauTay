@@ -7,7 +7,7 @@
 | Task ID | T005 |
 | Owner | Nguyễn Anh Tuấn |
 | Nhóm | Nền tảng toàn dự án |
-| Trạng thái tài liệu | Draft for implementation / Chờ kiểm thử nghiệm thu |
+| Trạng thái tài liệu | DONE — self-reviewed; repository convention scope closed |
 | Repository áp dụng | `engmeo/SIMPLE-VR-Contest-embeDauTay` |
 | Phạm vi | Tài liệu, mô hình GAMA, project Unity/XR, dữ liệu GIS/khoa học, asset 3D, tích hợp, QA và release |
 
@@ -228,3 +228,10 @@ Không sửa trực tiếp template gốc khi tạo một hồ sơ cụ thể; s
 - Git LFS pointer không phải binary; nghiệm thu phải tải được LFS object thật.
 - Dữ liệu khoa học lớn/nhạy cảm/không có quyền phân phối lưu ở kho được duyệt; repository giữ metadata, checksum, manifest và hướng dẫn truy xuất.
 - RAW là bất biến; xử lý tạo bản mới. Không đưa credential vào URL hoặc README.
+
+
+## 10. Asset Bible và asset production registry
+
+Danh mục asset tổng hợp được quản lý tại `05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/`; source 3D, export, texture, animation và bản Unity runtime không đặt trong thư mục registry. Mỗi asset dùng Asset ID ổn định theo workbook (ví dụ `AST-0001`) để liên kết registry với file thực tế.
+
+Workbook được rà soát có 978 Asset ID; 26 Canon, 952 Đề xuất mở rộng; trạng thái hiện tại của các dòng đều là Chưa bắt đầu. Xem [Asset Bible registry](../../../../05_QUAN_LY_DU_AN/02_DANH_MUC_ASSET/README.md). Workbook là production plan/inventory, không phải xác nhận asset đã được dựng.
