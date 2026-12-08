@@ -25,7 +25,8 @@
 | Unity textures | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Textures/` | Unity/Content Lead | Nguồn | Giữ .meta và dependencies |
 | Unity prefab | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/01_Worlds/{WORLD_ID}/Prefabs/` | Unity Lead | Nguồn | Prefab dùng chung đưa sang 02_Shared/Prefabs |
 | XR dùng chung | `07_NOI_DUNG_THUC_THI/02_UNITY/Assets/03_XR/` | XR Lead | Nguồn | Không nhân bản theo world |
-| API/adapter | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical |
+| API/adapter contract | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/03_API_CONTRACTS/` và `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/04_ADAPTERS/` | Integration Lead | Nguồn | Một contract canonical, versioned schema |
+| Integration Gateway source | `07_NOI_DUNG_THUC_THI/05_XR_WEB_TICH_HOP/06_INTEGRATION_GATEWAY/` | Integration Lead | Nguồn | REST/WebSocket, session, GAMA transport, world adapters, spatial transform, journal, tests; không đặt trong Unity/GAMA project |
 | Asset 3D nguồn | `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/01_SOURCE/{WORLD_ID}/{category}/{asset_id}/` | 3D/Content Lead | Nguồn | Có license và metadata |
 | Asset 3D export | `07_NOI_DUNG_THUC_THI/04_TAI_NGUYEN_3D/02_EXPORT/{WORLD_ID}/{category}/{asset_id}/` | 3D/Content Lead | Sinh từ source | Không ghi đè source |
 | Tài nguyên ngoài | `07_NOI_DUNG_THUC_THI/03_DU_LIEU_KHOA_HOC_GIS/05_EXTERNAL/{WORLD_ID}/{theme}/{dataset_id}/` | Data Steward | Tham chiếu ngoài | Ghi URL/DOI, version, license, checksum |
