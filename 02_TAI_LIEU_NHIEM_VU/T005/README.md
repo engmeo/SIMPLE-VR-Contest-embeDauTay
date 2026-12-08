@@ -26,7 +26,7 @@ T005 chuẩn hóa quy ước và vị trí; không tạo sẵn tám project Unit
 8. [Script kiểm tra cấu trúc, liên kết và template](scripts/validate_t005_structure.py).
 9. [Bằng chứng kiểm tra CI](evidence/ci-validation.md).
 
-Bản DOCX/PDF tổng hợp được tạo tự động sau khi thay đổi được đưa vào `main` và workflow xuất bản chạy thành công. Các file xuất chưa được tạo trên branch PR nên không đặt liên kết giả ở đây.
+Workflow tạo DOCX/PDF trên Pull Request để kiểm tra và đính kèm artifact trong trang Actions; sau khi merge vào `main`, workflow sẽ lưu bộ bàn giao vào `deliverables/`. Artifact preview hiện có trong [workflow build T005](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/actions/runs/48034257328).
 
 ## Phạm vi xác nhận
 
