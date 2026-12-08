@@ -11,7 +11,7 @@ Chuẩn hóa cấu trúc repository đang tồn tại, vị trí lưu trữ, nam
 2. [T005 Naming & Version Control Policy](T005_Naming_Version_Policy.md) — tên file, version, branch, commit và quy tắc theo công cụ.
 3. [T005 Repository Structure Specification](T005_Repository_Structure_Specification.md) — cây thư mục kỹ thuật, 8 thế giới, GAMA, Unity, GIS, 3D và QA.\n4. [T005 Folder Ownership Matrix](T005_Folder_Ownership_Matrix.md) — vị trí canonical, vai trò quản lý, nguồn hay file sinh tự động.\n5. [Bộ mẫu dùng ngay](templates/) — task, world, project, GAMA model, dataset, asset, test và danh mục project/tài nguyên ngoài.\n6. [T005 Repository Structure Map](T005_Repository_Map.drawio) — sơ đồ phân tầng.
 7. [T005 Repository Convention — DOCX](deliverables/T005_Repository_Convention.docx) — bản Word để review/bàn giao (được tạo tự động).
-8. [T005 Repository Convention — PDF](deliverables/T005_Repository_Convention.pdf) — bản PDF để đọc/phát hành (được tạo tự động).
+8. [T005 Handover Package — DOCX](deliverables/T005_Handover_Package.docx) — bộ bàn giao tổng hợp (được sinh tự động sau khi merge vào main).\n9. [T005 Handover Package — PDF](deliverables/T005_Handover_Package.pdf) — bản PDF tổng hợp để đọc/phát hành.\n10. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.\n11. [T005 automated validator](scripts/validate_t005_structure.py) — kiểm tra file đặc tả, 8 mã world và bộ mẫu.
 9. [T005 Acceptance Checklist](T005_Acceptance_Checklist.md) — tiêu chí, bài test và hồ sơ nghiệm thu.\n10. [T005 automated validator](scripts/validate_t005_structure.py) — kiểm tra file đặc tả, 8 mã world và bộ mẫu.
 
 ## Phạm vi xác nhận
