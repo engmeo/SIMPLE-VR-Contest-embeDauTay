@@ -18,7 +18,7 @@ required = [
 templates = [
     "README_TASK.md", "README_WORLD.md", "README_PROJECT.md",
     "README_GAMA_MODEL.md", "README_DATASET.md", "README_ASSET.md",
-    "README_TEST.md", "project_registry.example.yml",\n    "external_resources.example.yml",
+    "README_TEST.md", "project_registry.example.yml", "external_resources.example.yml", "project_registry.example.yml",\n    "external_resources.example.yml",
 ]
 errors = []
 for path in required:
