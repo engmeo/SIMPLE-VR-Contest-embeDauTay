@@ -63,7 +63,8 @@ Không có GitHub Actions/CI result được dùng làm bằng chứng cho lần
 
 ## 5. Final self-review
 
-- Commit merge: `6022e37b7c4cddf7d92dcdff92f771e2dd6a93f7`.\n- Pull request: [#4 — T007 toolkit](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/pull/4).
+- Commit merge: `6022e37b7c4cddf7d92dcdff92f771e2dd6a93f7`.
+- Pull request: [#4 — T007 toolkit](https://github.com/engmeo/SIMPLE-VR-Contest-embeDauTay/pull/4).
 - Deliverables: 8 file tài liệu/biểu mẫu/công cụ trong T007.
 - Kết quả script: PASS theo các fixture nêu trên.
 - Lỗi phát hiện: không có lỗi trong smoke test; duplicate ID bị phát hiện đúng.
@@ -71,4 +72,6 @@ Không có GitHub Actions/CI result được dùng làm bằng chứng cho lần
 - Reviewer: assistant — internal documentation/tooling self-review theo yêu cầu của task owner.
 - Quyết định: **PASS WITH LIMITATIONS** cho document/tooling package.
 
-Self-review nội bộ không phải independent scientific review.\n\n**Xác minh sau merge:** cả 9 file thuộc phạm vi T007 đã được fetch lại thành công từ `main` ngày 2026-12-08. Không có GitHub Actions workflow run cho merge commit; kết quả kiểm tra là smoke test cục bộ đã mô tả ở trên.
+Self-review nội bộ không phải independent scientific review.
+
+**Xác minh sau merge:** cả 9 file thuộc phạm vi T007 đã được fetch lại thành công từ `main` ngày 2026-12-08. Không có GitHub Actions workflow run cho merge commit; kết quả kiểm tra là smoke test cục bộ đã mô tả ở trên.
