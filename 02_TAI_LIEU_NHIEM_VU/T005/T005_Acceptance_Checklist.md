@@ -1,66 +1,87 @@
-# T005 — Acceptance Checklist & Validation Record
+# T005 — Checklist nghiệm thu và hồ sơ kiểm chứng
 
-## Thông tin nghiệm thu
+## 1. Thông tin nghiệm thu
 
 | Trường | Giá trị |
 |---|---|
-| Task | T005 — Repository & Folder Convention |
-| Owner | Nguyễn Anh Tuấn |
+| Nhiệm vụ | T005 — Quy chuẩn repository và thư mục |
 | Repository | engmeo/SIMPLE-VR-Contest-embeDauTay |
-| Reviewer | Chưa phân công |
-| Ngày kiểm tra | Chưa thực hiện |
-| Trạng thái tổng | NOT ACCEPTED — cần chạy kiểm thử và bổ sung evidence |
+| Nhánh thay đổi | docs/t005-operational-rebuild |
+| Người phụ trách | Nguyễn Anh Tuấn |
+| Người duyệt | Chưa phân công |
+| Trạng thái | **CHƯA NGHIỆM THU CUỐI CÙNG** |
+| Lý do | Tài liệu và kiểm tra cấu trúc đã bổ sung; chưa có bằng chứng clone sạch do thành viên mới thực hiện, chưa xác minh project GAMA/Unity thực tế. |
 
-> Không đánh dấu PASS chỉ dựa trên việc tài liệu đã được viết. Mỗi tiêu chí phải có bằng chứng hoặc ghi rõ NOT TESTED / BLOCKED.
+> Không đánh dấu PASS nếu chưa có bằng chứng chạy thật. CI kiểm tra tài liệu không thay thế kiểm thử mở project.
 
-## A. Tiêu chí tài liệu
+## 2. Checklist deliverable
 
-| ID | Tiêu chí | Bằng chứng cần có | Trạng thái |
+| ID | Điều kiện | Tài liệu/bằng chứng | Trạng thái |
 |---|---|---|---|
-| AC-01 | Có cây thư mục cấp cao thống nhất và giải thích vai trò | README + folder map | DRAFT |
-| AC-02 | Có vị trí canonical cho tài liệu, GAMA, Unity/XR, GIS/data, asset, integration, QA/release | Bảng folder ownership | DRAFT |
-| AC-03 | Không phá cấu trúc project gốc của Unity/GAMA | Kiểm tra project thực tế và đường dẫn | NOT TESTED |
-| AC-04 | Có naming convention cho task, world, dataset, model, asset, test, branch, commit | Naming policy | DRAFT |
-| AC-05 | Có quy tắc versioning và Git workflow | Version policy | DRAFT |
-| AC-06 | Có phân loại RAW/PROCESSED/DERIVED/ILLUSTRATIVE/EXTERNAL/BUILD | Data policy | DRAFT |
-| AC-07 | Có quy tắc file lớn, LFS/external storage và license | Storage policy | DRAFT |
-| AC-08 | Có quy trình bàn giao truy vết được | Handover fields | DRAFT |
+| D01 | Cây thư mục từ root đến GAMA, Unity, GIS, 3D, XR, integration, QA | Structure Specification | DONE — chuẩn đích |
+| D02 | Có đường dẫn cho đủ 8 thế giới | Bảng world placement | DONE — chuẩn đích |
+| D03 | Cấu trúc GAMA: model/include/experiment/parameter/data ref/output/test | Structure Specification | DONE — chuẩn đích |
+| D04 | Cấu trúc Unity: một project, Assets theo world/module/loại tài nguyên | Structure Specification | DONE — chuẩn đích |
+| D05 | Quy tắc RAW/PROCESSED/DERIVED/ILLUSTRATIVE/EXTERNAL và metadata | Structure Specification + dataset template | DONE — chuẩn đích |
+| D06 | Ma trận vị trí, owner, file nguồn/sinh tự động | Folder Ownership Matrix | DONE |
+| D07 | Naming, version, branch, commit, run ID | Naming & Version Policy | DONE |
+| D08 | Template task/world/project/model/dataset/asset/test | templates/ | DONE — 7 mẫu |
+| D09 | .gitignore có phạm vi cụ thể, không ignore rộng dữ liệu nguồn | .gitignore | DONE — cần review sau khi có project thật |
+| D10 | .gitattributes | .gitattributes | DONE — chưa bật LFS |
+| D11 | Sơ đồ kỹ thuật đủ sâu, phân biệt hiện trạng và chuẩn đích | Draw.io | IN PROGRESS |
+| D12 | Hướng dẫn thành viên mới và trạng thái trung thực | README + checklist | DONE |
 
-## B. Kiểm thử vận hành bắt buộc
+## 3. Kiểm tra tự động tài liệu
 
-| ID | Test | Cách kiểm tra | Kết quả hiện tại |
+| ID | Bài kiểm tra | Cách chạy | Kết quả |
 |---|---|---|---|
-| VT-01 | Clone test | Clone repository vào thư mục sạch; kiểm tra README và các đường dẫn chính | NOT TESTED |
-| VT-02 | Navigation test | Người không tạo file tìm T004 PDF, T005 policy, task register và architecture map theo README | NOT TESTED |
-| VT-03 | New task test | Tạo một task folder thử theo template, có README/deliverable/evidence khi cần | NOT TESTED |
-| VT-04 | Data immutability test | Tạo bản xử lý từ RAW, xác nhận RAW không bị ghi đè và metadata ghi rõ nguồn | NOT TESTED |
-| VT-05 | Naming/version test | Tạo file và branch mẫu; kiểm tra tên, commit message, version, diff | NOT TESTED |
-| VT-06 | Unity project test | Nếu project Unity đã nằm trong repository: mở project bằng Unity Hub, xác nhận Assets/Packages/ProjectSettings và .meta; xác nhận cache không bị track | BLOCKED — cần xác định đường dẫn project |
-| VT-07 | GAMA reproducibility test | Nếu model GAMA đã nằm trong repository: chạy experiment mẫu với parameter/seed đã ghi và xác nhận output traceable | BLOCKED — cần xác định model path và môi trường |
-| VT-08 | Large-file test | Xác nhận file lớn được xử lý theo chính sách LFS/external storage; clone/fetch lấy được binary thật | NOT TESTED |
-| VT-09 | Secret/cache scan | Kiểm tra diff và repository để không có secret, cache hoặc build không chủ đích | NOT TESTED |
+| A01 | File cốt lõi tồn tại | GitHub Actions / validator | PENDING CI |
+| A02 | Đủ 8 world ID | Validator | PENDING CI |
+| A03 | Có đường dẫn GAMA, Unity, GIS, 3D, test | Validator | PENDING CI |
+| A04 | Đủ 7 template và được index | Validator | PENDING CI |
+| A05 | Script chạy trên Python 3 | GitHub Actions | PENDING CI |
 
-## C. Bằng chứng cần lưu
+Lệnh chạy tại thư mục gốc:
+```bash
+python3 02_TAI_LIEU_NHIEM_VU/T005/scripts/validate_t005_structure.py
+```
 
-Lưu evidence trong `02_TAI_LIEU_NHIEM_VU/T005/evidence/` nếu có:
-- Screenshot cây thư mục hoặc output `tree`.
-- Log clone sạch và link test.
-- Kết quả tạo task folder mẫu.
-- Kết quả test data immutability.
-- Kết quả kiểm tra .gitignore, Git LFS và secret scan.
-- Ảnh/log mở Unity project và chạy GAMA experiment nếu các project đã có mặt trong repository.
-- Reviewer, ngày review và commit SHA nghiệm thu.
+## 4. Kiểm thử vận hành bắt buộc
 
-Không lưu screenshot giả lập hoặc log không phản ánh lần chạy thật.
+| ID | Test | Cách thực hiện | Trạng thái |
+|---|---|---|---|
+| V01 | Clone sạch | Clone repository vào thư mục mới, không dùng working copy cũ | NOT TESTED |
+| V02 | Navigation | Nhân sự chưa tham gia T005 tìm T004, T005, task register, architecture map theo README | NOT TESTED |
+| V03 | Task template | Sao chép README_TASK, tạo task thử ở nhánh riêng, điền và kiểm tra liên kết | NOT TESTED |
+| V04 | World placement | Dùng bảng world placement để định vị đúng AQUA và TERRA, đối chiếu các world còn lại | NOT TESTED |
+| V05 | RAW immutability | Tạo bản processed từ dữ liệu thử, xác nhận RAW không đổi checksum | NOT TESTED |
+| V06 | Dataset provenance | Kiểm tra source, license, CRS/EPSG, units, thời gian, checksum, pipeline | NOT TESTED |
+| V07 | GAMA | Khi model có mặt: mở bằng GAMA, chạy experiment, lưu seed/parameters/commit/run metadata | BLOCKED — chưa xác định project thực tế |
+| V08 | Unity | Khi project có mặt: mở Unity Hub, kiểm tra Assets/Packages/ProjectSettings và .meta | BLOCKED — chưa xác định project thực tế |
+| V09 | LFS/external | Khi có file lớn: xác nhận quota/quyền và clone/fetch binary thật | BLOCKED — chưa phê duyệt LFS/kho ngoài |
+| V10 | Secret/cache | Quét secret và xác nhận cache/build không bị track | NOT TESTED |
+| V11 | Người mới sử dụng | Nhờ thành viên không viết quy chuẩn tự tìm file và tạo hồ sơ từ template | NOT TESTED |
 
-## D. Điều kiện kết luận
+## 5. Bằng chứng cần lưu
 
-- **PASS:** AC-01 đến AC-08 được đáp ứng; các test áp dụng được chạy và có evidence; các mục BLOCKED/NOT TESTED được giải quyết hoặc được chấp thuận rõ ràng bởi reviewer.
-- **CONDITIONAL PASS:** quy chuẩn tài liệu đạt, nhưng một số kiểm thử project chưa thể chạy do project chưa được đưa vào repository; phải ghi rõ phạm vi chưa xác minh và người chấp thuận.
-- **FAIL:** có đường dẫn mơ hồ/trùng nguồn, quy tắc xung đột, dữ liệu gốc có nguy cơ bị ghi đè, project gốc bị phá cấu trúc hoặc không thể truy xuất phiên bản.
+Lưu trong `02_TAI_LIEU_NHIEM_VU/T005/evidence/`:
+- `clone-test.md`: ngày, máy/OS, commit SHA, lệnh clone, kết quả.
+- `navigation-test.md`: người thử, nhiệm vụ tìm kiếm, thời gian, lỗi tìm đường dẫn.
+- `template-test.md`: task thử và các template đã dùng.
+- `data-integrity.md`: checksum trước/sau, dataset ID, pipeline.
+- `gama-test.md`, `unity-test.md`: chỉ tạo khi project thật đã được cung cấp và mở/chạy.
+- `ci-validation.md`: URL workflow, commit SHA, kết luận.
+- Screenshot/log phải có ngữ cảnh, ngày chạy và không chứa credential.
 
-## E. Validation record
+## 6. Quy tắc kết luận
 
-| Date | Commit SHA | Test | Result | Evidence | Reviewer |
+- **PASS:** toàn bộ D01–D12 hoàn thành; kiểm tra tự động xanh; V01–V06, V10–V11 có evidence; V07–V09 được thực hiện nếu project/kho tương ứng tồn tại và đã được nhóm đưa vào phạm vi.
+- **CONDITIONAL PASS:** tài liệu/CI/navigation đạt; GAMA/Unity hoặc LFS chưa thể kiểm tra vì project/kho chưa được cung cấp; reviewer chấp thuận rõ giới hạn.
+- **FAIL:** đường dẫn mâu thuẫn, có nhiều nơi canonical, RAW có nguy cơ bị ghi đè, mẫu không dùng được, hoặc thành viên mới không thể định vị tài nguyên.
+
+## 7. Validation record
+
+| Ngày | Commit SHA | Kiểm tra | Kết quả | Evidence | Reviewer |
 |---|---|---|---|---|---|
-| Chưa thực hiện | — | — | NOT TESTED | — | — |
+| Chưa ghi nhận | — | — | NOT TESTED | — | — |
+
