@@ -62,7 +62,7 @@ Có thể đóng T007 ở cấp document/tooling package sau khi tất cả deli
 
 ### Tài liệu mới
 - `T007_Standards_References_Mapping.md`: mapping W3C PROV, DCMI, FAIR, DataCite, ISO 19115-1, ISO 19157-1, JCGM GUM, Creative Commons và SPDX với giới hạn áp dụng.
-- `T007_Data_Source_Discovery_Register.md`: nguồn ứng viên ban đầu cho AQUA, GAIA, TERRA, ATMOS, INFERNO và ENERGIA; NOVA/OMEGA chờ định nghĩa world trong T006.
+- `T007_Data_Source_Discovery_Register.md`: nguồn ứng viên ban đầu cho AQUA, GAIA, TERRA, ATMOS, INFERNO và ENERGIA; NOVA có một GHSL candidate lead chỉ dựa trên ví dụ minh họa đô thị trong T002; cần xác nhận phạm vi chính thức. OMEGA vẫn chờ định nghĩa world trong T006.
 
 ### Thay đổi schema/tooling
 - Data Register bổ sung các trường quality assessment, representativeness, uncertainty components/method, license evidence, legal review, reviewer và review evidence.
