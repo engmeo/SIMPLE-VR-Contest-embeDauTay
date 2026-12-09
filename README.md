@@ -13,16 +13,17 @@
 6. [T006 — Đặc tả khoa học tám thế giới](02_TAI_LIEU_NHIEM_VU/T006/SCIENTIFIC_SPECIFICATIONS/README.md)
 7. [T007 — Dataset Catalog](02_TAI_LIEU_NHIEM_VU/T007/DATASET_CATALOG/README.md)
 8. [T007 — Data Access & Integration Architecture](02_TAI_LIEU_NHIEM_VU/T007/DATA_ARCHITECTURE/README.md)
+9. [T009 — World State Data Dictionary](02_TAI_LIEU_NHIEM_VU/T009/README.md)
 
 ## Các thế giới
 | World | Chủ đề |
 |---|---|
-| AQUA | Nước, lưu vực và hệ sinh thái thủy sinh |
+| AQUA | Ô nhiễm nước, vi nhựa và hệ sinh thái thủy sinh |
 | GAIA | Hệ sinh thái, sinh cảnh và đa dạng sinh học |
 | TERRA | Đất, địa hình, thấm và xói mòn |
 | NOVA | Đô thị, ngập và phơi nhiễm |
 | ATMOS | Khí tượng, khí hậu và chất lượng không khí |
-| INFERNO | Nguy cơ cháy, lan truyền và hậu quả |
+| INFERNO | THE CHANGING CLIMATE — biến đổi khí hậu, nhiệt độ, hạn hán, băng tan và kịch bản khí hậu dài hạn |
 | OMEGA | Vật liệu, chất thải và chu trình tài nguyên |
 | ENERGIA | Hệ thống điện và chuyển dịch năng lượng |
 
