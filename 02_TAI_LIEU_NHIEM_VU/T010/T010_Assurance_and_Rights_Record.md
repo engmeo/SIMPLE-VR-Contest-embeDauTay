@@ -1,6 +1,6 @@
 # T010 — Cross-world Interface Assurance & Rights Record
 
-**Status:** STRUCTURAL CI PASS / NO INTERFACE APPROVED
+**Status:** STRUCTURAL CI PASS / TERRA→AQUA CANDIDATE CROSS-REFERENCED / NO INTERFACE APPROVED
 
 ## Delivered
 - Cross-world Interface Specification with lifecycle, producer/consumer, causal mechanism, unit/dimension, time, space, provenance, uncertainty, versioning and failure behavior.
@@ -9,10 +9,10 @@
 - Structural validator, unit test and GitHub Actions workflow.
 
 ## Verification evidence
-GitHub Actions run 48264858407 passed the structural validator and unit tests. This checks JSON parseability, schema draft declaration, template structure, candidate register fields, unique link IDs and active-link ID requirements. It is not a complete JSON Schema conformance test or a scientific/runtime test.
+GitHub Actions run 48273773853 passed the T009 cross-reference validator and unit tests. This checks JSON parseability, schema draft declaration, template structure, candidate register fields, unique link IDs and active-link ID requirements. It is not a complete JSON Schema conformance test or a scientific/runtime test.
 
 ## Candidate link status
-TERRA → AQUA sediment transfer remains PROPOSED. T009 has a TERRA sediment outlet-load producer candidate but no canonical AQUA receiving sediment-load variable. Mission inclusion, outlet-to-reach mapping, period alignment, transport/retention and uncertainty propagation remain unresolved. The contract explicitly prohibits mapping sediment mass to discharge, water level or microplastic concentration.
+TERRA → AQUA sediment transfer remains PROPOSED. T009 now has AQUA.SEDIMENT.RECEIVED_MASS (t/event or t/period) paired with TERRA.SEDIMENT.OUTLET_LOAD (t/event or t/period). Both are mass, not concentration or flow. The validator confirms both IDs exist in the correct worlds. Mission inclusion, receiving-boundary identity, exact event alignment, sediment routing/retention and uncertainty propagation remain unresolved. The contract explicitly prohibits mapping sediment mass to discharge, water level or microplastic concentration.
 
 No cross-world link is APPROVED, IMPLEMENTED or VERIFIED.
 
