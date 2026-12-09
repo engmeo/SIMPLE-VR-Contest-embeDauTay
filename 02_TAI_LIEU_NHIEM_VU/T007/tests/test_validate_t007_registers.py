@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 TASK_DIR = ROOT / "02_TAI_LIEU_NHIEM_VU" / "T007"
 VALIDATOR = TASK_DIR / "scripts" / "validate_t007_registers.py"
 
