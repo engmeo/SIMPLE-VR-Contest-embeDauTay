@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T009 Canonical Variable Dictionary Record",
+  "description": "Validates one T009 dictionary record only. It is not the runtime World State/event/intervention/cross-world payload schema; those are T110 deliverables.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["variable_id","variable_name","world_id","semantic_role","definition","data_type","unit","quantity_kind","temporal_support","update_frequency","spatial_support","reference_requirements","evidence_class","uncertainty_status","missing_policy","validation_rule","status","owner_role","reviewer_role"],
+  "properties": {
+    "variable_id": {"type":"string","pattern":"^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$"},
+    "variable_name": {"type":"string","pattern":"^[a-z][a-z0-9_]*$"},
+    "world_id": {"enum":["AQUA","GAIA","TERRA","NOVA","ATMOS","INFERNO","OMEGA","ENERGIA"]},
+    "semantic_role": {"type":"string","pattern":"^(INPUT|STATE|OUTPUT)(\\|(INPUT|STATE|OUTPUT))*$"},
+    "definition": {"type":"string","minLength":10},
+    "data_type": {"enum":["number","integer","string","boolean","array","object"]},
+    "unit": {"type":"string","minLength":1},
+    "quantity_kind": {"type":"string","minLength":1},
+    "allowed_min": {"type":["number","null"]},
+    "allowed_max": {"type":["number","null"]},
+    "temporal_support": {"type":"string","minLength":1},
+    "update_frequency": {"type":"string","minLength":1},
+    "spatial_support": {"type":"string","minLength":1},
+    "reference_requirements": {"type":"string","minLength":1},
+    "evidence_class": {"type":"string","minLength":1},
+    "source_data_ids": {"type":["string","null"]},
+    "uncertainty_status": {"enum":["REPORTED","NOT_REPORTED","NOT_ASSESSED","NOT_APPLICABLE"]},
+    "missing_policy": {"type":"string","minLength":1},
+    "validation_rule": {"type":"string","minLength":1},
+    "status": {"enum":["PROPOSED","IN_REVIEW","APPROVED","DEPRECATED"]},
+    "owner_role": {"type":"string","minLength":1},
+    "reviewer_role": {"type":"string","minLength":1},
+    "notes": {"type":["string","null"]}
+  }
+}
