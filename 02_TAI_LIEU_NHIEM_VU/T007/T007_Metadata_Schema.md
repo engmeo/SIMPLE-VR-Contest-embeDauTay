@@ -96,3 +96,32 @@ Với ILLUSTRATIVE, source_url_or_doi có thể để trống nếu giá trị d
 ## 5. Cảnh báo
 
 Metadata đầy đủ không tự chứng minh dữ liệu chính xác. Script kiểm tra cấu trúc không thể thay thế kiểm tra nguồn, license, phép đo, đơn vị, mô hình hoặc review khoa học.
+
+
+## 6. Metadata mở rộng cho chất lượng, uncertainty và quyền sử dụng
+
+Các trường sau được thêm vào cuối Data Register từ phiên bản 1.1.0. Đây là **phần mở rộng nội bộ** để giúp review có bằng chứng; không phải tuyên bố các trường này có tên/cấu trúc giống hệt ISO hoặc DataCite.
+
+| Trường | Bắt buộc | Ý nghĩa / quy tắc |
+|---|---|---|
+| quality_assessment_status | Có | ASSESSED, NOT_ASSESSED hoặc NOT_APPLICABLE. APPROVED cần ASSESSED hoặc NOT_APPLICABLE kèm lý do. |
+| quality_assessment_method | Khi ASSESSED | Phương pháp, phép kiểm tra, tiêu chí và kết quả/đường dẫn báo cáo. |
+| representativeness_assessment | Có | Đánh giá dữ liệu có đại diện cho địa điểm, thời gian, quần thể/hệ thống và mục đích sử dụng không; có thể ghi NOT_ASSESSED kèm lý do khi chưa review. |
+| uncertainty_components | Có | Các thành phần uncertainty đã biết: measurement, sampling, parameter, model structure, scenario, spatial/temporal representativeness hoặc NOT_REPORTED/NOT_ASSESSED. |
+| uncertainty_method | Có | Phương pháp/nguồn định lượng hoặc giải thích vì sao chưa đánh giá/chưa được báo cáo. |
+| license_evidence_url | Có trừ ILLUSTRATIVE tự tạo | Liên kết tới điều khoản áp dụng cụ thể hoặc bằng chứng rights statement; không thay thế review pháp lý. |
+| legal_review_status | Có | PENDING_REVIEW, REVIEWED_COMPATIBLE, REVIEWED_INCOMPATIBLE, NOT_APPLICABLE. Chỉ ghi compatible khi có bằng chứng review. |
+| reviewer | Khi IN_REVIEW/APPROVED | Người review; khác owner/author nếu yêu cầu independent review. |
+| review_evidence_url | Khi IN_REVIEW/APPROVED | Link biên bản, issue, checklist hoặc artifact review. |
+
+### 6.1. Điều kiện diễn giải
+
+- quality_assessment_status=ASSESSED không có nghĩa dữ liệu đạt chất lượng cho mọi mục đích; phải nêu tiêu chí và scope.
+- representativeness_assessment phải nói rõ đại diện cho đâu/khi nào/đối tượng nào. Dataset toàn cầu không mặc nhiên đại diện tốt cho một địa điểm cụ thể.
+- uncertainty_components phải tách uncertainty phép đo khỏi uncertainty mô hình/kịch bản khi có thể.
+- legal_review_status=REVIEWED_COMPATIBLE chỉ áp dụng cho cách sử dụng cụ thể, không phải giấy phép phổ quát.
+- review_evidence_url có thể trỏ tới tài liệu nội bộ; không được tạo URL giả.
+
+## 7. Liên hệ tiêu chuẩn
+
+Xem [Standards & References Mapping](T007_Standards_References_Mapping.md) để biết nguồn tham chiếu, phạm vi và giới hạn. Metadata đầy đủ vẫn không tự chứng minh độ chính xác hay tính hợp pháp của dataset.
