@@ -1,42 +1,32 @@
 # T110 — World JSON Schema
 
-## 1. Thông tin và yêu cầu gốc
-| Nhóm | Data/Backend – Dữ liệu & kết nối |
-| Owner | Chưa ghi |
-| Trạng thái | Chưa hoàn thành |
-| Đầu ra | JSON Schema Repository |
+**Status:** SCHEMA BASELINE IMPLEMENTED / RUNTIME ADAPTERS NOT IMPLEMENTED
 
-**Mô tả gốc:** Xây JSON schema cho state, event, intervention và cross-world variables. Định nghĩa required fields, types, units và version.
+## 1. Yêu cầu
+T110 tạo JSON Schema cho World State, domain event, intervention request/result, cross-world message, session/handshake/control và error response. Mỗi message có version, required fields, types, units/semantic references và validation rules.
 
-**Nghiệm thu gốc:** Có version, required fields, units và validation rules. Payload sai cấu trúc có thể bị phát hiện.
+## 2. Deliverables
+- `schemas/common-envelope.schema.json`
+- `schemas/world-state.schema.json`
+- `schemas/domain-event.schema.json`
+- `schemas/intervention.schema.json`
+- `schemas/cross-world-message.schema.json`
+- `schemas/session-control.schema.json`
+- `schemas/error-response.schema.json`
+- `T110_SCHEMA_CATALOG.md`
+- `validate_t110_schemas.py`, `test_t110_schemas.py`, `requirements.txt`
 
-## 2. JSON Schema là gì?
-JSON là định dạng trao đổi dữ liệu dạng key/value và array. JSON Schema là bộ quy tắc mô tả cấu trúc hợp lệ của một JSON payload: trường nào bắt buộc, kiểu dữ liệu, miền giá trị, enum và cấu trúc lồng nhau. Nó giúp producer và consumer hiểu cùng một hợp đồng.
+## 3. Quy tắc thiết kế
+1. JSON Schema Draft 2020-12.
+2. Mỗi message phân biệt simulation clock với wall-clock timestamp.
+3. World State variable record tham chiếu canonical T009 variable ID, unit, temporal/spatial support, evidence/provenance, uncertainty và quality.
+4. Null không phải zero; null value bắt buộc có missing_reason.
+5. Cross-world payload phải mang T010 link ID/version, producer/consumer, variable ID, unit, temporal/spatial mapping và provenance.
+6. Schema chỉ xác nhận cấu trúc; runtime policy vẫn phải kiểm tra T009 status, T010 approval, đơn vị, miền giá trị và quyền điều khiển.
 
-## 3. Nhóm schema cần có
-World state; event; player action; intervention request/result; cross-world message; error response; handshake/session status. Không cần một schema khổng lồ cho mọi loại message nếu cấu trúc và vòng đời khác nhau.
+## 4. Kiểm chứng
+CI chạy Draft 2020-12 schema checks, kiểm tra local references và positive/negative fixtures. Lệnh local xem trong T110_SCHEMA_CATALOG.md.
 
-## 4. Trường cần quy định
-schema_version; message_id; session_id; world_id; message_type; simulation_time/tick; variable_id; value; unit; spatial reference/location; provenance class; uncertainty; payload; error code. Required fields và optional fields phải rõ; null khác missing.
-
-## 5. Quy trình
-1. Lấy canonical variables từ T009 và interface T010.
-2. Liệt kê message types và consumer.
-3. Định nghĩa required fields, data types, enums, formats và units.
-4. Định nghĩa constraints: min/max, pattern, array length, nested object.
-5. Thiết kế versioning; breaking changes tăng major version và có migration note.
-6. Tạo valid/invalid example payload.
-7. Chạy validator và test lỗi thiếu field, sai type, sai unit metadata và version không hỗ trợ.
-8. Gắn schema version vào message; không validate bằng cách chỉ parse JSON.
-9. Tài liệu hóa compatibility matrix.
-
-## 6. Tiêu chí nghiệm thu
-- [ ] Có schema cho state/event/intervention/cross-world message.
-- [ ] Có required fields, types, units và version.
-- [ ] Có validation rules.
-- [ ] Có valid/invalid test payload.
-- [ ] Payload sai cấu trúc bị phát hiện có lỗi rõ.
-- [ ] Có versioning/compatibility policy.
-
-## 7. Phụ thuộc
-T009 data dictionary và T010 protocol; được dùng bởi T111–T113, GAMA, WebPlatform và Unity.
+## 5. Ranh giới nghiệm thu
+**Đã có:** machine-readable schema baseline và automated structural tests.  
+**Chưa có:** T111–T113 adapters, kết nối GAMA/WebPlatform/Unity thật, security/performance/recovery test, scientific/domain sign-off. Không coi T110 schema PASS là runtime integration PASS.
