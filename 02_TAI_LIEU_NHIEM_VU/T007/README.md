@@ -1,7 +1,7 @@
 # T007 — Nguồn gốc dữ liệu và sổ đăng ký giả định
 
 **Tên tiếng Anh:** Data Provenance & Assumption Register  
-**Phiên bản bộ tài liệu:** 1.1.0  
+**Phiên bản bộ tài liệu:** 1.2.0  
 **Phạm vi:** Nền tảng dữ liệu dùng chung cho toàn dự án  
 **Trạng thái:** Hoàn thành bộ quy tắc và biểu mẫu; chưa có nghĩa là mọi dataset/giả định của tám thế giới đã được nhập.
 
@@ -25,6 +25,9 @@ Nếu không trả lời được, không được trình bày con số đó nh�
 10. [GitHub Actions validation workflow](../../.github/workflows/t007-validation.yml).
 11. [Mapping tiêu chuẩn và tài liệu tham chiếu](T007_Standards_References_Mapping.md).
 12. [Danh mục khám phá nguồn dữ liệu ứng viên](T007_Data_Source_Discovery_Register.md).
+13. [Dataset Catalog — hướng dẫn theo tám thế giới](DATASET_CATALOG/README.md).
+14. [Dataset Acquisition Checklist](DATASET_CATALOG/DATASET_ACQUISITION_CHECKLIST.md).
+15. [Dataset Catalog Status](DATASET_CATALOG/DATASET_CATALOG_STATUS.md).
 
 ## 3. Năm nhãn bằng chứng
 
@@ -52,7 +55,7 @@ Hai file CSV là biểu mẫu trống để sao chép và điền. Không ghi d�
 
 T007 hiện có mapping giữa các trường/quy tắc nội bộ với W3C PROV, Dublin Core, FAIR, DataCite, ISO 19115-1, ISO 19157-1, JCGM GUM và tài liệu license liên quan. Xem [Standards & References Mapping](T007_Standards_References_Mapping.md). Đây là mapping thiết kế, không phải chứng nhận tuân thủ toàn bộ tiêu chuẩn.
 
-Danh mục nguồn ứng viên theo world được ghi tại [Data Source Discovery Register](T007_Data_Source_Discovery_Register.md). Các mục trong đó mới là đầu mối tìm kiếm; chưa phải dataset đã được tải, kiểm tra và phê duyệt. Phạm vi NOVA và OMEGA chưa được định nghĩa chính thức trong T006. Vì T002 có ví dụ minh họa về phát triển đô thị tại NOVA, T007 ghi nhận GHSL như một đầu mối khám phá rất sơ bộ, không phải xác nhận chủ đề hay dataset đã chọn. OMEGA vẫn chưa có nguồn ứng viên chuyên ngành.
+Danh mục nguồn ứng viên theo world được ghi tại [Data Source Discovery Register](T007_Data_Source_Discovery_Register.md); phần giải thích dataset, mục đích sử dụng, giới hạn và hướng dẫn thu thập được tổ chức trong [Dataset Catalog](DATASET_CATALOG/README.md). Các mục trong đó mới là đầu mối tìm kiếm; chưa phải dataset đã được tải, kiểm tra và phê duyệt. Phạm vi NOVA và OMEGA chưa được định nghĩa chính thức trong T006. Vì T002 có ví dụ minh họa về phát triển đô thị tại NOVA, T007 ghi nhận GHSL như một đầu mối khám phá rất sơ bộ, không phải xác nhận chủ đề hay dataset đã chọn. OMEGA vẫn chưa có nguồn ứng viên chuyên ngành.
 
 ## 6. Phạm vi và giới hạn
 
@@ -76,4 +79,4 @@ Mọi bản ghi thực tế cần được thành viên phụ trách dữ liệu
 Bộ tài liệu và biểu mẫu T007 có thể được nghiệm thu ở cấp **documentation/tooling package** sau khi checklist và script kiểm tra đạt. Không được suy diễn điều đó thành “mọi dữ liệu dự án đã có nguồn” hoặc “mọi giả định đã được chuyên gia phê duyệt”.
 
 
-**Trạng thái phiên bản 1.1.0 (2026-12-09):** đã bổ sung mapping tham chiếu và danh mục nguồn ứng viên; vẫn chưa có dataset dự án được nhập và phê duyệt cho tám world.
+**Trạng thái phiên bản 1.2.0 (2026-12-09):** bổ sung Dataset Catalog với hồ sơ giải thích nguồn dữ liệu cho tám world và checklist thu thập. Đây là gói discovery/acquisition planning; chưa có tuyên bố rằng các file dữ liệu thô đã được tải, kiểm tra hoặc phê duyệt.
