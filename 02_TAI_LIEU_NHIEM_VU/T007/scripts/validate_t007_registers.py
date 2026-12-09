@@ -146,7 +146,7 @@ def validate_data(rows: list[dict[str, str]], result: Validation) -> None:
             result.error(f"Data Register {record_id}: quality_assessment_status không hợp lệ: {quality_status}.")
         if legal_status not in LEGAL_REVIEW_STATUSES:
             result.error(f"Data Register {record_id}: legal_review_status không hợp lệ: {legal_status}.")
-        if quality_status == "ASSESSED":
+        if quality_status in {"ASSESSED", "NOT_APPLICABLE"}:
             require_fields(row, ["quality_assessment_method"], "Data Register", record_id, result)
         if legal_status == "REVIEWED_COMPATIBLE":
             require_fields(row, ["license_evidence_url"], "Data Register", record_id, result)
@@ -154,10 +154,10 @@ def validate_data(rows: list[dict[str, str]], result: Validation) -> None:
             require_fields(row, ["reviewer", "review_evidence_url"], "Data Register", record_id, result)
             if quality_status == "NOT_ASSESSED":
                 result.error(f"Data Register {record_id}: APPROVED không được để quality_assessment_status=NOT_ASSESSED.")
-            if legal_status == "PENDING_REVIEW":
-                result.error(f"Data Register {record_id}: APPROVED nhưng legal review vẫn PENDING_REVIEW.")
+            if legal_status in {"PENDING_REVIEW", "REVIEWED_INCOMPATIBLE"}:
+                result.error(f"Data Register {record_id}: APPROVED nhưng legal review chưa cho phép sử dụng: {legal_status}.")
             if not row.get("representativeness_assessment", "").strip():
-                result.error(f"Data Register {record_id}: APPROVED cần representativeness_assessment.");
+                result.error(f"Data Register {record_id}: APPROVED cần representativeness_assessment.")
         if evidence_class == "OBSERVED":
             require_fields(row, ["publisher_or_author", "source_url_or_doi",
                                  "collection_method"], "Data Register", record_id, result)
