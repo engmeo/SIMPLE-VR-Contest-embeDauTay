@@ -1,0 +1,35 @@
+name: T009 dictionary validation
+
+on:
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T009/**"
+      - ".github/workflows/t009-dictionary-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T009/**"
+      - ".github/workflows/t009-dictionary-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-t009:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Parse JSON Schema
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T009
+        run: python -m json.tool T009_Dictionary_Record_Schema.json
+      - name: Run dictionary validator
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T009
+        run: python validate_t009_dictionary.py
+      - name: Run unit tests
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T009
+        run: python -m unittest -v
