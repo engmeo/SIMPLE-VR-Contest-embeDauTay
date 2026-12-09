@@ -1,0 +1,32 @@
+name: T110 runtime schema validation
+
+on:
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T110/**"
+      - ".github/workflows/t110-schema-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T110/**"
+      - ".github/workflows/t110-schema-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-t110:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install schema validator
+        run: python -m pip install -r 02_TAI_LIEU_NHIEM_VU/T110/requirements.txt
+      - name: Validate schemas and references
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T110
+        run: python validate_t110_schemas.py
+      - name: Run positive and negative fixtures
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T110
+        run: python -m unittest -v

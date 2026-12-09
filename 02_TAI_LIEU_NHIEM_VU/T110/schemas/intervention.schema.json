@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nexus/t110/intervention.schema.json",
+  "title": "NEXUS Intervention Request/Result Message",
+  "allOf": [
+    {
+      "$ref": "common-envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "message_type": {
+      "enum": [
+        "intervention_request",
+        "intervention_result"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intervention_id",
+        "action_id",
+        "status"
+      ],
+      "properties": {
+        "intervention_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "REQUESTED",
+            "ACCEPTED",
+            "REJECTED",
+            "APPLIED",
+            "FAILED"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "target_tick": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "applied_tick": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "result": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "reason_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
