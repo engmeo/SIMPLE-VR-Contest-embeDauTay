@@ -10,7 +10,7 @@ ROOT = Path(__file__).parent
 T009 = ROOT.parent / "T009" / "T009_World_State_Data_Dictionary.csv"
 WORLDS = {"AQUA", "GAIA", "TERRA", "NOVA", "ATMOS", "INFERNO", "OMEGA", "ENERGIA"}
 STATUSES = {"PROPOSED", "IN_REVIEW", "APPROVED", "IMPLEMENTED", "VERIFIED", "DEPRECATED"}
-ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$")
+ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\.[A-Z0-9_]+\.[A-Z0-9_]+$")
 
 
 def validate_link_rows(rows, dictionary_rows):
@@ -102,7 +102,7 @@ def validate():
 if __name__ == "__main__":
     problems = validate()
     if problems:
-        print("\\n".join("ERROR: " + item for item in problems))
+        print("\n".join("ERROR: " + item for item in problems))
         sys.exit(1)
     print("PASS: T010 contracts are structurally consistent and cross-referenced to T009.")
     print("LIMIT: This does not establish causal, scientific, legal, or runtime approval.")
