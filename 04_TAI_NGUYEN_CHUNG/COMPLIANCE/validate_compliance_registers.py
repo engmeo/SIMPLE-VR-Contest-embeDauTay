@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 SPECS = {
-    "GATE_ASSURANCE_MATRIX.csv": ({"gate_id","task_or_gate","overall_assessment","blocking_actions"}, "gate_id", {"G-T004","G-T005","G-T006","G-T007","G-T009","G-T010","G-T011"}),
+    "GATE_ASSURANCE_MATRIX.csv": ({"gate_id","task_or_gate","overall_assessment","blocking_actions"}, "gate_id", {"G-T004","G-T005","G-T006","G-T007","G-T008","G-T009","G-T010","G-T011"}),
     "RIGHTS_AND_LICENSE_REGISTER.csv": ({"record_id","scope_or_artifact_class","license_or_terms","review_status","decision_or_action"}, "record_id", {f"LIC-{i:03d}" for i in range(1,10)}),
     "STANDARDS_REGISTER.csv": ({"ref_id","reference_or_standard","where_used","implementation_level","conformance_status","certification_status"}, "ref_id", {f"STD-{i:02d}" for i in range(1,18)}),
 }
@@ -36,9 +36,7 @@ def validate():
         for line, row in enumerate(rows, 2):
             if not row.get(id_column, "").strip():
                 errors.append(f"{filename}:{line}: blank {id_column}")
-    for filename in (
-        "README.md", "EVIDENCE_INDEX.md", "PR11_CORRECTIVE_ACTION_REGISTER.md"
-    ):
+    for filename in ("README.md", "EVIDENCE_INDEX.md", "PR11_CORRECTIVE_ACTION_REGISTER.md"):
         if not (ROOT / filename).is_file():
             errors.append(f"Missing required compliance document: {filename}")
     return errors
