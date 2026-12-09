@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nexus/t110/cross-world-message.schema.json",
+  "title": "NEXUS Cross-world Message",
+  "allOf": [
+    {
+      "$ref": "common-envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "message_type": {
+      "const": "cross_world"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "link_id",
+        "contract_version",
+        "producer_world",
+        "consumer_world",
+        "variable_id",
+        "value",
+        "unit",
+        "temporal_mapping",
+        "spatial_mapping",
+        "provenance"
+      ],
+      "properties": {
+        "link_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "producer_world": {
+          "enum": [
+            "AQUA",
+            "GAIA",
+            "TERRA",
+            "NOVA",
+            "ATMOS",
+            "INFERNO",
+            "OMEGA",
+            "ENERGIA"
+          ]
+        },
+        "consumer_world": {
+          "enum": [
+            "AQUA",
+            "GAIA",
+            "TERRA",
+            "NOVA",
+            "ATMOS",
+            "INFERNO",
+            "OMEGA",
+            "ENERGIA"
+          ]
+        },
+        "variable_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$"
+        },
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal_mapping": {
+          "type": "object",
+          "required": [
+            "source_interval",
+            "target_interval",
+            "aggregation"
+          ],
+          "properties": {
+            "source_interval": {
+              "type": "string"
+            },
+            "target_interval": {
+              "type": "string"
+            },
+            "aggregation": {
+              "type": "string"
+            }
+          }
+        },
+        "spatial_mapping": {
+          "type": "object",
+          "required": [
+            "source_support",
+            "target_support",
+            "method"
+          ],
+          "properties": {
+            "source_support": {
+              "type": "string"
+            },
+            "target_support": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "crs": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "required": [
+            "evidence_class",
+            "data_ids",
+            "assumption_ids",
+            "uncertainty_status"
+          ],
+          "properties": {
+            "evidence_class": {
+              "enum": [
+                "OBSERVED",
+                "MODEL_OUTPUT",
+                "DERIVED",
+                "ASSUMPTION",
+                "ILLUSTRATIVE"
+              ]
+            },
+            "data_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assumption_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "uncertainty_status": {
+              "enum": [
+                "REPORTED",
+                "NOT_REPORTED",
+                "NOT_ASSESSED",
+                "NOT_APPLICABLE"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
