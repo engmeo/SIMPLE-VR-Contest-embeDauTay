@@ -1,7 +1,7 @@
 # Project Assurance, Standards & Licensing Register
 
 **Document set:** ASSURANCE-001  
-**Revision:** 1.1.0-draft  
+**Revision:** 1.1.1-draft  
 **Assessment date:** 2026-12-09  
 **Status:** Internal evidence-based assessment; not certification, legal opinion or independent audit.
 
@@ -24,7 +24,7 @@ This register consolidates evidence for T004–T007 and T009–T011. A merged PR
 | Gate | Evidence-backed state | Achieved | Blocking gaps |
 |---|---|---|---|
 | T004 Architecture | DOCUMENTED | Architecture v3 Markdown/DOCX/PDF/Draw.io; component boundaries, data flows, risks and release gates | No full end-to-end runtime evidence; deployment/version matrix and independent architecture review pending |
-| T005 Repository convention | STRUCTURALLY_VERIFIED within scoped checks; self-review | Naming, folder ownership, templates, paths, Draw.io, internal links, asset registry and recorded CI | Independent onboarding, real RAW immutability, LFS storage, specialist security scan and GAMA/Unity runtime not verified |
+| T005 Repository convention | STRUCTURALLY_VERIFIED within scoped checks; self-review | Naming, folder ownership, templates, paths, Draw.io, internal links, asset registry and CI; PR #19 fixed handover relative links, CI run 48266252607 passed | Independent onboarding, real RAW immutability, LFS storage, specialist security scan and GAMA/Unity runtime not verified |
 | T006 Scientific dossiers | CONCEPT-ALIGNED DOCUMENTATION BASELINE | PR #14 corrected INFERNO, AQUA and root README scope; OMEGA explicitly provisional | Domain-expert sign-off, mission traceability, selected data, calibration and validation pending |
 | T007 Data provenance/catalog/lab | STRUCTURALLY_VERIFIED TOOLING ONLY | Provenance policy/schema, source discovery, 29 candidate datasets, Dataset Lab, synthetic demo and CI | Candidate ≠ acquired/approved dataset; product-level legal clearance, real-data QA, domain sign-off and deployed adapters pending |
 | T009 World State dictionary | STRUCTURALLY_VERIFIED for current checks; DRAFT | 23 proposed variables, normalized-record JSON Schema, CSV validator, 8 unit tests and CI run 48265435414 | All variables PROPOSED; domain review, source binding, complete mission coverage and runtime schema pending |
