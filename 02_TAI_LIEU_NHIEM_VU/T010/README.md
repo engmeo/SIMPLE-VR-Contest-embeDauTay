@@ -1,6 +1,6 @@
 # T010 — Cross-world Protocol
 
-**Version:** 0.1.0 | **Status:** DRAFT / CAUSAL REVIEW REQUIRED
+**Version:** 0.1.1 | **Status:** SEMANTICALLY CROSS-REFERENCED / CAUSAL REVIEW REQUIRED
 
 ## Đầu ra
 - T010_Cross_World_Interface_Specification.md: giao thức, lifecycle, unit/time/space mapping, provenance, uncertainty và failure behavior.
