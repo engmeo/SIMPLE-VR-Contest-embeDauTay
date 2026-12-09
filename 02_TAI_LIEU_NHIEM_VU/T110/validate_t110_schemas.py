@@ -8,7 +8,7 @@ from referencing import Registry, Resource
 
 ROOT = Path(__file__).parent
 SCHEMA_DIR = ROOT / "schemas"
-NAMES = ["common-envelope", "world-state", "domain-event", "intervention", "cross-world-message"]
+NAMES = ["common-envelope", "world-state", "domain-event", "intervention", "cross-world-message", "session-control", "error-response"]
 BASE_URI = "https://example.invalid/nexus/t110/"
 
 
@@ -34,15 +34,17 @@ def validate_all():
     for name, schema in schemas.items():
         try:
             Draft202012Validator.check_schema(schema)
+            # Force resolution of common envelope references.
+            Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
         except Exception as exc:
-            errors.append(f"{name}: invalid Draft 2020-12 schema: {exc}")
+            errors.append(f"{name}: invalid schema or unresolved reference: {exc}")
     return errors
 
 
 if __name__ == "__main__":
     issues = validate_all()
     if issues:
-        print("\\n".join("ERROR: " + issue for issue in issues))
+        print("\n".join("ERROR: " + issue for issue in issues))
         sys.exit(1)
-    print("PASS: all T110 schemas are valid Draft 2020-12 documents and refs resolve.")
+    print("PASS: all T110 schemas are valid Draft 2020-12 documents and refs are registered.")
     print("LIMIT: schema validation does not prove runtime adapter or scientific correctness.")
