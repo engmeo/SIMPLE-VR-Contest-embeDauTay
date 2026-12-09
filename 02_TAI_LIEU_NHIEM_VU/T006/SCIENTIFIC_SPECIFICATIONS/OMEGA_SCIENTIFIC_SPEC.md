@@ -1,37 +1,70 @@
-# OMEGA — Dòng vật liệu, chất thải và tuần hoàn tài nguyên
+# OMEGA — Materials, Waste and Resource Cycles
 
-**Spec:** OMEGA-SCI-001 | **Status:** BASELINE_SPECIFIED / SCOPE_REVIEW_REQUIRED / NOT_CALIBRATED
+**Spec:** OMEGA-SCI-001 | **Revision:** 1.1.0 | **Status:** SCOPE PROVISIONAL / OWNER SIGN-OFF REQUIRED / NOT CALIBRATED
 
-## Scope gate
-Repository mô tả OMEGA là “Materials, Waste and Resource Cycles”. Hồ sơ này chọn municipal solid waste + material-flow accounting làm baseline nghiên cứu đề xuất, chưa khẳng định đây là phạm vi chính thức đã được ban tổ chức/chuyên gia duyệt. Cần owner sign-off trước khi APPROVED.
+## Authority and scope
 
-## Câu hỏi
-Vật liệu đi vào hệ thống từ khai thác/nhập khẩu/đầu vào thứ cấp thế nào, được sử dụng và chuyển thành chất thải ra sao, rồi thu gom, tái sử dụng, tái chế, xử lý hoặc thải bỏ thế nào? Điểm nghẽn nào làm mất tài nguyên hoặc tạo áp lực môi trường?
+The repository's world description identifies OMEGA with materials, waste and resource cycles. This dossier proposes a material-flow and life-cycle assessment (LCA) framework as a candidate scientific approach. The exact mission boundary, material categories and scale remain provisional until checked against the Concept Note and approved by the project owner/domain reviewer.
 
-## Biên và cơ chế
-Chọn boundary quốc gia/thành phố/facility, material categories, period và wet/dry basis. Consumption → material demand → product use/stock → waste generation → collection/sorting → recycling/composting/incineration/landfill → secondary material, energy, emissions/residues. Mass balance: input = outputs + losses/residuals + stock change. Collected-for-recycling không đồng nghĩa recycled output.
+Do not treat municipal solid waste as the entire OMEGA scope unless the approved mission explicitly selects it.
 
-## Biến cốt lõi
-Material input (t/year), domestic material consumption (t/year), waste generated/collected (t/period), composition (% mass, wet/dry basis), recycling input/output (t/period), residue (t/period), landfill input (t/period), energy recovered (kWh/MJ), species-specific emissions (kg/time).
+## Research question
 
-## Mô hình
-Material Flow Analysis (MFA) theo material categories/process nodes, ưu tiên mass-balance closure. Waste system model cho generation→collection→sorting→treatment capacity→residual disposal. LCA chỉ khi functional unit, boundary, allocation và inventory được định nghĩa. Agent behaviour chỉ khi có dữ liệu participation. Không dùng country aggregate để giả lập throughput của một nhà máy.
+For a declared material/product/system boundary, where do material and resource inputs originate, how are they transformed and used, what outputs and residuals arise, and what environmental burdens or resource losses occur across the defined life cycle?
 
-## Dataset mapping
-World Bank What a Waste: national context/projections, estimates ≠ observations, không facility-level. OECD municipal waste: treatment series, definitions differ. UNEP IRP material flows: national macro accounts, không phải municipal waste stream. Vietnam NSO PX-Web: candidate context, inspect metadata and official status. Environmental reports: extract exact table/page/year/method; không tạo time series tổng hợp thiếu phương pháp. City/facility model cần local waste audit, composition, routes, capacity, yields, moisture, contamination, residue and operations.
+## Boundary decision required
 
-## Can thiệp/KPI
-Source reduction, reuse/repair, separate collection, sorting, recycling, composting/AD, landfill diversion, producer responsibility. KPI: generated/person, collection coverage, actual recycled output, contamination, residue, landfill input, mass-balance closure. Report informal workers and distributional effects.
+Before implementation, record:
+- functional unit (e.g. 1 kg material delivered, 1 product service, or one defined facility-year);
+- system boundary (cradle-to-gate, gate-to-gate, cradle-to-grave or other);
+- geography, time period and technology mix;
+- included material categories and processes;
+- allocation rules and treatment of co-products/recycling;
+- cut-off criteria and excluded processes.
 
-## Cross-world
-NOVA → OMEGA population/activity/waste; OMEGA → ENERGIA energy recovery/facility demand; ENERGIA → OMEGA energy/material inputs; OMEGA → TERRA/AQUA landfill/leachate/material extraction; OMEGA → ATMOS species-specific emissions.
+Municipal waste generation/collection/treatment can be a sub-system only when supported by the approved mission.
 
-## Uncertainty/review
-Definitions, under-reporting, informal sector, sampling composition, wet/dry basis, stock changes, imports/exports, yields and projections. Keep macro material footprint and municipal waste as separate accounts unless explicit bridge exists. Close mass balance and review by MFA/LCA specialist.
+## Candidate scientific methods
 
-## Sources
-World Bank https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database  
-OECD https://data-explorer.oecd.org/  
-UNEP IRP https://www.resourcepanel.org/global-material-flows-database  
-Materialflows https://www.materialflows.net/  
-Vietnam NSO https://pxweb.nso.gov.vn/
+**Material Flow Analysis (MFA):** track mass flows among processes/stocks for declared material categories and period. Require mass-balance closure and distinguish collection, sorting input, recovered secondary material and residue.
+
+**Life Cycle Assessment (LCA):** use ISO 14040/14044 principles as the methodological reference when an LCA is actually performed. Define goal/scope, functional unit, system boundary, life-cycle inventory, impact assessment method/category, interpretation, allocation and data quality. Do not claim ISO-conformant LCA without documenting the required process and review appropriate to the intended claim.
+
+MFA and LCA answer different questions. MFA tracks physical flows; LCA evaluates potential environmental impacts across a defined life cycle. One does not replace the other.
+
+## Candidate variables
+
+| Variable | Meaning | Unit / semantic constraint |
+|---|---|---|
+| Material input/output | Mass crossing a named process boundary | kg or t per declared period |
+| Stock change | Change in material held within system | kg or t per period |
+| Waste generated | Waste arising within a defined boundary | kg or t; wet/dry basis and category required |
+| Recovered secondary material | Actual usable output after sorting/reprocessing | kg or t; not collection tonnage |
+| Residue | Reject/loss sent to disposal or other process | kg or t |
+| Energy use/recovery | Energy consumed/generated by process | kWh or MJ; distinguish energy from power |
+| LCA inventory flow | Elementary/product flow linked to functional unit | method/database-specific unit |
+| Impact category result | Result under a named LCIA method/category | method-specific unit; never an unnamed “impact score” |
+
+## Data and modelling requirements
+
+Use facility/city/national datasets only at their actual spatial and process resolution. National material-flow accounts cannot be downscaled into facility throughput without a defensible model. Record technology, yield, contamination, moisture basis, imports/exports, stock changes and uncertainty. For LCA, retain database/process version, geography, reference year, allocation and LCIA method.
+
+## Interventions and evaluation
+
+Only evaluate interventions present in approved gameplay. Candidate metrics include virgin material demand, recovered secondary material, residual disposal, energy use, greenhouse-gas emissions and selected impact-category results. Compare alternatives using the same functional unit, boundary and method; otherwise the comparison is invalid.
+
+## Cross-world relationships
+
+Potential interfaces require T010 approval and explicit boundary alignment:
+- NOVA → OMEGA: population/activity/waste only where mission and scale match.
+- OMEGA → ENERGIA: energy recovery or process energy demand, with technology and time boundary.
+- OMEGA → ATMOS: species-specific emissions with inventory method and time basis.
+- OMEGA → TERRA/AQUA: landfill/leachate or extraction pressures only where those processes are included.
+
+## Validation and review
+
+MFA: mass balance, data reconciliation and uncertainty. LCA: critical review appropriate to the intended comparative/public claim, sensitivity/uncertainty analysis and transparent method/database version. No LCA result may be presented as an absolute environmental truth independent of boundary, allocation and method.
+
+## Gate decision
+
+**Provisional dossier only.** Owner must confirm exact OMEGA mission/scope. A domain specialist must review MFA/LCA method before any numerical outputs are treated as scientific results.

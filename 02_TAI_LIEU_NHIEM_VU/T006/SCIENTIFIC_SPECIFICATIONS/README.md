@@ -1,33 +1,19 @@
-# T006 — Đặc tả khoa học cho tám thế giới
+# T006 Scientific Specifications
 
-Version 1.0.0 | 2026-12-09 | Status: SPECIFICATION_BASELINE, pending domain review.
+These eight files are candidate scientific baselines, not eight validated world models.
 
-Bộ tài liệu chuyển mô tả chủ đề thành hệ thống khoa học có câu hỏi nghiên cứu, biên hệ thống, cơ chế nhân quả, biến trạng thái, dữ liệu, mô hình, can thiệp, KPI, liên kết liên thế giới và giới hạn ngoại suy.
+## Authority
+The Concept Note controls world themes, missions and gameplay. T006 dossiers support those missions; they must not redefine them. T007 controls provenance and data approval. T009 controls variable semantics. T010 controls cross-world data exchange.
 
-| World | Câu hỏi ưu tiên | Hồ sơ |
-|---|---|---|
-| AQUA | Mưa, dòng chảy và tải dinh dưỡng ảnh hưởng thế nào tới trạng thái nước và rủi ro thiếu oxy? | [AQUA](AQUA_SCIENTIFIC_SPEC.md) |
-| GAIA | Thay đổi sử dụng đất ảnh hưởng thế nào tới diện tích, chất lượng và tính liên tục sinh cảnh? | [GAIA](GAIA_SCIENTIFIC_SPEC.md) |
-| TERRA | Địa hình, đất, thảm phủ và mưa điều khiển runoff và xói mòn ra sao? | [TERRA](TERRA_SCIENTIFIC_SPEC.md) |
-| NOVA | Đô thị hóa và mưa tương tác với bề mặt không thấm, thoát nước và phơi nhiễm thế nào? | [NOVA](NOVA_SCIENTIFIC_SPEC.md) |
-| ATMOS | Khí tượng và phát thải điều khiển nồng độ/chuyển vận chất ô nhiễm ra sao? | [ATMOS](ATMOS_SCIENTIFIC_SPEC.md) |
-| INFERNO | Thời tiết, nhiên liệu và địa hình ảnh hưởng tới nguy cơ, lan truyền và hậu quả cháy ra sao? | [INFERNO](INFERNO_SCIENTIFIC_SPEC.md) |
-| OMEGA | Dòng vật liệu/chất thải qua tiêu dùng, thu gom, xử lý và thu hồi tài nguyên thế nào? | [OMEGA](OMEGA_SCIENTIFIC_SPEC.md) |
-| ENERGIA | Cơ cấu nguồn điện, nhu cầu và phát thải thay đổi thế nào theo kịch bản chuyển dịch? | [ENERGIA](ENERGIA_SCIENTIFIC_SPEC.md) |
+## Scope alignment corrections
+- **INFERNO:** THE CHANGING CLIMATE — climate change, temperature, drought, ice melt and long-term climate scenarios. Wildfire/fire spread is not the core world model.
+- **AQUA:** water pollution, microplastics and aquatic ecosystems. Hydrology is a supporting transport mechanism, not the replacement research scope.
+- **OMEGA:** materials, waste and resource cycles. MFA/LCA is a proposed method framework; exact mission boundary requires owner sign-off.
 
-## Trạng thái và giới hạn
+## Readiness labels
+CONCEPT_ALIGNED_BASELINE, SCOPE_PROVISIONAL, DATA_CANDIDATE, DATA_ACQUIRED, MODEL_IMPLEMENTED, CALIBRATED, VALIDATED, EXPERT_REVIEWED and PROTOTYPE_SELECTED are distinct states. Never infer a later state from an earlier one.
 
-Các hồ sơ đạt mức BASELINE_SPECIFIED: đủ để định hướng nghiên cứu và thiết kế kỹ thuật. Chưa có AOI (Area of Interest), kỳ thời gian, dataset cụ thể được chọn, tham số hiệu chỉnh, kết quả kiểm định hoặc sign-off chuyên gia. OMEGA còn cần xác nhận phạm vi chính thức; bản này dùng municipal waste + material-flow accounting làm baseline đề xuất.
+## Required per-world evidence
+Each dossier must link to approved mission IDs, intervention IDs, output/KPI definitions, T007 data IDs, T009 variable IDs, model version, uncertainty, validation evidence and reviewer sign-off. A cross-world link is not active until T010 approves producer, consumer, mapping, units, spatial support, time semantics and tests.
 
-Không được hiểu “specification complete” là “scientifically approved”, “model implemented” hoặc “validated”.
-
-## Tiêu chí hoàn thành
-
-- [x] Câu hỏi, biên, cơ chế, biến, mô hình, dữ liệu và giới hạn cho cả tám world.
-- [x] Can thiệp, KPI và liên kết liên thế giới.
-- [ ] Chốt AOI/thời kỳ và use case cụ thể.
-- [ ] Chốt canonical Variable IDs trong T009 và contract schema trong T010.
-- [ ] Domain scientist review từng dossier.
-- [ ] Calibration/validation nếu dự án tuyên bố kết quả định lượng.
-
-Tham chiếu: [T006 template](../T006_World_Scientific_Dossier_Template.md), [T007 Dataset Catalog](../../T007/DATASET_CATALOG/README.md), [Data Architecture](../../T007/DATA_ARCHITECTURE/README.md), [Cross-world contracts](../../T007/DATA_ARCHITECTURE/CROSS_WORLD_CONTRACTS.md).
+No dossier in this folder is a legal license for external datasets, figures or source text.
