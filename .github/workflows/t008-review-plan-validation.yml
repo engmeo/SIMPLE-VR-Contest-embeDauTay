@@ -1,0 +1,30 @@
+name: T008 review plan validation
+
+on:
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T008/**"
+      - ".github/workflows/t008-review-plan-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T008/**"
+      - ".github/workflows/t008-review-plan-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-t008:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate review plan
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T008
+        run: python validate_t008_review_plan.py
+      - name: Run unit tests
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T008
+        run: python -m unittest -v
