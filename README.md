@@ -14,6 +14,9 @@
 7. [T007 — Dataset Catalog](02_TAI_LIEU_NHIEM_VU/T007/DATASET_CATALOG/README.md)
 8. [T007 — Data Access & Integration Architecture](02_TAI_LIEU_NHIEM_VU/T007/DATA_ARCHITECTURE/README.md)
 9. [T009 — World State Data Dictionary](02_TAI_LIEU_NHIEM_VU/T009/README.md)
+10. [T010 — Cross-world Protocol](02_TAI_LIEU_NHIEM_VU/T010/README.md)
+11. [T011 — Prototype Selection](02_TAI_LIEU_NHIEM_VU/T011/README.md)
+12. [Project Assurance, Standards & Licensing](04_TAI_NGUYEN_CHUNG/COMPLIANCE/README.md)
 
 ## Các thế giới
 | World | Chủ đề |
@@ -36,7 +39,7 @@
 | 01_CAC_GIAI_DOAN | Tài liệu theo 9 giai đoạn |
 | 02_TAI_LIEU_NHIEM_VU | Báo cáo nhiệm vụ và deliverables |
 | 03_KIEN_TRUC_TOAN_CUC | Kiến trúc hệ thống, dữ liệu, tích hợp |
-| 04_TAI_NGUYEN_CHUNG | Biểu mẫu, schema, tiêu chuẩn |
+| 04_TAI_NGUYEN_CHUNG | Biểu mẫu, schema, tiêu chuẩn và compliance |
 | 05_QUAN_LY_DU_AN | Task register, tiến độ, bàn giao |
 | 06_TAI_LIEU_THAM_KHAO | Nguồn khoa học, kỹ thuật |
 
