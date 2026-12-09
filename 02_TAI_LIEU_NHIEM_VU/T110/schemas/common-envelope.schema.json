@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nexus/t110/common-envelope.schema.json",
+  "title": "NEXUS Runtime Message Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "message_id",
+    "session_id",
+    "world_id",
+    "message_type",
+    "simulation_time",
+    "generated_at",
+    "sequence",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{7,127}$"
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "world_id": {
+      "enum": [
+        "AQUA",
+        "GAIA",
+        "TERRA",
+        "NOVA",
+        "ATMOS",
+        "INFERNO",
+        "OMEGA",
+        "ENERGIA"
+      ]
+    },
+    "message_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "simulation_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tick",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "s",
+            "ms",
+            "min",
+            "h",
+            "day",
+            "month",
+            "year"
+          ]
+        }
+      }
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scenario_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "model_version"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "spatial_reference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "crs",
+        "support"
+      ],
+      "properties": {
+        "crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "support": {
+          "enum": [
+            "point",
+            "line",
+            "polygon",
+            "raster_cell",
+            "grid",
+            "region",
+            "facility",
+            "network_segment",
+            "not_spatial"
+          ]
+        },
+        "geometry_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vertical_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}
