@@ -89,10 +89,10 @@ Self-review nội bộ không phải independent scientific review.
 - [x] Data Register mở rộng trường quality, representativeness, uncertainty, license evidence và review evidence; validator cập nhật schema tương ứng.
 - [x] Có regression test tự động cho template trống, bản ghi DRAFT, duplicate ID, APPROVED thiếu legal review và APPROVED hợp lệ.
 - [x] Có GitHub Actions workflow chạy compile, regression tests và validator trên hai template.
-- [ ] Workflow CI của PR #7 chưa được xác nhận PASS tại thời điểm cập nhật checklist.
+- [x] GitHub Actions run #3 (`48231841011`) trên commit `833ac601cabb64c749fddc067c49560a1b3b89a6`: SUCCESS; compile, 5 regression tests và empty-template validation đều hoàn tất thành công.
 - [ ] Chưa có dataset cụ thể được chọn, tải, hash, điền và phê duyệt cho tám world.
 - [ ] Chưa có independent scientific review hoặc legal review thực tế.
 
 ## 7. Kết luận nghiệm thu phiên bản 1.1.0
 
-**PASS WITH LIMITATIONS — source-backed documentation/tooling enhancement.** Mapping tham chiếu và shortlist nguồn đã được bổ sung. Đây không phải nghiệm thu dataset, không chứng nhận tuân thủ đầy đủ tiêu chuẩn, không phải legal clearance và không thay thế scientific review. Việc hoàn thành data population phải được theo dõi bằng các bản ghi dataset thực tế và review evidence.
+**PASS WITH LIMITATIONS — source-backed documentation/tooling enhancement.** GitHub Actions run #3 (`48231841011`) passed on commit `833ac601cabb64c749fddc067c49560a1b3b89a6`. Mapping tham chiếu và shortlist nguồn đã được bổ sung. Đây không phải nghiệm thu dataset, không chứng nhận tuân thủ đầy đủ tiêu chuẩn, không phải legal clearance và không thay thế scientific review. Việc hoàn thành data population phải được theo dõi bằng các bản ghi dataset thực tế và review evidence.
