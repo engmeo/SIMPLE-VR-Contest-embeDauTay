@@ -1,0 +1,30 @@
+name: Compliance register validation
+
+on:
+  pull_request:
+    paths:
+      - "04_TAI_NGUYEN_CHUNG/COMPLIANCE/**"
+      - ".github/workflows/compliance-register-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "04_TAI_NGUYEN_CHUNG/COMPLIANCE/**"
+      - ".github/workflows/compliance-register-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registers
+        working-directory: 04_TAI_NGUYEN_CHUNG/COMPLIANCE
+        run: python validate_compliance_registers.py
+      - name: Run unit tests
+        working-directory: 04_TAI_NGUYEN_CHUNG/COMPLIANCE
+        run: python -m unittest -v
