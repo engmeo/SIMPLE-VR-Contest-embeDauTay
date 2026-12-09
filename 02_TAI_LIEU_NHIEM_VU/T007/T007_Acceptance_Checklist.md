@@ -85,7 +85,7 @@ Self-review nội bộ không phải independent scientific review.
 - [x] Có kiểm tra phiên bản/hiện trạng của DataCite 4.7, ISO 19115-1 (bản xuất bản và draft thế hệ mới), ISO 19157-1:2023 và JCGM GUM.
 - [x] Có cảnh báo không dùng FAIR như chứng nhận độ chính xác; không dùng SPDX thay license dữ liệu; không xem PROV/Dublin Core/DataCite là các chuẩn thay thế nhau.
 - [x] Có Data Source Discovery Register với candidate portals và giới hạn nguồn đã xác minh ở cấp portal/product family.
-- [x] Hai world chưa có định nghĩa trong T006 (NOVA, OMEGA) được giữ trạng thái BLOCKED, không gán chủ đề hoặc nguồn bằng suy đoán.
+- [x] NOVA được gắn một GHSL discovery lead có điều kiện dựa trên ví dụ minh họa trong T002; không xem đó là định nghĩa world đã duyệt. OMEGA vẫn BLOCKED vì chưa có domain/research question được xác định.
 - [x] Data Register mở rộng trường quality, representativeness, uncertainty, license evidence và review evidence; validator cập nhật schema tương ứng.
 - [x] Có regression test tự động cho template trống, bản ghi DRAFT, duplicate ID, APPROVED thiếu legal review và APPROVED hợp lệ.
 - [x] Có GitHub Actions workflow chạy compile, regression tests và validator trên hai template.
