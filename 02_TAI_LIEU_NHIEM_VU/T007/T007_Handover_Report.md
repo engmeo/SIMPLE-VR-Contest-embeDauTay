@@ -78,4 +78,4 @@ Có thể đóng T007 ở cấp document/tooling package sau khi tất cả deli
 
 ### Kiểm thử tự động
 
-Đã thêm `tests/test_validate_t007_registers.py` và `.github/workflows/t007-validation.yml`. Workflow được cấu hình chạy khi PR/push thay đổi T007. Trạng thái PASS chỉ được ghi sau khi lấy được kết quả run thực tế; không dùng kết quả smoke test của phiên bản 1.0.0 thay cho bản 1.1.0.
+Đã thêm `tests/test_validate_t007_registers.py` và `.github/workflows/t007-validation.yml`. Workflow được cấu hình chạy khi PR/push thay đổi T007. GitHub Actions run #3 (`48231841011`) trên commit `833ac601cabb64c749fddc067c49560a1b3b89a6` đã SUCCESS: compile validator, regression tests và kiểm tra hai template trống đều hoàn tất. Đây là kiểm tra cấu trúc/tooling, không phải xác minh dữ liệu hoặc khoa học.
