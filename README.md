@@ -13,10 +13,11 @@
 6. [T006 — Đặc tả khoa học tám thế giới](02_TAI_LIEU_NHIEM_VU/T006/SCIENTIFIC_SPECIFICATIONS/README.md)
 7. [T007 — Dataset Catalog](02_TAI_LIEU_NHIEM_VU/T007/DATASET_CATALOG/README.md)
 8. [T007 — Data Access & Integration Architecture](02_TAI_LIEU_NHIEM_VU/T007/DATA_ARCHITECTURE/README.md)
-9. [T009 — World State Data Dictionary](02_TAI_LIEU_NHIEM_VU/T009/README.md)
-10. [T010 — Cross-world Protocol](02_TAI_LIEU_NHIEM_VU/T010/README.md)
-11. [T011 — Prototype Selection](02_TAI_LIEU_NHIEM_VU/T011/README.md)
-12. [Project Assurance, Standards & Licensing](04_TAI_NGUYEN_CHUNG/COMPLIANCE/README.md)
+9. [T008 — Scientific Review Process](02_TAI_LIEU_NHIEM_VU/T008/README.md)
+10. [T009 — World State Data Dictionary](02_TAI_LIEU_NHIEM_VU/T009/README.md)
+11. [T010 — Cross-world Protocol](02_TAI_LIEU_NHIEM_VU/T010/README.md)
+12. [T011 — Prototype Selection](02_TAI_LIEU_NHIEM_VU/T011/README.md)
+13. [Project Assurance, Standards & Licensing](04_TAI_NGUYEN_CHUNG/COMPLIANCE/README.md)
 
 ## Các thế giới
 | World | Chủ đề |
