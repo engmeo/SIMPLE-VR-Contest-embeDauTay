@@ -1,0 +1,30 @@
+name: T010 contract structural validation
+
+on:
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T010/**"
+      - ".github/workflows/t010-contract-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T010/**"
+      - ".github/workflows/t010-contract-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-t010:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate contract files
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T010
+        run: python validate_t010_contract.py
+      - name: Run unit tests
+        working-directory: 02_TAI_LIEU_NHIEM_VU/T010
+        run: python -m unittest -v
