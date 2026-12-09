@@ -1,7 +1,7 @@
 # Project Assurance, Standards & Licensing Register
 
 **Document set:** ASSURANCE-001  
-**Revision:** 1.1.2-draft  
+**Revision:** 1.1.3-draft  
 **Assessment date:** 2026-12-09  
 **Status:** Internal evidence-based assessment; not certification, legal opinion or independent audit.
 
@@ -28,15 +28,15 @@ This register consolidates evidence for T004–T011. A merged PR or passing stru
 | T006 Scientific dossiers | CONCEPT-ALIGNED DOCUMENTATION BASELINE | PR #14 corrected INFERNO, AQUA and root README scope; OMEGA explicitly provisional | Domain-expert sign-off, mission traceability, selected data, calibration and validation pending |
 | T007 Data provenance/catalog/lab | STRUCTURALLY_VERIFIED TOOLING ONLY | Provenance policy/schema, source discovery, 29 candidate datasets, Dataset Lab, synthetic demo and CI | Candidate ≠ acquired/approved dataset; product-level legal clearance, real-data QA, domain sign-off and deployed adapters pending |
 | T008 Scientific review governance | PROCESS DOCUMENTED / REVIEWERS NOT ASSIGNED | Eight-world competence/review-scope matrix, review record template, validator and CI run 48266860426 | No reviewer has accepted; no scientific review findings or approvals exist |
-| T009 World State dictionary | STRUCTURALLY_VERIFIED for current checks; DRAFT | 23 proposed variables, normalized-record JSON Schema, CSV validator, 8 unit tests and CI run 48265435414 | All variables PROPOSED; domain review, source binding, complete mission coverage and runtime schema pending |
-| T010 Cross-world protocol | STRUCTURALLY_VERIFIED for current checks; NO LINK APPROVED | Interface specification, contract schema/template/register, validator and CI run 48264858407 | TERRA→AQUA consumer variable absent; no causal link approved; no runtime adapters or domain sign-off |
+| T009 World State dictionary | STRUCTURALLY_VERIFIED for current checks; DRAFT | 24 proposed variables (all PROPOSED), normalized-record JSON Schema, CSV validator, 8 unit tests and CI run 48274039522 | All variables PROPOSED; domain review, source binding, complete mission coverage and runtime schema pending |
+| T010 Cross-world protocol | STRUCTURALLY_VERIFIED for current checks; NO LINK APPROVED | Interface specification, contract schema/template/register, validator and CI run 48264858407 | TERRA→AQUA endpoints exist as typed event-mass candidates; mission inclusion, receiving boundary and routing/retention review pending; no runtime adapter or domain sign-off |
 | T011 Prototype selection | STRUCTURALLY_VERIFIED for matrix structure; PROVISIONAL | Eight-world matrix plus NEXUS/ORION, decision record, validator and CI run 48265082435 | Owner sign-off, approved end-to-end mission chain, data readiness and measured effort estimates pending |
 
-## 4. Standards and reference maturity
+| T110 Runtime schemas | SCHEMA BASELINE IMPLEMENTED | Seven Draft 2020-12 schemas for state, event, intervention, cross-world, session/control and errors; validator and positive/negative CI fixtures (run 48273468052) | No runtime adapters, application integration, recovery/performance tests or scientific approval |\n\n## 4. Standards and reference maturity
 See STANDARDS_REGISTER.csv. It distinguishes mapped/adapted concepts from partial implementation, conformance assessment and certification. No ISO, W3C, FAIR, DataCite, SPDX, OGC or other international certification is claimed.
 
 - W3C PROV-DM/PROV-O, DCMI, FAIR, DataCite, ISO 19115-1, ISO 19157-1, GUM and SPDX are mapped/adapted at selected-field or concept level in T007; this is not full conformance.
-- JSON Schema Draft 2020-12 is declared in T009 and T010 design-time schemas; the project checks syntax and selected structural rules, not the complete JSON Schema conformance test suite.
+- JSON Schema Draft 2020-12 is used for the T009 dictionary record, T010 design contract and T110 runtime message baseline; CI validates schemas and selected fixtures, not the complete JSON Schema conformance suite.
 - ISO/IEC/IEEE 42010, ISO/IEC 25010, ISO/IEC/IEEE 12207, ISO/IEC/IEEE 29119, ISO 8601 and OGC profiles remain recommendations unless explicitly evidenced otherwise.
 
 ## 5. Licensing and rights
