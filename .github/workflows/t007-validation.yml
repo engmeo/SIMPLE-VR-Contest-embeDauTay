@@ -26,10 +26,13 @@ jobs:
           python-version: "3.12"
       - name: Compile validator
         run: |
-          python -m py_compile 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_t007_registers.py
+          python -m py_compile 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_t007_registers.py 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_dataset_candidates.py
       - name: Run T007 validator tests
         run: |
           python -m unittest discover -s 02_TAI_LIEU_NHIEM_VU/T007/tests -p "test_*.py" -v
+      - name: Validate machine-readable dataset candidate catalog
+        run: |
+          python 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_dataset_candidates.py 02_TAI_LIEU_NHIEM_VU/T007/DATASET_CATALOG/DATASET_CANDIDATES.csv
       - name: Validate empty starter templates
         run: |
           python 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_t007_registers.py \
