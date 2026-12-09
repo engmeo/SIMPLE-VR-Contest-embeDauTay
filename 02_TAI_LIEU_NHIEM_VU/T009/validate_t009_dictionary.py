@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
-"""Validate the T009 World State Data Dictionary using Python's standard library.
-
-This checks dictionary structure and internal consistency only. It does not
-validate scientific correctness, license rights, source availability, or runtime
-World State payloads.
-"""
+"""Validate the T009 World State Data Dictionary using Python's standard library."""
 from __future__ import annotations
-
 import argparse
 import csv
 import math
@@ -27,7 +21,7 @@ STATUSES = {"PROPOSED", "IN_REVIEW", "APPROVED", "DEPRECATED"}
 UNCERTAINTY = {"REPORTED", "NOT_REPORTED", "NOT_ASSESSED", "NOT_APPLICABLE"}
 ROLES = {"INPUT", "STATE", "OUTPUT"}
 EVIDENCE = {"OBSERVED", "MODEL_OUTPUT", "DERIVED", "ASSUMPTION", "ILLUSTRATIVE"}
-ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$")
+ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\.[A-Z0-9_]+\.[A-Z0-9_]+$")
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
@@ -36,18 +30,17 @@ def validate(path: Path) -> list[str]:
     try:
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
             reader = csv.DictReader(handle)
-            headers = set(reader.fieldnames or [])
-            missing_headers = REQUIRED - headers
+            missing_headers = REQUIRED - set(reader.fieldnames or [])
             if missing_headers:
                 return [f"Missing required columns: {', '.join(sorted(missing_headers))}"]
-            seen_ids: set[str] = set()
-            seen_names: set[str] = set()
             rows = list(reader)
     except (OSError, csv.Error) as exc:
         return [f"Cannot read CSV: {exc}"]
 
     if not rows:
         errors.append("Dictionary contains no variable records.")
+    seen_ids: set[str] = set()
+    seen_names: set[str] = set()
 
     for line, row in enumerate(rows, start=2):
         def value(key: str) -> str:
@@ -98,7 +91,6 @@ def validate(path: Path) -> list[str]:
                             errors.append(f"Line {line}: {key} must be integral for integer data_type.")
                 except ValueError:
                     errors.append(f"Line {line}: {key} must be numeric or blank.")
-
         if "allowed_min" in bounds and "allowed_max" in bounds and bounds["allowed_min"] > bounds["allowed_max"]:
             errors.append(f"Line {line}: allowed_min exceeds allowed_max.")
 
@@ -111,7 +103,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = validate(Path(args.csv_path))
     if errors:
-        print("\\n".join(f"ERROR: {item}" for item in errors))
+        print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
     print("PASS: T009 dictionary structure and internal consistency checks.")
     print("LIMIT: This is not scientific, legal, domain, or runtime acceptance.")
