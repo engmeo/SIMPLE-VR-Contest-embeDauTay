@@ -3,7 +3,10 @@
 **Status:** SCOPED PASS — SELF-REVIEW AND CI; NOT FULL PROJECT ACCEPTANCE
 
 ## Evidence
-T005 acceptance checklist, naming/version policy, folder ownership matrix, templates, validator and CI evidence. Recorded CI validates required files, templates, world placement paths, Markdown links, Draw.io XML, template-copy smoke test and Asset Bible registry/path mapping.
+T005 acceptance checklist, naming/version policy, folder ownership matrix, templates, validator and CI evidence. CI validates required files, templates, world placement paths, Markdown links, Draw.io XML, template-copy smoke test and Asset Bible registry/path mapping.
+
+## Latest corrective verification
+A CI run triggered during the assurance refresh found broken relative links in T005_Handover_Package.md because it resides under deliverables/. PR #19 corrected those links to the actual T005 root files, templates and repository-level references. GitHub Actions run 48266252607 passed the T005 structural validator after this correction.
 
 ## Standards / practices
 ISO-like date format is used in naming policy; this is not a declaration of ISO 8601 runtime timestamp conformance. Semantic versioning is referenced for model/release versioning. Git branch/commit, canonical paths, ownership, .gitignore/.gitattributes and templates are internal project controls, not international certification. SPDX is referenced for future machine-readable license identification; a complete SBOM/license inventory is not evidenced.
