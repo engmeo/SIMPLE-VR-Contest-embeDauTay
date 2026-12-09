@@ -20,7 +20,7 @@ T006 currently names the eight worlds but does not define their research questio
 | AQUA | Water, hydrology, precipitation, water quality | NASA GPM IMERG; USGS Water Data APIs; national hydrometeorological/water agencies relevant to the chosen site | PROVISIONAL — confirm problem and geography |
 | GAIA | Biodiversity, species occurrence, ecosystems | GBIF occurrence data; national biodiversity inventories; protected-area/ecosystem datasets | PROVISIONAL — confirm whether biodiversity is actually in scope |
 | TERRA | Soil, terrain, land cover and land surface | ISRIC SoilGrids; Copernicus DEM; ESA WorldCover | PROVISIONAL — confirm target variables and study area |
-| NOVA | Not defined in T006 | No domain-specific source assigned | BLOCKED — define world concept first |
+| NOVA | Not formally defined in T006; T002 contains an explicitly illustrative urban-development example located in NOVA | GHSL built-up surface / population / settlement layers as a candidate only | PROVISIONAL LEAD — T002 example is not an approved world definition; confirm with world owner |
 | ATMOS | Atmosphere, weather, climate, air quality | Copernicus ERA5/ERA5-Land; national meteorological agency; suitable air-quality monitoring networks | PROVISIONAL — distinguish weather/climate from pollutant monitoring |
 | INFERNO | Wildfire, burned area, thermal anomalies (if fire is the intended topic) | NASA FIRMS; MODIS MCD64A1 burned-area product | PROVISIONAL — confirm fire is the intended system |
 | OMEGA | Not defined in T006 | No domain-specific source assigned | BLOCKED — define world concept first |
@@ -49,6 +49,15 @@ T006 currently names the eight worlds but does not define their research questio
 | SRC-TERRA-02 | Copernicus DEM | Digital Surface Model for terrain/context analysis | GLO-30 and GLO-90 have different access conditions; DSM includes buildings, infrastructure and vegetation, so do not treat it as bare-earth elevation without checking product semantics. | https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM |
 | SRC-TERRA-03 | ESA WorldCover | Global land-cover classification and land-cover context | 2020 v100 and 2021 v200 use different algorithm versions; apparent change between them can include algorithm effects. Product downloads and use terms must be checked at the selected product page. | https://esa-worldcover.org/en/data-access |
 
+
+### NOVA candidate (strictly provisional)
+
+T002 uses urban development in NOVA as an **illustrative example**, not as an approved scientific definition or a finalized learning objective. It is therefore reasonable to record one discovery lead without treating the world theme as settled:
+
+| Candidate ID | Portal / product family | Potential use | Coverage and caveats | Official entry point |
+|---|---|---|---|---|
+| SRC-NOVA-01 | European Commission Joint Research Centre — Global Human Settlement Layer (GHSL), especially GHS-BUILT-S, GHS-POP and GHS-SMOD | If NOVA is confirmed to cover urbanization/built environment: built-up surface, population grid and settlement classification | Product versions/epochs/resolutions/CRS differ. GHS products include estimates and derived classifications; inspect each datasheet and methodology. Reuse requires acknowledgment; verify exact terms for the selected product. This is a candidate source family, not a selected dataset. | https://human-settlement.emergency.copernicus.eu/datasets.php |
+
 ### ATMOS candidates
 
 | Candidate ID | Portal / product family | Potential use | Coverage and caveats | Official entry point |
@@ -70,7 +79,7 @@ T006 currently names the eight worlds but does not define their research questio
 
 ### NOVA and OMEGA
 
-No source family is assigned yet. This is deliberate, not an omission hidden by a generic portal list. T006 has no approved definition of these worlds. A domain-specific source list would otherwise be a guess.
+OMEGA has no source family assigned yet. T006 does not define its research question or domain, and the available T001–T003 material does not establish one. A domain-specific source list would otherwise be a guess. NOVA has one provisional GHSL discovery lead only because T002 uses an urban-development example; this does not settle NOVA's official scope.
 
 ## 4. Required admission workflow for each selected dataset
 
@@ -123,6 +132,7 @@ For each selected dataset, retain:
 - ERA5 is reanalysis; do not label grid values as direct station observations.
 - GBIF occurrence records have sampling and reporting biases; do not interpret point density as abundance without a defensible method.
 - IRENA country-level capacity/generation statistics cannot by themselves support grid-level dispatch or reliability claims.
+- GHSL's presence in the NOVA shortlist is based only on an illustrative T002 example; it must not be treated as confirmation of NOVA's scientific scope.
 
 ## 8. Evidence references
 
@@ -136,5 +146,6 @@ For each selected dataset, retain:
 - NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/
 - MODIS MCD64A1: https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/MCD64A1/
 - IRENA download tools: https://www.irena.org/Data/Downloads/Tools
+- European Commission JRC GHSL datasets: https://human-settlement.emergency.copernicus.eu/datasets.php
 
 **Final warning:** This document is a discovery shortlist, not a completed dataset inventory. Do not create OBSERVED records from these portal links alone.
