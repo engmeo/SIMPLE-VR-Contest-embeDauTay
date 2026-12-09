@@ -19,7 +19,11 @@ The project-wide default is **mixed geography**:
 
 The intended use is **both 3D visualization and scientific simulation**, but each product must be approved separately for each use. A product suitable for a global visual backdrop may be too coarse or biased for causal simulation.
 
-## 3. World profiles
+## 3. Machine-readable candidate list
+
+[DATASET_CANDIDATES.csv](DATASET_CANDIDATES.csv) records candidate IDs, provider, domain, variables/content, spatial/temporal coverage, evidence class, source URL, pending license review, limitations and intended visualization/simulation use. It is a discovery inventory, not the T007 approved Data Register.
+
+## 4. World profiles
 
 | World | Working data domain | Profile |
 |---|---|---|
@@ -34,7 +38,7 @@ The intended use is **both 3D visualization and scientific simulation**, but eac
 
 These are data-discovery domains aligned with the repository's current world descriptions and prior task material. They do not mean that all eight T006 scientific dossiers have been completed or approved.
 
-## 4. Status vocabulary
+## 5. Status vocabulary
 
 - `CANDIDATE`: a credible source/product family has been identified.
 - `SELECTED_PENDING_REVIEW`: a specific product/version and study scope have been selected, but review is incomplete.
@@ -45,7 +49,7 @@ These are data-discovery domains aligned with the repository's current world des
 
 Current catalog entries are **CANDIDATE** unless a profile explicitly states otherwise. No download, checksum, local data QA or independent scientific approval is claimed by this catalog commit.
 
-## 5. How to use the catalog
+## 6. How to use the catalog
 
 1. Read the world profile and confirm its research question and system boundary against the approved T006 dossier.
 2. Select an exact product, not just a portal. Record collection/version, variables, geography, time period, resolution, units and processing level.
@@ -58,7 +62,7 @@ Current catalog entries are **CANDIDATE** unless a profile explicitly states oth
 9. Connect Data IDs to T006 Data Inventory, T009 canonical variables and T010 cross-world interfaces.
 10. Obtain a separate review before using the dataset as scientific evidence or marking it approved.
 
-## 6. Storage policy
+## 7. Storage policy
 
 - Commit documentation, metadata, small examples, scripts and manifests to Git.
 - Do not commit large raw satellite, climate, lidar, raster or gridded model files by default.
@@ -67,7 +71,7 @@ Current catalog entries are **CANDIDATE** unless a profile explicitly states oth
 - Keep raw source immutable. Store transformations as reproducible scripts and derived outputs separately.
 - Never commit API keys, access tokens, personal data or restricted data.
 
-## 7. Visualization versus simulation fitness
+## 8. Visualization versus simulation fitness
 
 | Use | Typical requirement | Common failure |
 |---|---|---|
@@ -76,7 +80,7 @@ Current catalog entries are **CANDIDATE** unless a profile explicitly states oth
 
 Resampling a raster to smaller pixels does not create new information. Converting a dataset to Unity/GAMA formats does not improve its scientific quality.
 
-## 8. Cross-world connections to investigate
+## 9. Cross-world connections to investigate
 
 These are candidate interfaces, not approved causal claims:
 - AQUA ↔ TERRA: precipitation, runoff, soil moisture and catchment structure.
@@ -90,11 +94,11 @@ These are candidate interfaces, not approved causal claims:
 
 Each interface requires matching variable semantics, units, spatial/temporal support and provenance under T010.
 
-## 9. Source citation and licensing
+## 10. Source citation and licensing
 
 Each world profile links to an official portal or primary institutional source where possible. Before acquisition, inspect the exact product-level documentation and terms. This catalog does not grant rights to redistribute source files and does not replace attribution requirements.
 
-## 10. Current completion boundary
+## 11. Current completion boundary
 
 Completed in this package:
 - Eight world-specific explanatory profiles.
