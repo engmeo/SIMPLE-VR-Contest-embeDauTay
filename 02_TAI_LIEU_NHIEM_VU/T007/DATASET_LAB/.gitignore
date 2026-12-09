@@ -1,0 +1,11 @@
+# Never commit real/raw datasets, even if small.
+data/raw/
+data/processed/
+data/restricted/
+*.tif
+*.tiff
+*.nc
+*.grib
+*.hdf
+*.h5
+*.parquet
