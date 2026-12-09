@@ -1,65 +1,60 @@
 # T009 — World State Data Dictionary
 
-## 1. Thông tin và yêu cầu gốc
-| Trường | Giá trị |
-|---|---|
-| Nhóm | Nền tảng toàn dự án |
-| Owner | Chưa ghi |
-| Trạng thái | Chưa hoàn thành |
-| Đầu ra | World State Data Dictionary |
+**Version:** 0.1.0 | **Status:** DRAFT / DOMAIN REVIEW REQUIRED
 
-**Mô tả gốc:** Xây dựng từ điển biến trạng thái dùng chung. Với mỗi biến phải có tên, định nghĩa, đơn vị, kiểu dữ liệu, phạm vi giá trị, vị trí không gian và thời điểm cập nhật. Ví dụ: water_discharge, soil_moisture, PM2.5, energy_demand.
+## Mục tiêu và ranh giới
 
-**Nghiệm thu gốc:** Không có biến trùng tên nhưng khác ý nghĩa; đơn vị và kiểu dữ liệu rõ ràng; các biến trao đổi giữa thế giới có thể ánh xạ được.
+T009 tạo từ điển biến chuẩn cho input, state và output của các World Module. Mỗi biến có ID/tên duy nhất, định nghĩa, kiểu dữ liệu, đơn vị, quantity kind, miền giá trị hoặc điều kiện kiểm tra, temporal/spatial semantics và update cadence.
 
-## 2. Mục tiêu
-Data dictionary (từ điển dữ liệu) là định nghĩa chính thức của từng trường dữ liệu. Nó ngăn hai module dùng cùng tên nhưng khác ý nghĩa, hoặc cùng đại lượng nhưng khác đơn vị. Ví dụ water_level là mực nước, water_discharge là lưu lượng; power là công suất, energy là năng lượng.
+T009 không tạo phương trình khoa học, không xác nhận dữ liệu/model đã đúng, không chọn prototype, và không tự cấp quyền trao đổi biến giữa các world. T010 chịu trách nhiệm producer/consumer, causal mapping, unit conversion, spatial mapping và time alignment. T110 chịu trách nhiệm JSON Schema runtime cho state/event/intervention/cross-world payload.
 
-## 3. Trường bắt buộc mỗi biến
-- Canonical name: tên chuẩn duy nhất, dùng snake_case.
-- Display name: tên hiển thị.
-- Definition: đại lượng thực sự biểu diễn.
-- World/domain: thế giới sở hữu.
-- Data type: float, integer, boolean, string, enum, geometry…
-- Unit: đơn vị rõ ràng.
-- Valid range: miền giá trị hoặc điều kiện kiểm tra.
-- Spatial semantics: điểm, tuyến, polygon, raster cell, lưu vực hay toàn vùng.
-- Temporal semantics: timestep, timestamp, interval, timezone.
-- Aggregation: mean/sum/min/max/last nếu có.
-- Provenance: Data ID hoặc assumption ID từ T007.
-- Status/owner/version: trạng thái phê duyệt, người phụ trách và phiên bản.
-- Null/nodata rules: phân biệt thiếu dữ liệu với giá trị 0.
+## Thứ bậc nguồn
 
-## 4. Quy trình
-1. Thu thập biến từ hồ sơ khoa học, model GAMA, GIS, UI và interface.
-2. Chọn tên chuẩn; tránh tên mơ hồ như value, level, rate.
-3. Viết định nghĩa vật lý/nghiệp vụ, không chỉ dịch tên.
-4. Chốt kiểu dữ liệu, đơn vị, quy ước dấu và miền hợp lệ.
-5. Xác định không gian và thời gian của giá trị.
-6. Quy định phép tổng hợp/chuyển đổi; không cộng biến khác đơn vị.
-7. Gắn nguồn/giả định và owner.
-8. Rà trùng tên/trùng nghĩa, lập mapping tên cũ sang tên chuẩn.
-9. Phát hành version; thay đổi phá vỡ tương thích phải tăng major version và thông báo consumer.
+1. Concept Note: chủ đề world, gameplay, can thiệp, simulation feedback, world-state update và Impact Passport.
+2. Team Task Breakdown: yêu cầu và tiêu chí nghiệm thu T009.
+3. T007: evidence class, provenance, assumption, uncertainty, missing-data semantics.
+4. T006: candidate domain variables, subject to scope/domain review.
+5. Dataset candidates ở T007 chưa phải dataset đã được phê duyệt.
 
-## 5. Ví dụ định nghĩa minh họa
-| Tên | Định nghĩa | Type | Unit | Không gian/thời gian |
-|---|---|---|---|---|
-| water_discharge | Thể tích nước qua mặt cắt trong một đơn vị thời gian | float | m³/s | river reach / timestep |
-| soil_moisture | Hàm lượng nước trong đất theo định nghĩa dataset | float | m³/m³ hoặc % (phải chọn rõ) | soil cell / timestep |
-| pm25_concentration | Nồng độ khối lượng PM2.5 trong không khí | float | µg/m³ | grid cell / timestep |
-| energy_demand | Nhu cầu năng lượng trong khoảng xác định | float | kWh/interval hoặc kW (không trộn) | zone / interval |
+**Scope correction cần theo dõi:** Concept Note định nghĩa INFERNO — THE CHANGING CLIMATE: climate change, temperature, drought, melting ice và long-term climate scenarios. PR #11's merged INFERNO dossier lại mô tả wildfire/fire spread. Từ điển này theo Concept Note; không dùng wildfire variables làm canonical INFERNO variables. Dossier cần correction có tracking riêng.
 
-Đây là ví dụ cấu trúc, không phải khẳng định dữ liệu dự án đã có.
+OMEGA dossier tự ghi municipal solid waste/MFA baseline là scope-review-required; các biến OMEGA ở đây chỉ là đề xuất.
 
-## 6. Tiêu chí nghiệm thu
-- [ ] Có danh mục biến cho tám thế giới.
-- [ ] Mỗi biến có definition, type, unit, range, spatial và temporal semantics.
-- [ ] Phân biệt đại lượng dễ nhầm.
-- [ ] Không có tên trùng nghĩa mơ hồ hoặc cùng tên khác ý nghĩa.
-- [ ] Null, nodata, missing và zero được định nghĩa.
-- [ ] Biến liên thế giới có producer/consumer và mapping.
-- [ ] Có versioning và deprecation policy.
-- [ ] Có thể dùng từ điển để validate payload ở T110.
+## Quy ước
 
-## 7. Phụ thuộc và bàn giao
-Nhận biến từ T006/T013–T082, phối hợp T007 và T010; cung cấp đầu vào cho T110–T113, T114 và T126. Bàn giao file dễ tra cứu và quy trình đề xuất/duyệt biến mới.
+- variable_id: ID bất biến dạng WORLD.DOMAIN.CONCEPT, ví dụ AQUA.WATER.DISCHARGE.
+- variable_name: lowercase snake_case, world-prefixed, ví dụ aqua_discharge.
+- semantic_role: INPUT, STATE, OUTPUT. Một biến có thể có nhiều role trong các model context khác nhau.
+- quantity_kind: phân biệt state, concentration, mass, mass_rate, volume, volume_rate, depth, area, temperature, temperature_difference, fraction, index, count, category, energy và power.
+- Không gộp concentration/load/stock/flow/rate/cumulative total/index.
+- Không tự đặt numeric range nếu nguồn/định nghĩa không hỗ trợ.
+- Update frequency là cadence của model/application, không nhất thiết là tần suất đo của dataset.
+- Spatial support phải nêu rõ station/point, reach/line, catchment/polygon, raster cell/grid, facility, network segment hoặc region.
+- Temporal support phải nêu instant, interval mean/sum, event total, period statistic hoặc climate/scenario period.
+
+## Missing, provenance và uncertainty
+
+Dùng T007 evidence classes: OBSERVED, MODEL_OUTPUT, DERIVED, ASSUMPTION, ILLUSTRATIVE. Mỗi giá trị thực tế vẫn cần Data ID/Assumption ID riêng. NOT_REPORTED = nguồn không báo cáo; NOT_ASSESSED = nhóm chưa đánh giá; NOT_APPLICABLE = không áp dụng; blank = chưa nhập. Null phải có missing_reason; zero là giá trị thực, không phải sentinel.
+
+## Bộ bàn giao
+
+- T009_World_State_Data_Dictionary.csv — canonical variable registry.
+- T009_Dictionary_Record_Schema.json — JSON Schema kiểm tra một dictionary record, không phải runtime World State schema.
+- T009_World_State_Envelope.md — semantic envelope và ranh giới trách nhiệm T007/T009/T010/T110.
+- T009_Variable_Entry_Template.csv — mẫu thêm biến mới.
+
+## Acceptance checklist
+
+- [ ] Mỗi biến có ID/tên duy nhất.
+- [ ] Có definition, type, unit, quantity kind, role.
+- [ ] Có range hoặc validation rule; unknown không bị bịa.
+- [ ] Có spatial/temporal semantics và update cadence.
+- [ ] Có missing/evidence/provenance/uncertainty semantics theo T007.
+- [ ] Tên/ý nghĩa không xung đột; có version/deprecation policy.
+- [ ] Domain owners review, đặc biệt INFERNO và OMEGA.
+- [ ] T010 chỉ map causal links đã có căn cứ.
+- [ ] T110 tạo runtime schemas và validation tests.
+
+**Status note:** Các biến trong CSV hiện là PROPOSED, chưa được domain expert sign-off, chưa có selected dataset IDs, chưa xác nhận calibration/validation. Danh mục bao phủ 8 world để phục vụ architecture, không đồng nghĩa prototype phải triển khai đủ 8 world.
+
+**Next task theo lộ trình: T010 — Cross-world Interface Specification.**
