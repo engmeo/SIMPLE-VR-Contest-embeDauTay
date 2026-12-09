@@ -1,7 +1,7 @@
 # T007 — Nguồn gốc dữ liệu và sổ đăng ký giả định
 
 **Tên tiếng Anh:** Data Provenance & Assumption Register  
-**Phiên bản bộ tài liệu:** 1.0.0  
+**Phiên bản bộ tài liệu:** 1.1.0  
 **Phạm vi:** Nền tảng dữ liệu dùng chung cho toàn dự án  
 **Trạng thái:** Hoàn thành bộ quy tắc và biểu mẫu; chưa có nghĩa là mọi dataset/giả định của tám thế giới đã được nhập.
 
@@ -21,6 +21,8 @@ Nếu không trả lời được, không được trình bày con số đó nh�
 6. [Checklist nghiệm thu và self-review](T007_Acceptance_Checklist.md).
 7. [Báo cáo bàn giao](T007_Handover_Report.md).
 8. [Script kiểm tra CSV](scripts/validate_t007_registers.py).
+9. [Mapping tiêu chuẩn và tài liệu tham chiếu](T007_Standards_References_Mapping.md).
+10. [Danh mục khám phá nguồn dữ liệu ứng viên](T007_Data_Source_Discovery_Register.md).
 
 ## 3. Năm nhãn bằng chứng
 
@@ -44,13 +46,19 @@ Nhãn phải phản ánh nguồn gốc thực tế. Import một file vào GAMA 
 
 Hai file CSV là biểu mẫu trống để sao chép và điền. Không ghi dữ liệu dự án giả vào biểu mẫu gốc.
 
-## 5. Phạm vi và giới hạn
+## 5. Nền tảng tiêu chuẩn và nguồn tham chiếu
+
+T007 hiện có mapping giữa các trường/quy tắc nội bộ với W3C PROV, Dublin Core, FAIR, DataCite, ISO 19115-1, ISO 19157-1, JCGM GUM và tài liệu license liên quan. Xem [Standards & References Mapping](T007_Standards_References_Mapping.md). Đây là mapping thiết kế, không phải chứng nhận tuân thủ toàn bộ tiêu chuẩn.
+
+Danh mục nguồn ứng viên theo world được ghi tại [Data Source Discovery Register](T007_Data_Source_Discovery_Register.md). Các mục trong đó mới là đầu mối tìm kiếm; chưa phải dataset đã được tải, kiểm tra và phê duyệt. Phạm vi NOVA và OMEGA chưa được định nghĩa trong T006 nên chưa gán nguồn chuyên ngành cho hai world này.
+
+## 6. Phạm vi và giới hạn
 
 T007 cung cấp quy tắc, cấu trúc metadata, biểu mẫu và kiểm tra cú pháp cơ bản. T007 không tự thu thập dữ liệu, không xác nhận giấy phép thay cho chủ sở hữu dữ liệu, không định lượng uncertainty khi nguồn không cung cấp và không hoàn thành register cho cả tám thế giới.
 
 Mọi bản ghi thực tế cần được thành viên phụ trách dữ liệu nhập, gắn bằng chứng nguồn và review. Dữ liệu thiếu nguồn phải được giữ ở trạng thái chưa xác minh hoặc thay bằng ASSUMPTION/ILLUSTRATIVE phù hợp; không tự tạo URL, DOI, license, sai số hay số đo.
 
-## 6. Liên kết với nhiệm vụ khác
+## 7. Liên kết với nhiệm vụ khác
 
 | Task | Quan hệ |
 |---|---|
@@ -61,6 +69,9 @@ Mọi bản ghi thực tế cần được thành viên phụ trách dữ liệu
 | T010 | Cross-world data contract phải mang theo Data ID/provenance/uncertainty phù hợp |
 | T083–T088, T094–T100 | Mô hình GAMA và pipeline GIS cần tham chiếu register thay vì chép nguồn rời rạc |
 
-## 7. Trạng thái nghiệm thu
+## 8. Trạng thái nghiệm thu
 
 Bộ tài liệu và biểu mẫu T007 có thể được nghiệm thu ở cấp **documentation/tooling package** sau khi checklist và script kiểm tra đạt. Không được suy diễn điều đó thành “mọi dữ liệu dự án đã có nguồn” hoặc “mọi giả định đã được chuyên gia phê duyệt”.
+
+
+**Trạng thái phiên bản 1.1.0 (2026-12-09):** đã bổ sung mapping tham chiếu và danh mục nguồn ứng viên; vẫn chưa có dataset dự án được nhập và phê duyệt cho tám world.
