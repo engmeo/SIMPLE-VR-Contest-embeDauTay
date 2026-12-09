@@ -1,12 +1,12 @@
 # Project Assurance, Standards & Licensing Register
 
 **Document set:** ASSURANCE-001  
-**Revision:** 1.1.1-draft  
+**Revision:** 1.1.2-draft  
 **Assessment date:** 2026-12-09  
 **Status:** Internal evidence-based assessment; not certification, legal opinion or independent audit.
 
 ## 1. Purpose
-This register consolidates evidence for T004–T007 and T009–T011. A merged PR or passing structural CI does not automatically complete a task, prove scientific correctness, clear rights or verify runtime integration.
+This register consolidates evidence for T004–T011. A merged PR or passing structural CI does not automatically complete a task, prove scientific correctness, clear rights or verify runtime integration.
 
 ## 2. Status vocabulary
 - DOCUMENTED — controlled document/design exists.
@@ -27,11 +27,10 @@ This register consolidates evidence for T004–T007 and T009–T011. A merged PR
 | T005 Repository convention | STRUCTURALLY_VERIFIED within scoped checks; self-review | Naming, folder ownership, templates, paths, Draw.io, internal links, asset registry and CI; PR #19 fixed handover relative links, CI run 48266252607 passed | Independent onboarding, real RAW immutability, LFS storage, specialist security scan and GAMA/Unity runtime not verified |
 | T006 Scientific dossiers | CONCEPT-ALIGNED DOCUMENTATION BASELINE | PR #14 corrected INFERNO, AQUA and root README scope; OMEGA explicitly provisional | Domain-expert sign-off, mission traceability, selected data, calibration and validation pending |
 | T007 Data provenance/catalog/lab | STRUCTURALLY_VERIFIED TOOLING ONLY | Provenance policy/schema, source discovery, 29 candidate datasets, Dataset Lab, synthetic demo and CI | Candidate ≠ acquired/approved dataset; product-level legal clearance, real-data QA, domain sign-off and deployed adapters pending |
+| T008 Scientific review governance | PROCESS DOCUMENTED / REVIEWERS NOT ASSIGNED | Eight-world competence/review-scope matrix, review record template, validator and CI run 48266860426 | No reviewer has accepted; no scientific review findings or approvals exist |
 | T009 World State dictionary | STRUCTURALLY_VERIFIED for current checks; DRAFT | 23 proposed variables, normalized-record JSON Schema, CSV validator, 8 unit tests and CI run 48265435414 | All variables PROPOSED; domain review, source binding, complete mission coverage and runtime schema pending |
 | T010 Cross-world protocol | STRUCTURALLY_VERIFIED for current checks; NO LINK APPROVED | Interface specification, contract schema/template/register, validator and CI run 48264858407 | TERRA→AQUA consumer variable absent; no causal link approved; no runtime adapters or domain sign-off |
 | T011 Prototype selection | STRUCTURALLY_VERIFIED for matrix structure; PROVISIONAL | Eight-world matrix plus NEXUS/ORION, decision record, validator and CI run 48265082435 | Owner sign-off, approved end-to-end mission chain, data readiness and measured effort estimates pending |
-
-T008 remains a separate scientific governance/review task and is not marked complete.
 
 ## 4. Standards and reference maturity
 See STANDARDS_REGISTER.csv. It distinguishes mapped/adapted concepts from partial implementation, conformance assessment and certification. No ISO, W3C, FAIR, DataCite, SPDX, OGC or other international certification is claimed.
