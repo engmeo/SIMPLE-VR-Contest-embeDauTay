@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nexus/t110/world-state.schema.json",
+  "title": "NEXUS World State Message",
+  "allOf": [
+    {
+      "$ref": "common-envelope.schema.json"
+    }
+  ],
+  "properties": {
+    "message_type": {
+      "const": "world_state"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_state_id",
+        "dictionary_version",
+        "values"
+      ],
+      "properties": {
+        "world_state_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dictionary_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/valueRecord"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "valueRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variable_id",
+        "value",
+        "unit",
+        "temporal_support",
+        "spatial_support",
+        "evidence_class",
+        "uncertainty_status",
+        "quality_status"
+      ],
+      "properties": {
+        "variable_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$"
+        },
+        "value": {
+          "type": [
+            "number",
+            "integer",
+            "string",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "temporal_support": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spatial_support": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_class": {
+          "enum": [
+            "OBSERVED",
+            "MODEL_OUTPUT",
+            "DERIVED",
+            "ASSUMPTION",
+            "ILLUSTRATIVE"
+          ]
+        },
+        "data_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "assumption_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "uncertainty_status": {
+          "enum": [
+            "REPORTED",
+            "NOT_REPORTED",
+            "NOT_ASSESSED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "uncertainty": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "quality_status": {
+          "enum": [
+            "VALID",
+            "SUSPECT",
+            "INVALID",
+            "STALE",
+            "NOT_ASSESSED"
+          ]
+        },
+        "missing_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
