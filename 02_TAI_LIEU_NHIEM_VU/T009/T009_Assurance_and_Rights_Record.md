@@ -3,14 +3,14 @@
 **Status:** STRUCTURALLY VERIFIED / DRAFT / DOMAIN REVIEW REQUIRED
 
 ## Delivered
-- 23 proposed canonical variable records across eight worlds.
+- 24 proposed canonical variable records across eight worlds.
 - CSV dictionary and variable-entry template.
 - JSON Schema Draft 2020-12 for one normalized dictionary record.
 - Semantic envelope describing T007/T009/T010/T110 responsibilities.
 - Standard-library validator and unit tests.
 
 ## Verification evidence
-GitHub Actions run 48265435414 passed:
+GitHub Actions run 48274039522 passed:
 1. JSON Schema file parse.
 2. Validation of the actual repository CSV dictionary.
 3. Eight unit tests, including repository dictionary validation, uniqueness, invalid roles/evidence, missing definitions, NaN bounds and integer-bound semantics.
@@ -30,7 +30,7 @@ The dictionary and envelope are project documentation/data-model artifacts. A li
 ## Remaining actions
 1. Trace every variable to an approved Concept Note mission, intervention, simulation output, cross-world impact or Impact Passport field.
 2. Review quantity kind, type, unit, range, temporal/spatial support, cadence and missing policy with domain owners.
-3. Obtain domain sign-off; all current records remain PROPOSED.
+3. Obtain domain sign-off; all 24 records remain PROPOSED.
 4. Add source_data_ids only after exact dataset product approval in T007.
 5. T010 must define producer/consumer mappings and authorize only justified transfers.
 6. T110 must define versioned runtime schemas and positive/negative tests.
