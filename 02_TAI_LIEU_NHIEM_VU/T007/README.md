@@ -52,7 +52,7 @@ Hai file CSV là biểu mẫu trống để sao chép và điền. Không ghi d�
 
 T007 hiện có mapping giữa các trường/quy tắc nội bộ với W3C PROV, Dublin Core, FAIR, DataCite, ISO 19115-1, ISO 19157-1, JCGM GUM và tài liệu license liên quan. Xem [Standards & References Mapping](T007_Standards_References_Mapping.md). Đây là mapping thiết kế, không phải chứng nhận tuân thủ toàn bộ tiêu chuẩn.
 
-Danh mục nguồn ứng viên theo world được ghi tại [Data Source Discovery Register](T007_Data_Source_Discovery_Register.md). Các mục trong đó mới là đầu mối tìm kiếm; chưa phải dataset đã được tải, kiểm tra và phê duyệt. Phạm vi NOVA và OMEGA chưa được định nghĩa trong T006 nên chưa gán nguồn chuyên ngành cho hai world này.
+Danh mục nguồn ứng viên theo world được ghi tại [Data Source Discovery Register](T007_Data_Source_Discovery_Register.md). Các mục trong đó mới là đầu mối tìm kiếm; chưa phải dataset đã được tải, kiểm tra và phê duyệt. Phạm vi NOVA và OMEGA chưa được định nghĩa chính thức trong T006. Vì T002 có ví dụ minh họa về phát triển đô thị tại NOVA, T007 ghi nhận GHSL như một đầu mối khám phá rất sơ bộ, không phải xác nhận chủ đề hay dataset đã chọn. OMEGA vẫn chưa có nguồn ứng viên chuyên ngành.
 
 ## 6. Phạm vi và giới hạn
 
