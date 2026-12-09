@@ -5,7 +5,7 @@
 | Task | T007 — Data Provenance & Assumption Register |
 | Package version | 1.0.0 |
 | Review type | Internal documentation and tooling QA |
-| Review date | 2026-12-08 |
+| Review date | 2026-12-09 |
 | Disposition | PASS WITH LIMITATIONS — document/tooling package |
 
 ## 1. Đối chiếu yêu cầu gốc
@@ -75,3 +75,19 @@ Không có GitHub Actions/CI result được dùng làm bằng chứng cho lần
 Self-review nội bộ không phải independent scientific review.
 
 **Xác minh sau merge:** cả 9 file thuộc phạm vi T007 đã được fetch lại thành công từ `main` ngày 2026-12-08. Không có GitHub Actions workflow run cho merge commit; kết quả kiểm tra là smoke test cục bộ đã mô tả ở trên.
+
+
+## 6. Bổ sung phiên bản 1.1.0 — nguồn tham chiếu và cổng duyệt
+
+- [x] Có Standards & References Mapping: phân biệt chuẩn ngoài, nguyên tắc hướng dẫn và quy ước nội bộ.
+- [x] Có kiểm tra phiên bản/hiện trạng của DataCite 4.7, ISO 19115-1 (bản xuất bản và draft thế hệ mới), ISO 19157-1:2023 và JCGM GUM.
+- [x] Có cảnh báo không dùng FAIR như chứng nhận độ chính xác; không dùng SPDX thay license dữ liệu; không xem PROV/Dublin Core/DataCite là các chuẩn thay thế nhau.
+- [x] Có Data Source Discovery Register với candidate portals và giới hạn nguồn đã xác minh ở cấp portal/product family.
+- [x] Hai world chưa có định nghĩa trong T006 (NOVA, OMEGA) được giữ trạng thái BLOCKED, không gán chủ đề hoặc nguồn bằng suy đoán.
+- [x] Data Register mở rộng trường quality, representativeness, uncertainty, license evidence và review evidence; validator cập nhật schema tương ứng.
+- [ ] Chưa có dataset cụ thể được chọn, tải, hash, điền và phê duyệt cho tám world.
+- [ ] Chưa có independent scientific review hoặc legal review thực tế.
+
+## 7. Kết luận nghiệm thu phiên bản 1.1.0
+
+**PASS WITH LIMITATIONS — source-backed documentation/tooling enhancement.** Mapping tham chiếu và shortlist nguồn đã được bổ sung. Đây không phải nghiệm thu dataset, không chứng nhận tuân thủ đầy đủ tiêu chuẩn, không phải legal clearance và không thay thế scientific review. Việc hoàn thành data population phải được theo dõi bằng các bản ghi dataset thực tế và review evidence.
