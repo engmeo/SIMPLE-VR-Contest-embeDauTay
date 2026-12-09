@@ -1,6 +1,6 @@
 # T009 — World State Data Dictionary
 
-**Version:** 0.1.0 | **Status:** DRAFT / DOMAIN REVIEW REQUIRED
+**Version:** 0.1.1 | **Status:** DRAFT / DOMAIN REVIEW REQUIRED
 
 ## Mục tiêu và ranh giới
 T009 tạo từ điển biến chuẩn cho input, state và output của các World Module. Mỗi biến có ID/tên duy nhất, định nghĩa, kiểu dữ liệu, đơn vị, quantity kind, miền giá trị hoặc điều kiện kiểm tra, temporal/spatial semantics và update cadence.
@@ -17,6 +17,9 @@ T009 không tạo phương trình khoa học, không xác nhận dữ liệu/mod
 **Scope alignment:** INFERNO follows THE CHANGING CLIMATE in the Concept Note (climate change, temperature, drought, ice melt and long-term climate scenarios). The corrective T006 dossier is in PR #14. The dictionary does not use wildfire variables as canonical INFERNO variables.
 
 OMEGA scope remains provisional; current OMEGA variables are proposals pending owner sign-off.
+
+## TERRA → AQUA sediment interface candidate
+AQUA.SEDIMENT.RECEIVED_MASS is a proposed receiving-boundary event/period mass (t), paired only as a candidate with TERRA.SEDIMENT.OUTLET_LOAD (t per matching event/period). It is deliberately not a concentration, turbidity, water discharge, water level or microplastic measurement. The variable exists to make the interface typed and traceable; its presence does not prove the Concept Note mission includes sediment transport, nor approve routing, retention or implementation. Both variables remain PROPOSED.
 
 ## Quy ước
 - variable_id: ID bất biến dạng WORLD.DOMAIN.CONCEPT.
@@ -53,6 +56,6 @@ The CSV is the authoring format. Empty allowed_min/allowed_max/source_data_ids c
 - [ ] T010 maps only causally supported links.
 - [ ] T110 creates runtime schemas and validation tests.
 
-**Status:** All current dictionary records are PROPOSED. Domain expert sign-off, selected dataset IDs, calibration and validation remain pending. Eight-world coverage is for architecture and does not imply eight playable worlds in the first prototype.
+**Status:** All current dictionary records are PROPOSED (24 records, including one conditional AQUA sediment-interface endpoint). Domain expert sign-off, selected dataset IDs, calibration and validation remain pending. Eight-world coverage is for architecture and does not imply eight playable worlds in the first prototype.
 
 **Next task:** T010 — Cross-world Interface Specification.

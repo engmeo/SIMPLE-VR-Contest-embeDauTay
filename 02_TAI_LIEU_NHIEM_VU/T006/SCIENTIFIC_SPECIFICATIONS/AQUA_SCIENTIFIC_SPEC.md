@@ -37,6 +37,7 @@ Microplastics require explicit particle size range, shape, polymer identificatio
 |---|---|---|
 | Named pollutant concentration | Concentration of a named chemical/indicator | e.g. mg/L; pollutant, matrix, method and averaging period required |
 | Pollutant load | Mass transported across a named boundary over time | e.g. kg/day; flow and concentration must align |
+| Received sediment mass (conditional) | Sediment mass received at a named AQUA inflow boundary over the same declared event/period | t/event or t/period; candidate interface only, not concentration/turbidity; routing and retention required before model use |
 | Microplastic abundance in water | Count of particles within declared size range and method | particles/m³; size range, polymer/shape method required |
 | Microplastic abundance in sediment | Count per dry sediment mass | particles/kg dry sediment; not interchangeable with water |
 | Dissolved oxygen | Oxygen concentration at declared depth/time | mg/L; sampling method and depth required |
@@ -67,7 +68,7 @@ Candidate interfaces for T010 review:
 - NOVA → AQUA: stormwater/outfall/wastewater loads only if the urban mission and data include them.
 - AQUA ↔ GAIA: aquatic habitat/wetland indicators only with compatible ecological definitions and spatial support.
 
-No coupling is authorized by this dossier alone.
+No coupling is authorized by this dossier alone. The TERRA → AQUA event-mass endpoint is a typed candidate only; mission inclusion, boundary mapping and routing/retention require T010 review.
 
 ## Data quality, uncertainty and validation
 
