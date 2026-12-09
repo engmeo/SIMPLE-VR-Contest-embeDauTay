@@ -21,8 +21,10 @@ Nếu không trả lời được, không được trình bày con số đó nh�
 6. [Checklist nghiệm thu và self-review](T007_Acceptance_Checklist.md).
 7. [Báo cáo bàn giao](T007_Handover_Report.md).
 8. [Script kiểm tra CSV](scripts/validate_t007_registers.py).
-9. [Mapping tiêu chuẩn và tài liệu tham chiếu](T007_Standards_References_Mapping.md).
-10. [Danh mục khám phá nguồn dữ liệu ứng viên](T007_Data_Source_Discovery_Register.md).
+9. [Regression tests](tests/test_validate_t007_registers.py).
+10. [GitHub Actions validation workflow](../../.github/workflows/t007-validation.yml).
+11. [Mapping tiêu chuẩn và tài liệu tham chiếu](T007_Standards_References_Mapping.md).
+12. [Danh mục khám phá nguồn dữ liệu ứng viên](T007_Data_Source_Discovery_Register.md).
 
 ## 3. Năm nhãn bằng chứng
 
