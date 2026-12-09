@@ -18,6 +18,8 @@ Bàn giao bộ quy tắc và công cụ để quản lý nguồn gốc dữ li�
 | Assumption Register CSV | Mẫu đăng ký giả định |
 | Acceptance Checklist | Kiểm tra yêu cầu và chất lượng |
 | Validator script | Kiểm tra cấu trúc CSV, ID, class/status, quality/legal review fields và điều kiện cơ bản cho APPROVED |
+| Regression tests | Kiểm tra template trống, bản ghi DRAFT, duplicate ID và các cổng APPROVED |
+| GitHub Actions workflow | Tự động compile validator, chạy regression tests và kiểm tra hai template trống |
 | Standards & References Mapping | Traceability từ quy tắc/trường T007 tới nguồn chuẩn, phạm vi và giới hạn |
 | Data Source Discovery Register | Danh mục portal/product family ứng viên, caveat và quy trình admission |
 
@@ -72,3 +74,8 @@ Có thể đóng T007 ở cấp document/tooling package sau khi tất cả deli
 - NOVA và OMEGA chưa có nguồn vì T006 chưa định nghĩa chủ đề/phạm vi của hai world.
 - Các chuẩn được mapping ở mức thiết kế. Chưa triển khai PROV-O RDF, DataCite schema serialization hay ISO metadata XML profile; không tuyên bố full conformance.
 - T007 chỉ có thể được gọi là **documentation/tooling package có source traceability**. Dataset population, legal review và scientific approval vẫn pending.
+
+
+### Kiểm thử tự động
+
+Đã thêm `tests/test_validate_t007_registers.py` và `.github/workflows/t007-validation.yml`. Workflow được cấu hình chạy khi PR/push thay đổi T007. Trạng thái PASS chỉ được ghi sau khi lấy được kết quả run thực tế; không dùng kết quả smoke test của phiên bản 1.0.0 thay cho bản 1.1.0.
