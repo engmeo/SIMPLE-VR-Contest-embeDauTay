@@ -1,7 +1,7 @@
 # T007 — Nguồn gốc dữ liệu và sổ đăng ký giả định
 
 **Tên tiếng Anh:** Data Provenance & Assumption Register  
-**Phiên bản bộ tài liệu:** 1.2.0  
+**Phiên bản bộ tài liệu:** 1.3.0  
 **Phạm vi:** Nền tảng dữ liệu dùng chung cho toàn dự án  
 **Trạng thái:** Hoàn thành bộ quy tắc và biểu mẫu; chưa có nghĩa là mọi dataset/giả định của tám thế giới đã được nhập.
 
@@ -28,6 +28,7 @@ Nếu không trả lời được, không được trình bày con số đó nh�
 13. [Dataset Catalog — hướng dẫn theo tám thế giới](DATASET_CATALOG/README.md).
 14. [Dataset Acquisition Checklist](DATASET_CATALOG/DATASET_ACQUISITION_CHECKLIST.md).
 15. [Dataset Catalog Status](DATASET_CATALOG/DATASET_CATALOG_STATUS.md).
+16. [Machine-readable Dataset Candidates CSV](DATASET_CATALOG/DATASET_CANDIDATES.csv).
 
 ## 3. Năm nhãn bằng chứng
 
@@ -79,4 +80,4 @@ Mọi bản ghi thực tế cần được thành viên phụ trách dữ liệu
 Bộ tài liệu và biểu mẫu T007 có thể được nghiệm thu ở cấp **documentation/tooling package** sau khi checklist và script kiểm tra đạt. Không được suy diễn điều đó thành “mọi dữ liệu dự án đã có nguồn” hoặc “mọi giả định đã được chuyên gia phê duyệt”.
 
 
-**Trạng thái phiên bản 1.2.0 (2026-12-09):** bổ sung Dataset Catalog với hồ sơ giải thích nguồn dữ liệu cho tám world và checklist thu thập. Đây là gói discovery/acquisition planning; chưa có tuyên bố rằng các file dữ liệu thô đã được tải, kiểm tra hoặc phê duyệt.
+**Trạng thái phiên bản 1.3.0 (2026-12-09):** bổ sung Dataset Catalog với hồ sơ giải thích nguồn dữ liệu cho tám world, danh mục ứng viên CSV có cấu trúc và checklist thu thập. Đây là gói discovery/acquisition planning; chưa có tuyên bố rằng các file dữ liệu thô đã được tải, kiểm tra hoặc phê duyệt.
