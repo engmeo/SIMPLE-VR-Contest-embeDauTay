@@ -1,0 +1,39 @@
+{
+  "data_id": "EXAMPLE-AQUA-001",
+  "world": "AQUA",
+  "dataset_name": "Synthetic point sample — NOT REAL OBSERVATION",
+  "provider": "Project-generated test fixture",
+  "source_url": "https://example.org/not-a-real-dataset",
+  "product_version": "synthetic-fixture-v1",
+  "variables": [
+    {"name": "value", "unit": "arbitrary_unit", "meaning": "synthetic scalar used only to test pipeline"}
+  ],
+  "spatial": {
+    "geometry": "point",
+    "crs": "LOCAL_CARTESIAN_TEST",
+    "aoi": "synthetic 2D test plane",
+    "resolution": "point sample"
+  },
+  "temporal": {
+    "start": null,
+    "end": null,
+    "support": "static synthetic fixture"
+  },
+  "license_review": {
+    "license_id": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Synthetic project fixture; no third-party source",
+    "review_status": "PENDING_REVIEW",
+    "reviewer": null,
+    "reviewed_at": null,
+    "evidence_url": null
+  },
+  "file": {
+    "path": "fixtures/synthetic_points.csv",
+    "sha256": null,
+    "size_bytes": null
+  },
+  "evidence_class": "ILLUSTRATIVE",
+  "intended_use": ["pipeline_test", "format_interoperability"],
+  "limitations": ["Not real-world data", "Not for scientific inference"]
+}
