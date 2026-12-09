@@ -23,7 +23,7 @@ T006 currently names the eight worlds but does not define their research questio
 | NOVA | Not formally defined in T006; T002 contains an explicitly illustrative urban-development example located in NOVA | GHSL built-up surface / population / settlement layers as a candidate only | PROVISIONAL LEAD — T002 example is not an approved world definition; confirm with world owner |
 | ATMOS | Atmosphere, weather, climate, air quality | Copernicus ERA5/ERA5-Land; national meteorological agency; suitable air-quality monitoring networks | PROVISIONAL — distinguish weather/climate from pollutant monitoring |
 | INFERNO | Wildfire, burned area, thermal anomalies (if fire is the intended topic) | NASA FIRMS; MODIS MCD64A1 burned-area product | PROVISIONAL — confirm fire is the intended system |
-| OMEGA | Not defined in T006 | No domain-specific source assigned | BLOCKED — define world concept first |
+| OMEGA | Materials, waste and resource cycles (repository-level world description; detailed T006 research question still pending) | World Bank What a Waste 3.0; OECD Municipal Waste; UNEP/IRP Global Material Flows; Vietnam NSO/agency waste statistics | CANDIDATE — domain aligned to repository README; define system boundary and variables in OMEGA dossier |
 | ENERGIA | Energy systems and renewable electricity | IRENA renewable electricity capacity/generation statistics; national energy statistics; grid operator data | PROVISIONAL — confirm energy-system boundary |
 
 ## 3. Candidate source catalogue
@@ -77,9 +77,19 @@ T002 uses urban development in NOVA as an **illustrative example**, not as an ap
 |---|---|---|---|
 | SRC-ENERGIA-01 | IRENA renewable electricity statistics | Renewable electricity capacity and generation by country, year and technology | Global country/area coverage and data from 2000 onward are described by IRENA's download tool. Statistics are not a complete representation of grid dispatch, reliability, costs or local access. | https://www.irena.org/Data/Downloads/Tools |
 
-### NOVA and OMEGA
+### OMEGA candidates — materials, waste and resource cycles
 
-OMEGA has no source family assigned yet. T006 does not define its research question or domain, and the available T001–T003 material does not establish one. A domain-specific source list would otherwise be a guess. NOVA has one provisional GHSL discovery lead only because T002 uses an urban-development example; this does not settle NOVA's official scope.
+The repository-level README describes OMEGA as “Vật liệu, chất thải và chu trình tài nguyên”. This is sufficient to discover relevant source families, but not to claim that the detailed scientific question, system boundary or variables have been approved in T006.
+
+| Candidate ID | Portal / product family | Potential use | Coverage and caveats | Official entry point |
+|---|---|---|---|---|
+| SRC-OMEGA-01 | World Bank What a Waste 3.0 / What a Waste Global Database | Country-level municipal solid waste generation, composition and treatment context | Country aggregates and projections must be distinguished from observations; inspect exact fields, reference years, codebook and CC BY 4.0 attribution for selected asset. Not facility-level data. | https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database |
+| SRC-OMEGA-02 | OECD Municipal Waste: Generation and Treatment | Waste generation and treatment/disposal time series | Country definitions and coverage differ; municipal waste excludes some industrial, construction and sewage streams. OECD Data Explorer exposes an SDMX API. | https://data-explorer.oecd.org/vis?bp=true&df%5Bag%5D=OECD.ENV.EPI&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_MUNW%40DF_MUNW&df%5Bvs%5D=1.0 |
+| SRC-OMEGA-03 | UNEP International Resource Panel Global Material Flows / materialflows.net | Domestic extraction, material consumption/footprint and national material-flow context | Macro-level national accounts, not local product/waste flows. Recent years may be estimates; inspect methodology and exact download terms. | https://www.materialflows.net/ |
+| SRC-OMEGA-04 | Vietnam NSO PX-Web table E14.93 — Disposing solid waste and waste water by types of urban areas | Vietnam statistical context by urban-area type and year | Table metadata currently says “Official statistics: No”; verify definitions, dimensions, completeness and source notes before treating values as official observations. | https://pxweb.nso.gov.vn/pxweb/en/Health%2C%20Culture%2C%20Sport%20and%20Living%20standard/Health%2C%20Culture%2C%20Sport%20and%20Living%20standard/E14.93.px/ |
+| SRC-OMEGA-05 | Vietnam environmental agency reports / National Statistics Office yearbooks | Documentary evidence and discovery of local data owners | Reports are not automatically machine-readable datasets; preserve exact table/page, reference year, scope and method. | https://vea.mae.gov.vn/ ; https://www.nso.gov.vn/en/statistic-book/ |
+
+NOVA still has one provisional GHSL discovery lead only because T002 uses an illustrative urban-development example; this does not settle NOVA's official scientific scope. See the [OMEGA Dataset Guide](DATASET_CATALOG/OMEGA/README.md) for variable distinctions and mass-balance cautions.
 
 ## 4. Required admission workflow for each selected dataset
 
@@ -132,6 +142,8 @@ For each selected dataset, retain:
 - ERA5 is reanalysis; do not label grid values as direct station observations.
 - GBIF occurrence records have sampling and reporting biases; do not interpret point density as abundance without a defensible method.
 - IRENA country-level capacity/generation statistics cannot by themselves support grid-level dispatch or reliability claims.
+- World Bank/OECD municipal-waste aggregates and UNEP/IRP national material-flow accounts describe different system boundaries; do not combine them into a single mass balance without explicit definitions and reconciliation.
+- The Vietnam NSO PX-Web E14.93 table metadata indicates “Official statistics: No”; inspect its metadata before use as official evidence.
 - GHSL's presence in the NOVA shortlist is based only on an illustrative T002 example; it must not be treated as confirmation of NOVA's scientific scope.
 
 ## 8. Evidence references
@@ -146,6 +158,10 @@ For each selected dataset, retain:
 - NASA FIRMS: https://firms.modaps.eosdis.nasa.gov/
 - MODIS MCD64A1: https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/MCD64A1/
 - IRENA download tools: https://www.irena.org/Data/Downloads/Tools
+- World Bank What a Waste Global Database: https://datacatalog.worldbank.org/search/dataset/0039597/what-a-waste-global-database
+- OECD Municipal Waste: https://data-explorer.oecd.org/vis?bp=true&df%5Bag%5D=OECD.ENV.EPI&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_MUNW%40DF_MUNW&df%5Bvs%5D=1.0
+- UNEP/IRP material flows: https://www.materialflows.net/
+- Vietnam NSO PX-Web E14.93: https://pxweb.nso.gov.vn/pxweb/en/Health%2C%20Culture%2C%20Sport%20and%20Living%20standard/Health%2C%20Culture%2C%20Sport%20and%20Living%20standard/E14.93.px/
 - European Commission JRC GHSL datasets: https://human-settlement.emergency.copernicus.eu/datasets.php
 
 **Final warning:** This document is a discovery shortlist, not a completed dataset inventory. Do not create OBSERVED records from these portal links alone.
