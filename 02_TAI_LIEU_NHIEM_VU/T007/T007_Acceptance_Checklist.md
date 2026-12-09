@@ -3,9 +3,9 @@
 | Trường | Giá trị |
 |---|---|
 | Task | T007 — Data Provenance & Assumption Register |
-| Package version | 1.0.0 |
+| Package version | 1.1.0 |
 | Review type | Internal documentation and tooling QA |
-| Review date | 2026-12-08 |
+| Review date | 2026-12-09 |
 | Disposition | PASS WITH LIMITATIONS — document/tooling package |
 
 ## 1. Đối chiếu yêu cầu gốc
@@ -55,6 +55,8 @@ Kết quả smoke test:
 
 Script chỉ kiểm tra cấu trúc và một số điều kiện completeness. Nó không kiểm tra URL/DOI có tồn tại, license có tương thích pháp lý, dữ liệu có chính xác hay mô hình có đúng khoa học.
 
+**Lưu ý phiên bản:** các smoke test được ghi ở mục 3 thuộc validator/package 1.0.0 trước khi mở rộng schema. Chúng không phải bằng chứng kiểm thử cho validator 1.1.0. Bản 1.1.0 bổ sung regression tests và GitHub Actions workflow; chỉ đánh dấu đạt sau khi workflow chạy thành công.
+
 ## 4. Giới hạn nghiệm thu
 
 T007 hoàn thành ở cấp tài liệu/công cụ. Việc nhập toàn bộ dữ liệu của tám thế giới, xác minh từng nguồn, kiểm tra license, đánh giá uncertainty và chuyên gia phê duyệt từng giả định là công việc vận hành tiếp theo; không được đánh dấu hoàn tất nếu chưa có bằng chứng tương ứng.
@@ -75,3 +77,22 @@ Không có GitHub Actions/CI result được dùng làm bằng chứng cho lần
 Self-review nội bộ không phải independent scientific review.
 
 **Xác minh sau merge:** cả 9 file thuộc phạm vi T007 đã được fetch lại thành công từ `main` ngày 2026-12-08. Không có GitHub Actions workflow run cho merge commit; kết quả kiểm tra là smoke test cục bộ đã mô tả ở trên.
+
+
+## 6. Bổ sung phiên bản 1.1.0 — nguồn tham chiếu và cổng duyệt
+
+- [x] Có Standards & References Mapping: phân biệt chuẩn ngoài, nguyên tắc hướng dẫn và quy ước nội bộ.
+- [x] Có kiểm tra phiên bản/hiện trạng của DataCite 4.7, ISO 19115-1 (bản xuất bản và draft thế hệ mới), ISO 19157-1:2023 và JCGM GUM.
+- [x] Có cảnh báo không dùng FAIR như chứng nhận độ chính xác; không dùng SPDX thay license dữ liệu; không xem PROV/Dublin Core/DataCite là các chuẩn thay thế nhau.
+- [x] Có Data Source Discovery Register với candidate portals và giới hạn nguồn đã xác minh ở cấp portal/product family.
+- [x] Hai world chưa có định nghĩa trong T006 (NOVA, OMEGA) được giữ trạng thái BLOCKED, không gán chủ đề hoặc nguồn bằng suy đoán.
+- [x] Data Register mở rộng trường quality, representativeness, uncertainty, license evidence và review evidence; validator cập nhật schema tương ứng.
+- [x] Có regression test tự động cho template trống, bản ghi DRAFT, duplicate ID, APPROVED thiếu legal review và APPROVED hợp lệ.
+- [x] Có GitHub Actions workflow chạy compile, regression tests và validator trên hai template.
+- [x] GitHub Actions run #3 (`48231841011`) trên commit `833ac601cabb64c749fddc067c49560a1b3b89a6`: SUCCESS; compile, 5 regression tests và empty-template validation đều hoàn tất thành công.
+- [ ] Chưa có dataset cụ thể được chọn, tải, hash, điền và phê duyệt cho tám world.
+- [ ] Chưa có independent scientific review hoặc legal review thực tế.
+
+## 7. Kết luận nghiệm thu phiên bản 1.1.0
+
+**PASS WITH LIMITATIONS — source-backed documentation/tooling enhancement.** GitHub Actions run #3 (`48231841011`) passed on commit `833ac601cabb64c749fddc067c49560a1b3b89a6`. Mapping tham chiếu và shortlist nguồn đã được bổ sung. Đây không phải nghiệm thu dataset, không chứng nhận tuân thủ đầy đủ tiêu chuẩn, không phải legal clearance và không thay thế scientific review. Việc hoàn thành data population phải được theo dõi bằng các bản ghi dataset thực tế và review evidence.

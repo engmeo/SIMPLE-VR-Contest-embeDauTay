@@ -1,0 +1,37 @@
+name: T007 register validation
+
+on:
+  pull_request:
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T007/**"
+      - ".github/workflows/t007-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "02_TAI_LIEU_NHIEM_VU/T007/**"
+      - ".github/workflows/t007-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-t007:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator
+        run: |
+          python -m py_compile 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_t007_registers.py
+      - name: Run T007 validator tests
+        run: |
+          python -m unittest discover -s 02_TAI_LIEU_NHIEM_VU/T007/tests -p "test_*.py" -v
+      - name: Validate empty starter templates
+        run: |
+          python 02_TAI_LIEU_NHIEM_VU/T007/scripts/validate_t007_registers.py \
+            --data 02_TAI_LIEU_NHIEM_VU/T007/T007_Data_Register_Template.csv \
+            --assumptions 02_TAI_LIEU_NHIEM_VU/T007/T007_Assumption_Register_Template.csv

@@ -129,3 +129,30 @@ Không dùng dữ liệu làm bằng chứng hoặc phát hành ra ngoài nếu 
 - T009: Canonical Variable Dictionary — định danh và semantics biến.
 - T010: Cross-world Data/Causal Interface — truyền provenance và uncertainty.
 - T005: Repository & Folder Convention — vị trí lưu trữ và versioning.
+
+
+## 15. Cơ sở tham chiếu và giới hạn áp dụng
+
+T007 sử dụng các tài liệu tham chiếu theo mapping tại [T007_Standards_References_Mapping.md](T007_Standards_References_Mapping.md). Các nhóm chính:
+
+- W3C PROV-DM/PROV-O: mô hình hóa entity, activity, agent và quan hệ nguồn gốc/biến đổi.
+- DCMI và DataCite: mô tả, định danh và trích dẫn tài nguyên/dataset.
+- FAIR: nguyên tắc quản trị để tăng khả năng tìm thấy, truy cập, liên thông và tái sử dụng; không phải chứng nhận độ chính xác.
+- ISO 19115-1 và ISO 19157-1: metadata và chất lượng dữ liệu địa lý khi áp dụng.
+- JCGM GUM: đánh giá/biểu diễn uncertainty của phép đo; không được mặc định áp dụng như mô hình uncertainty cho mọi mô phỏng.
+- Creative Commons: nhận diện điều khoản nội dung được cấp phép CC; SPDX chủ yếu phục vụ định danh license phần mềm, không thay thế kiểm tra license dữ liệu.
+
+Các evidence class, trạng thái, ID và cổng phát hành trong T007 là **quy ước nội bộ của dự án**, không phải các nhãn bắt buộc do những tài liệu trên quy định. Không tuyên bố T007/dataset tuân thủ đầy đủ tiêu chuẩn nếu chưa thực hiện mapping kỹ thuật, kiểm tra tương ứng và review có bằng chứng.
+
+## 16. Cổng duyệt dữ liệu nâng cao
+
+Một bản ghi chỉ được chuyển sang APPROVED_FOR_SPECIFIED_USE (hoặc trạng thái APPROVED hiện hành, với phạm vi sử dụng ghi rõ) khi có đủ bằng chứng phù hợp:
+
+1. Nguồn và phiên bản sản phẩm cụ thể có thể truy xuất.
+2. License/terms và quyền sử dụng dự kiến đã được kiểm tra; lưu URL bằng chứng và trạng thái review.
+3. Chất lượng dữ liệu được đánh giá theo mục đích sử dụng; nêu chiều chất lượng, phương pháp và tiêu chí.
+4. Tính đại diện không gian/thời gian được xem xét; độ phân giải không bị nhầm với độ chính xác.
+5. Uncertainty được mô tả theo nguồn/phương pháp; phân biệt NOT_REPORTED với NOT_ASSESSED.
+6. Có reviewer, ngày review và đường dẫn bằng chứng. Self-review không được ghi là independent review.
+
+Nếu một điều kiện không áp dụng, ghi NOT_APPLICABLE và lý do; không bỏ trống để tạo cảm giác đã kiểm tra.
