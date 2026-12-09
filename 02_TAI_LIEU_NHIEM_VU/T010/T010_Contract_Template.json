@@ -1,0 +1,16 @@
+{
+  "link_id":"REPLACE_WITH_LINK_ID",
+  "contract_version":"0.1.0",
+  "status":"PROPOSED",
+  "producer":{"world_id":"TERRA","module_id":"REPLACE","variable_id":"TERRA.DOMAIN.VARIABLE","quantity_kind":"REPLACE","unit":"REPLACE","temporal_support":"REPLACE","spatial_support":"REPLACE"},
+  "consumer":{"world_id":"AQUA","module_id":"REPLACE","variable_id":"AQUA.DOMAIN.VARIABLE","quantity_kind":"REPLACE","unit":"REPLACE","temporal_support":"REPLACE","spatial_support":"REPLACE"},
+  "causal_mechanism":"REPLACE_WITH_MISSION_TRACEABLE_MECHANISM",
+  "temporal_mapping":{"interval_semantics":"REPLACE","timezone_or_calendar":"REPLACE","aggregation":"REPLACE","maximum_lag":null},
+  "spatial_mapping":{"source_support":"REPLACE","target_support":"REPLACE","crs":null,"method":"REPLACE"},
+  "transformation":[],
+  "provenance_policy":"Carry T007 data IDs, assumption IDs, evidence class and uncertainty status.",
+  "preconditions":[],
+  "failure_policy":["Reject unknown variable IDs or incompatible units."],
+  "evidence_refs":[],
+  "review":{"domain_reviewer":null,"integration_reviewer":null,"decision_record":null}
+}
