@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import re
 import sys
 from pathlib import Path
@@ -25,7 +26,8 @@ TYPES = {"number", "integer", "string", "boolean", "array", "object"}
 STATUSES = {"PROPOSED", "IN_REVIEW", "APPROVED", "DEPRECATED"}
 UNCERTAINTY = {"REPORTED", "NOT_REPORTED", "NOT_ASSESSED", "NOT_APPLICABLE"}
 ROLES = {"INPUT", "STATE", "OUTPUT"}
-ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\.[A-Z0-9_]+\.[A-Z0-9_]+$")
+EVIDENCE = {"OBSERVED", "MODEL_OUTPUT", "DERIVED", "ASSUMPTION", "ILLUSTRATIVE"}
+ID_RE = re.compile(r"^[A-Z][A-Z0-9]*\\.[A-Z0-9_]+\\.[A-Z0-9_]+$")
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
@@ -65,34 +67,40 @@ def validate(path: Path) -> list[str]:
 
         if value("world_id") not in WORLDS:
             errors.append(f"Line {line}: unsupported world_id: {value('world_id')!r}")
-        roles = set(value("semantic_role").split("|"))
-        if not roles or not roles <= ROLES:
-            errors.append(f"Line {line}: semantic_role must contain INPUT, STATE and/or OUTPUT.")
+        role_tokens = value("semantic_role").split("|")
+        roles = set(role_tokens)
+        if not roles or not roles <= ROLES or len(role_tokens) != len(roles):
+            errors.append(f"Line {line}: semantic_role must contain unique INPUT, STATE and/or OUTPUT tokens.")
         if value("data_type") not in TYPES:
             errors.append(f"Line {line}: unsupported data_type: {value('data_type')!r}")
         if value("status") not in STATUSES:
             errors.append(f"Line {line}: unsupported status: {value('status')!r}")
         if value("uncertainty_status") not in UNCERTAINTY:
             errors.append(f"Line {line}: unsupported uncertainty_status.")
+        evidence_tokens = set(value("evidence_class").split("|"))
+        if not evidence_tokens or not evidence_tokens <= EVIDENCE:
+            errors.append(f"Line {line}: evidence_class contains unsupported token(s).")
         for key in REQUIRED - {"variable_id", "variable_name", "world_id", "semantic_role", "data_type", "status", "uncertainty_status"}:
             if not value(key):
                 errors.append(f"Line {line}: {key} must not be empty.")
 
+        bounds: dict[str, float] = {}
         for key in ("allowed_min", "allowed_max"):
             raw = value(key)
             if raw:
                 try:
-                    float(raw)
+                    number = float(raw)
+                    if not math.isfinite(number):
+                        errors.append(f"Line {line}: {key} must be finite; NaN/Infinity are not allowed.")
+                    else:
+                        bounds[key] = number
+                        if value("data_type") == "integer" and not number.is_integer():
+                            errors.append(f"Line {line}: {key} must be integral for integer data_type.")
                 except ValueError:
                     errors.append(f"Line {line}: {key} must be numeric or blank.")
 
-        lo, hi = value("allowed_min"), value("allowed_max")
-        if lo and hi:
-            try:
-                if float(lo) > float(hi):
-                    errors.append(f"Line {line}: allowed_min exceeds allowed_max.")
-            except ValueError:
-                pass
+        if "allowed_min" in bounds and "allowed_max" in bounds and bounds["allowed_min"] > bounds["allowed_max"]:
+            errors.append(f"Line {line}: allowed_min exceeds allowed_max.")
 
     return errors
 
@@ -103,7 +111,7 @@ def main() -> int:
     args = parser.parse_args()
     errors = validate(Path(args.csv_path))
     if errors:
-        print("\n".join(f"ERROR: {item}" for item in errors))
+        print("\\n".join(f"ERROR: {item}" for item in errors))
         return 1
     print("PASS: T009 dictionary structure and internal consistency checks.")
     print("LIMIT: This is not scientific, legal, domain, or runtime acceptance.")
